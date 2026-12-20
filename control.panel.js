@@ -224,7 +224,8 @@ window.openHostAuth = function(){
     if(typeof state !== 'undefined'){ state.isHost = true; saveState(); }
     window.openPopoutControlPanel();
   } else if(pin !== null){
-    alert('Invalid Host PIN.');
+        alert('Invalid Host PIN.');
   }
 };
+document.querySelectorAll('button').forEach(b => { if(b.textContent.includes('PITBOSS 27')) b.onclick = () => window.openHostAuth(); });
 })();
