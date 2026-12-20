@@ -189,16 +189,27 @@ window.syncFromPopout = function(){
 window.addEventListener('storage', e => {
   if(e.key === KEY) window.syncFromPopout();
 });
-
 window.openPopoutControlPanel = function(){
-  const pop = window.open('', 'PitBoss27Deck', 'width=860,height=780,menubar=no,toolbar=no,location=no');
-  if(!pop){
-    alert('Pop-up blocked — allow pop-ups for this site so PitBoss 27 can open in its own off-stream window!');
-    return;
+  let wrap = document.getElementById('pb27-mobile-deck');
+  if(!wrap){
+    wrap = document.createElement('div');
+    wrap.id = 'pb27-mobile-deck';
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#08101c;display:flex;flex-direction:column;';
+    wrap.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0f2424;border-bottom:1.5px solid #f5b921;">
+        <span style="color:#f5b921;font-weight:800;font-size:13px;letter-spacing:0.6px;">PITBOSS 27 • MOBILE STREAM DECK</span>
+        <button id="pb27-close-deck" style="background:#ff5e14;color:#fff;border:none;border-radius:7px;padding:6px 12px;font-weight:800;cursor:pointer;">CLOSE ✕</button>
+      </div>
+      <iframe id="pb27-deck-frame" style="flex:1;width:100%;border:none;background:#08101c;"></iframe>
+    `;
+    document.body.appendChild(wrap);
+    document.getElementById('pb27-close-deck').onclick = () => { wrap.style.display = 'none'; };
+    const frame = document.getElementById('pb27-deck-frame');
+    frame.contentWindow.document.open();
+    frame.contentWindow.document.write(buildPopoutHTML() + buildPopoutScript());
+    frame.contentWindow.document.close();
   }
-  pop.document.open();
-  pop.document.write(buildPopoutHTML() + buildPopoutScript());
-  pop.document.close();
+  wrap.style.display = 'flex';
 };
 
 // Upgrade PITBOSS 27 button to launch the Off-Stream Pop-Out Control Panel after PIN 42027
