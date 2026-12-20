@@ -13,17 +13,21 @@
       sheet: CDN + 'f1797228038817x163413420356053000/Neon%20Christmas%20Heist%20Slot%20Icons.png'
     }
   };
+
   const style = document.createElement('style');
   style.textContent = `
-    #slot-grid.cab-snowball { background:url('${ASSETS.snowball.frame}') center/100% 100% no-repeat!important; padding:15% 19% 11% 19%!important; border-radius:14px; min-height:300px; grid-template-columns:repeat(5,1fr)!important; gap:4px!important; }
-    #slot-grid.cab-biohazard { background:url('${ASSETS.biohazard.frame}') center/100% 100% no-repeat!important; padding:17% 19% 11% 11%!important; border-radius:14px; min-height:310px; grid-template-columns:repeat(6,1fr)!important; gap:3px!important; position:relative; }
+    #slot-grid.cab-snowball, #slot-grid.cab-biohazard, #slot-grid.cab-heist { display:grid !important; width:100%; box-sizing:border-box; }
+    #slot-grid.cab-snowball { background:url('${ASSETS.snowball.frame}') center/100% 100% no-repeat!important; padding:15% 19% 11% 19%!important; border-radius:14px; min-height:260px; grid-template-columns:repeat(5,1fr)!important; gap:4px!important; }
+    #slot-grid.cab-biohazard { background:url('${ASSETS.biohazard.frame}') center/100% 100% no-repeat!important; padding:17% 19% 11% 11%!important; border-radius:14px; min-height:270px; grid-template-columns:repeat(6,1fr)!important; gap:3px!important; position:relative; }
     #bio-top-mult { position:absolute; top:4.5%; left:45.5%; transform:translateX(-50%); color:#a8ff00; font-weight:900; font-size:16px; text-shadow:0 0 8px #000; pointer-events:none; z-index:5; }
-    #slot-grid.cab-heist { background:radial-gradient(circle,#0e241b,#07130e)!important; border:2.5px solid #f5b921!important; padding:10px!important; border-radius:14px; min-height:270px; grid-template-columns:repeat(5,1fr)!important; gap:6px!important; }
+    #slot-grid.cab-heist { background:radial-gradient(circle,#0e241b,#07130e)!important; border:2.5px solid #f5b921!important; padding:10px!important; border-radius:14px; min-height:240px; grid-template-columns:repeat(5,1fr)!important; gap:6px!important; }
     #slot-grid .cell { background:rgba(8,16,28,.78)!important; border:1px solid rgba(255,255,255,.12)!important; border-radius:8px; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
     #slot-grid .cell.win { border-color:#f5b921!important; box-shadow:0 0 12px #f5b921; transform:scale(1.04); }
     .sym-sprite { width:92%; height:92%; background-repeat:no-repeat; border-radius:6px; }
     .spot-tag { position:absolute; bottom:2px; right:3px; background:#ff5e14; color:#fff; font-size:10px; font-weight:900; padding:1px 4px; border-radius:4px; z-index:3; }
   `;
+  document.head.appendChild(style);
+
   document.head.appendChild(style);
 
   const s4 = (u, c, r) => `<div class="sym-sprite" style="background-image:url('${u}');background-size:400% 400%;background-position:${(c*33.333).toFixed(2)}% ${(r*33.333).toFixed(2)}%;"></div>`;
