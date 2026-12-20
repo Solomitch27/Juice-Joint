@@ -1,5 +1,6 @@
 (() => {
-  const CDN = 'https://bubble.io';
+    const BUBBLE_ID = '6c8f14189280f0bfb1f1328714061819';
+  const CDN = 'https://' + BUBBLE_ID + '.cdn.bubble.io/';
   const ASSETS = {
     snowball: {
       frame: CDN + 'f1797606336950x884712849740367400/Snowball%20Blitz_%20Enchanted%20Ice%20Slot%20Frame.png',
