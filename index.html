@@ -765,7 +765,7 @@ function spinSlot(isBonus=false){
           state.bal += win; state.net += win;
           const multX = (win / slot.bet).toFixed(1);
           if(win >= slot.bet * 20){
-            const tick = document.getElementById('ui-ticker');
+            tick.innerHTML = '<div class="tick-item"><b>${state.user}</b> hit <span>${multX}x (${fmt(win)})</span> on ${slot.name}</div>';
             tick.innerHTML = `<div class="tick-item"><b>${state.user}</b> hit <span>${multX}× (${fmt(win)})</span> on ${slot.name}</div>` + tick.innerHTML;
             if(win >= slot.bet * 100 && state.isHost) copilotSay(`🔥 ${multX}× hit (${fmt(win)}) landed on ${slot.name}! Type "rain 1000" to hype chat.`);
           }
@@ -807,5 +807,7 @@ addChat('PITBOSS 27', "Welcome to Myitchell's Juice Joint. Fresh $10,000.00 roll
 <script src="control-panel.js"></script>
 <script>
   syncUI();
-  addChat('PITBOSS 27', 'Welcome to Myitchell\'s Juice Joint. Fresh $10,000.00 roll loaded. Host PIN active.', 'sys', 'HOST');
+  addChat('PITBOSS 27', "Welcome to Myitchell's Juice Joint. Fresh $10,000.00 roll loaded. Host PIN active.", 'sys', 'HOST');
 </script>
+</body>
+</html>
