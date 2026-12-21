@@ -4,23 +4,23 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c5d3);scene.fog=new THREE.Fog(0x91c5d3,150,520);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c5d3);scene.fog=new THREE.Fog(0x91c5d3,190,620);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,900);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.0));renderer.shadowMap.enabled=false;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.body.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',precision:'highp'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.35:1.75));renderer.shadowMap.enabled=false;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.body.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xd8f2ff,0x536044,2.0));const sun=new THREE.DirectionalLight(0xffe2b2,3);sun.position.set(-80,130,65);sun.castShadow=false;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 const sand=mat(0xd8c08a),grass=mat(0x47745b),road=mat(0x303b40),concrete=mat(0xaaa99c),gold=mat(0xc59b4e,.35,.7),glass= new THREE.MeshStandardMaterial({color:0x72b5c0,metalness:.55,roughness:.18}),white=mat(0xe8e1d0),dark=mat(0x14232b),green=mat(0x1e6c53),pink=mat(0xd66e79);
 function box(x,y,z,sx,sy,sz,material,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;scene.add(o);return o}
 function cyl(x,y,z,r1,r2,h,material,seg=16){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material);o.position.set(x,y,z);o.castShadow=false;scene.add(o);return o}
 function sphere(x,y,z,r,material){const o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
-function ground(x,z,sx,sz,material){box(x,-.7,z,sx,1.2,sz,material,false)}
+function ground(x,z,sx,sz,material,top=-.1){const mesh=new THREE.Mesh(new THREE.PlaneGeometry(sx,sz),material);mesh.rotation.x=-Math.PI/2;mesh.position.set(x,top,z);mesh.receiveShadow=false;scene.add(mesh);return mesh}
 // island ground, ocean, beach and boardwalk
-ground(0,-40,560,430,grass);ground(-125,35,300,100,sand);ground(-125,8,300,18,concrete);ground(-125,-10,300,13,mat(0x8c7659));ground(0,150,900,420,mat(0x287d9a));
-const water=new THREE.Mesh(new THREE.PlaneGeometry(1000,650),new THREE.MeshStandardMaterial({color:0x267d9b,roughness:.28,metalness:.18}));water.rotation.x=-Math.PI/2;water.position.set(0,-.15,310);scene.add(water);
+ground(0,-40,560,430,grass);ground(-125,35,300,100,sand,-.035);ground(-125,8,300,18,concrete,.015);ground(-125,-10,300,13,mat(0x8c7659),.025);
+const water=new THREE.Mesh(new THREE.PlaneGeometry(1200,900),new THREE.MeshStandardMaterial({color:0x267d9b,roughness:.24,metalness:.12}));water.rotation.x=-Math.PI/2;water.position.set(0,-.18,500);scene.add(water);
 for(let i=0;i<18;i++){let x=-260+i*16;box(x,.2,-8,1.1,.35,40,gold,false)}
 // roads and markings
-ground(35,-70,34,360,road);ground(130,-80,24,320,road);for(let z=-230;z<100;z+=22)box(35,.02,z,1,.06,10,white,false);
-ground(-100,-100,180,22,road);
+ground(35,-70,34,360,road,-.045);ground(130,-80,24,320,road,-.045);for(let z=-230;z<100;z+=22)box(35,.02,z,1,.06,10,white,false);
+ground(-100,-100,180,22,road,-.045);
 // Grand Juice Hotel
 box(-5,2,-90,62,4,48,dark);box(-5,24,-90,58,42,44,mat(0x253c43));box(-5,46,-90,54,5,42,gold);box(-5,49,-90,50,2,38,white);
 for(let y=10;y<41;y+=8)for(let x=-29;x<22;x+=9)box(x,y,-67,5,4,.35,glass,false);
@@ -85,5 +85,5 @@ const locals=[];for(let i=0;i<7;i++){const npc=new THREE.Group();const coat=mat(
 const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.025);wheel.rotation.z+=dt*.035;locals.forEach(n=>{n.npc.position.x=n.origin.x+Math.sin(performance.now()*.00018+n.phase)*1.8;n.npc.position.z=n.origin.z+Math.cos(performance.now()*.00014+n.phase)*1.0;n.npc.rotation.y=Math.sin(performance.now()*.00035+n.phase)*.4});let f=(keys.w||keys.arrowup?-1:0)+(keys.s||keys.arrowdown?1:0)-joy.y;let s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;let len=Math.hypot(f,s);if(len>0){f/=len;s/=len;let speed=11;player.position.x+=(Math.sin(yaw)*(-f)+Math.cos(yaw)*s)*speed*dt;player.position.z+=(Math.cos(yaw)*(-f)-Math.sin(yaw)*s)*speed*dt;player.rotation.y=yaw+Math.atan2(s,-f)}velY-=19*dt;player.position.y=Math.max(0,player.position.y+velY*dt);if(player.position.y===0)velY=0;player.position.x=THREE.MathUtils.clamp(player.position.x,-270,260);player.position.z=THREE.MathUtils.clamp(player.position.z,-270,560);
 let target=new THREE.Vector3(player.position.x,first?2.55:2.3,player.position.z);if(first){camera.position.copy(target);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0)}else{let offset=new THREE.Vector3(Math.sin(yaw)*-10,5+pitch*5,Math.cos(yaw)*-10);camera.position.lerp(target.clone().add(offset),.14);camera.lookAt(target.x,target.y+1,target.z)}
 let z=player.position.z;if(insideHotel){document.querySelector('#loc').textContent='GRAND JUICE HOTEL • LOBBY'}else if(z>10){document.querySelector('#loc').textContent='BOARDWALK & MARINA'}else if(z>-120){document.querySelector('#loc').textContent='GRAND JUICE HOTEL DISTRICT'}else{document.querySelector('#loc').textContent='DOWNTOWN'}renderer.render(scene,camera)}animate();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.25))});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.35:1.75))});
 </script></body></html>
