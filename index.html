@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#07151b"><title>JUICE JOINT CITY — First Look</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07151b;color:#fff;font-family:Arial,sans-serif}canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none}.brand{position:absolute;top:14px;left:14px;padding:10px 13px;border:1px solid #d9b76b88;border-radius:12px;background:#07151bd9;box-shadow:0 5px 25px #0008}.brand b{display:block;letter-spacing:2px;color:#f3d58b;font-size:14px}.brand small{color:#c8d7d8;font-size:10px;letter-spacing:1.5px}.right{position:absolute;right:14px;top:14px;display:flex;gap:8px;pointer-events:auto}.btn{border:1px solid #e4c47799;background:#101f27eF;color:#ffe6a8;border-radius:10px;padding:11px 13px;font-weight:bold;letter-spacing:.5px}.hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#07151bd9;border:1px solid #ffffff33;padding:9px 13px;border-radius:10px;font-size:12px;white-space:nowrap;color:#e7eeee}.loc{position:absolute;top:78px;left:14px;color:#d8e8e7;font-size:11px;text-shadow:0 2px 5px #000}.stick{pointer-events:auto;position:absolute;bottom:28px;left:24px;width:116px;height:116px;border-radius:50%;background:#ffffff16;border:1px solid #ffffff55;touch-action:none;display:none}.nub{position:absolute;left:35px;top:35px;width:44px;height:44px;border-radius:50%;background:#d9b76b99;border:1px solid #ffe7a8}.mobileBtns{position:absolute;bottom:34px;right:18px;display:none;gap:8px;pointer-events:auto}.mobileBtns .btn{padding:13px 10px}@media(pointer:coarse){.stick,.mobileBtns{display:block}.hint{bottom:154px;font-size:10px}}
+</style></head><body><div id="hud"><div class="brand"><b>JUICE JOINT CITY</b><small>COASTAL RESORT • FIRST LOOK</small></div><div class="loc" id="loc">BOARDWALK DISTRICT</div><div class="right"><button class="btn" id="cam">THIRD PERSON</button><button class="btn" id="reset">RESTART</button></div><div class="hint" id="hint">WASD / ARROWS TO MOVE • DRAG TO LOOK • C TO CHANGE CAMERA</div><div class="stick" id="stick"><div class="nub" id="nub"></div></div><div class="mobileBtns"><button class="btn" id="jump">JUMP</button></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c5d3);scene.fog=new THREE.Fog(0x91c5d3,150,520);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,900);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xd8f2ff,0x536044,2.0));const sun=new THREE.DirectionalLight(0xffe2b2,3);sun.position.set(-80,130,65);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const sand=mat(0xd8c08a),grass=mat(0x47745b),road=mat(0x303b40),concrete=mat(0xaaa99c),gold=mat(0xc59b4e,.35,.7),glass= new THREE.MeshStandardMaterial({color:0x72b5c0,metalness:.55,roughness:.18}),white=mat(0xe8e1d0),dark=mat(0x14232b),green=mat(0x1e6c53),pink=mat(0xd66e79);
+function box(x,y,z,sx,sy,sz,material,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;scene.add(o);return o}
+function cyl(x,y,z,r1,r2,h,material,seg=16){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
+function sphere(x,y,z,r,material){const o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
+function ground(x,z,sx,sz,material){box(x,-.7,z,sx,1.2,sz,material,false)}
+// island ground, ocean, beach and boardwalk
+ground(0,-40,560,430,grass);ground(-125,35,300,100,sand);ground(-125,8,300,18,concrete);ground(-125,-10,300,13,mat(0x8c7659));ground(0,150,900,420,mat(0x287d9a));
+const water=new THREE.Mesh(new THREE.PlaneGeometry(1000,650),new THREE.MeshStandardMaterial({color:0x267d9b,roughness:.28,metalness:.18}));water.rotation.x=-Math.PI/2;water.position.set(0,-.15,310);scene.add(water);
+for(let i=0;i<18;i++){let x=-260+i*16;box(x,.2,-8,1.1,.35,40,gold,false)}
+// roads and markings
+ground(35,-70,34,360,road);ground(130,-80,24,320,road);for(let z=-230;z<100;z+=22)box(35,.02,z,1,.06,10,white,false);
+ground(-100,-100,180,22,road);
+// Grand Juice Hotel
+box(-5,2,-90,62,4,48,dark);box(-5,24,-90,58,42,44,mat(0x253c43));box(-5,46,-90,54,5,42,gold);box(-5,49,-90,50,2,38,white);
+for(let y=10;y<41;y+=8)for(let x=-29;x<22;x+=9)box(x,y,-67,5,4,.35,glass,false);
+box(-5,8,-65,22,13,2,gold);box(-5,10,-63.8,17,10,.5,glass);box(-5,17,-63,24,1,1,gold);
+const sign=box(-5,36,-66,29,5,.7,gold); // hotel sign
+// hotel crown and pool
+box(-5,51,-90,19,1,14,green);for(let i=0;i<8;i++){cyl(-30+i*7,1,-52,1.2,1.2,2,white);sphere(-30+i*7,3,-52,3,green)}
+// city blocks
+for(let i=0;i<16;i++){let x=65+(i%4)*34,z=-220+Math.floor(i/4)*54,h=15+(i*17%33);box(x,h/2,z,23,h,27,[mat(0x607b7b),mat(0x9b8067),mat(0x405b69),mat(0xb5a184)][i%4]);for(let yy=5;yy<h-3;yy+=7)for(let xx=-8;xx<=8;xx+=8)box(x+xx,yy,z+13.7,4,3,.25,glass,false)}
+// boardwalk shops
+for(let i=0;i<9;i++){let x=-235+i*27;box(x,4,-2,20,8,16,[pink,green,gold,white][i%4]);box(x,8,-2,22,1,18,dark);box(x,3,6,12,4,.4,glass,false)}
+// Ferris wheel
+const wheel=new THREE.Group();wheel.position.set(-170,24,18);scene.add(wheel);const ring=new THREE.Mesh(new THREE.TorusGeometry(19,.65,10,64),gold);wheel.add(ring);for(let i=0;i<12;i++){let a=i*Math.PI/6;const spoke=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,38,8),white);spoke.rotation.z=a;wheel.add(spoke);const gond=sphere(Math.cos(a)*19,Math.sin(a)*19,0,1.8,pink);wheel.add(gond)}cyl(-170,12,18,1,1,24,dark);cyl(-170,1,18,12,12,1,concrete);
+// marina docks and boats
+for(let i=0;i<5;i++){box(-240+i*22,0,55,5,.8,45,mat(0x785a3e));box(-240+i*22,2,38,9,2,17,white);box(-240+i*22,4,38,5,2,8,glass)}
+// mountains backdrop
+for(let i=0;i<13;i++){let x=-290+i*49,h=75+(i*31%90);const m=new THREE.Mesh(new THREE.ConeGeometry(35,h,5),mat(i%2?0x496d67:0x5d786d));m.position.set(x,h/2-1,-290-(i%3)*22);m.rotation.y=.4;m.castShadow=true;scene.add(m);const snow=new THREE.Mesh(new THREE.ConeGeometry(12,h*.22,5),white);snow.position.set(x,h*.83-1,-290-(i%3)*22);scene.add(snow)}
+// palms
+for(let i=0;i<22;i++){let x=-265+(i%11)*26,z=20+Math.floor(i/11)*24;cyl(x,5,z,.55,.8,10,mat(0x795c3c));for(let j=0;j<7;j++){let a=j*Math.PI*2/7;let leaf=box(x+Math.cos(a)*3,10,z+Math.sin(a)*3,7,.35,1,green,false);leaf.rotation.y=-a}}
+ // player avatar blockout with cap, purple/green jacket
+const player=new THREE.Group();scene.add(player);const body=new THREE.Mesh(new THREE.CapsuleGeometry(.75,1.2,4,8),mat(0x513c75));body.position.y=1.45;body.castShadow=true;player.add(body);const head=sphere(0,2.65,0,.58,mat(0xb98b70));player.add(head);const cap= new THREE.Mesh(new THREE.CylinderGeometry(.58,.58,.18,16),dark);cap.position.set(0,3.15,0);player.add(cap);const brim=box(0,3.08,.42,1.1,.08,.6,dark,false);player.add(brim);const pack=box(0,1.6,-.72,.95,1.1,.35,green);player.add(pack);player.position.set(0,0,35);
+let yaw=0,pitch=.18,first=false,keys={},joy={x:0,y:0},drag=null,velY=0;const camBtn=document.querySelector('#cam');function setCam(){first=!first;camBtn.textContent=first?'FIRST PERSON':'THIRD PERSON'}camBtn.onclick=setCam;addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='c')setCam()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+let lookPointer=null;renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.35&&!e.target.closest('button'))lookPointer={x:e.clientX,y:e.clientY,id:e.pointerId}});addEventListener('pointerup',()=>lookPointer=null);addEventListener('pointermove',e=>{if(lookPointer){yaw-=(e.clientX-lookPointer.x)*.004;pitch=Math.max(-.25,Math.min(.65,pitch+(e.clientY-lookPointer.y)*.002));lookPointer={x:e.clientX,y:e.clientY,id:e.pointerId}}});
+const stick=document.querySelector('#stick'),nub=document.querySelector('#nub');let activeStick=false;stick.addEventListener('pointerdown',e=>{activeStick=true;stick.setPointerCapture(e.pointerId);moveStick(e)});stick.addEventListener('pointermove',e=>{if(activeStick)moveStick(e)});function moveStick(e){let r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),l=Math.hypot(dx,dy),k=Math.min(1,42/(l||1));joy.x=dx*k/42;joy.y=dy*k/42;nub.style.transform=`translate(${joy.x*38}px,${joy.y*38}px)`}function stopStick(){activeStick=false;joy={x:0,y:0};nub.style.transform=''}stick.addEventListener('pointerup',stopStick);stick.addEventListener('pointercancel',stopStick);
+function jump(){if(player.position.y<.05)velY=7}document.querySelector('#jump').onclick=jump;document.querySelector('#reset').onclick=()=>{player.position.set(0,0,35);yaw=0;pitch=.18};
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);let f=(keys.w||keys.arrowup?-1:0)+(keys.s||keys.arrowdown?1:0)-joy.y;let s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;let len=Math.hypot(f,s);if(len>0){f/=len;s/=len;let speed=17;player.position.x+=(Math.sin(yaw)*(-f)+Math.cos(yaw)*s)*speed*dt;player.position.z+=(Math.cos(yaw)*(-f)-Math.sin(yaw)*s)*speed*dt;player.rotation.y=yaw+Math.atan2(s,-f)}velY-=19*dt;player.position.y=Math.max(0,player.position.y+velY*dt);if(player.position.y===0)velY=0;player.position.x=THREE.MathUtils.clamp(player.position.x,-270,260);player.position.z=THREE.MathUtils.clamp(player.position.z,-270,100);
+let target=new THREE.Vector3(player.position.x,first?2.55:2.3,player.position.z);if(first){camera.position.copy(target);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0)}else{let offset=new THREE.Vector3(Math.sin(yaw)*-10,5+pitch*5,Math.cos(yaw)*-10);camera.position.lerp(target.clone().add(offset),.14);camera.lookAt(target.x,target.y+1,target.z)}
+let z=player.position.z;document.querySelector('#loc').textContent=z>10?'BOARDWALK & MARINA':z>-120?'GRAND JUICE HOTEL DISTRICT':'DOWNTOWN';renderer.render(scene,camera)}animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+</script></body></html>
