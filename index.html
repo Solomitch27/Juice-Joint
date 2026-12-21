@@ -6,12 +6,12 @@
 import * as THREE from 'three';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c5d3);scene.fog=new THREE.Fog(0x91c5d3,150,520);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,900);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xd8f2ff,0x536044,2.0));const sun=new THREE.DirectionalLight(0xffe2b2,3);sun.position.set(-80,130,65);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.0));renderer.shadowMap.enabled=false;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xd8f2ff,0x536044,2.0));const sun=new THREE.DirectionalLight(0xffe2b2,3);sun.position.set(-80,130,65);sun.castShadow=false;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 const sand=mat(0xd8c08a),grass=mat(0x47745b),road=mat(0x303b40),concrete=mat(0xaaa99c),gold=mat(0xc59b4e,.35,.7),glass= new THREE.MeshStandardMaterial({color:0x72b5c0,metalness:.55,roughness:.18}),white=mat(0xe8e1d0),dark=mat(0x14232b),green=mat(0x1e6c53),pink=mat(0xd66e79);
 function box(x,y,z,sx,sy,sz,material,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;scene.add(o);return o}
-function cyl(x,y,z,r1,r2,h,material,seg=16){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
+function cyl(x,y,z,r1,r2,h,material,seg=16){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material);o.position.set(x,y,z);o.castShadow=false;scene.add(o);return o}
 function sphere(x,y,z,r,material){const o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
 function ground(x,z,sx,sz,material){box(x,-.7,z,sx,1.2,sz,material,false)}
 // island ground, ocean, beach and boardwalk
@@ -37,7 +37,7 @@ const wheel=new THREE.Group();wheel.position.set(-170,24,18);scene.add(wheel);co
 // marina docks and boats
 for(let i=0;i<5;i++){box(-240+i*22,0,55,5,.8,45,mat(0x785a3e));box(-240+i*22,2,38,9,2,17,white);box(-240+i*22,4,38,5,2,8,glass)}
 // mountains backdrop
-for(let i=0;i<13;i++){let x=-290+i*49,h=75+(i*31%90);const m=new THREE.Mesh(new THREE.ConeGeometry(35,h,5),mat(i%2?0x496d67:0x5d786d));m.position.set(x,h/2-1,-290-(i%3)*22);m.rotation.y=.4;m.castShadow=true;scene.add(m);const snow=new THREE.Mesh(new THREE.ConeGeometry(12,h*.22,5),white);snow.position.set(x,h*.83-1,-290-(i%3)*22);scene.add(snow)}
+for(let i=0;i<13;i++){let x=-290+i*49,h=75+(i*31%90);const m=new THREE.Mesh(new THREE.ConeGeometry(35,h,5),mat(i%2?0x496d67:0x5d786d));m.position.set(x,h/2-1,-290-(i%3)*22);m.rotation.y=.4;m.castShadow=false;scene.add(m);const snow=new THREE.Mesh(new THREE.ConeGeometry(12,h*.22,5),white);snow.position.set(x,h*.83-1,-290-(i%3)*22);scene.add(snow)}
 // palms
 for(let i=0;i<22;i++){let x=-265+(i%11)*26,z=20+Math.floor(i/11)*24;cyl(x,5,z,.55,.8,10,mat(0x795c3c));for(let j=0;j<7;j++){let a=j*Math.PI*2/7;let leaf=box(x+Math.cos(a)*3,10,z+Math.sin(a)*3,7,.35,1,green,false);leaf.rotation.y=-a}}
  // player avatar blockout with cap, purple/green jacket
@@ -50,7 +50,7 @@ function jump(){if(player.position.y<.05)velY=7}document.querySelector('#jump').
 /* JUICE JOINT CITY — playable detail pass */
 const lobby=new THREE.Group();scene.add(lobby);
 const lobbyFloor=new THREE.Mesh(new THREE.BoxGeometry(42,.3,30),mat(0x8b7963));lobbyFloor.position.set(0,-.05,500);lobby.add(lobbyFloor);
-function lobbyBox(x,y,z,w,h,d,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;lobby.add(o);return o}
+function lobbyBox(x,y,z,w,h,d,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=false;o.receiveShadow=false;lobby.add(o);return o}
 lobbyBox(0,7,485,42,14,1,mat(0x243941));lobbyBox(-21,7,500,1,14,30,mat(0x243941));lobbyBox(21,7,500,1,14,30,mat(0x243941));lobbyBox(0,7,515,42,14,1,mat(0x243941));
 lobbyBox(0,13,500,42,1,30,gold);lobbyBox(0,2,487,13,3,2,gold);lobbyBox(0,3.7,487,11,1,.7,glass);
 lobbyBox(-12,1.4,493,7,1.1,2,mat(0x31534d));lobbyBox(-12,2.2,493,7,.3,2,gold);
