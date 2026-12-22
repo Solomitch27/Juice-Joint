@@ -130,6 +130,8 @@ if controller_cpp.exists():
     require("FocusDefaultControl" in data, "player controller does not focus a settings control")
     require("SetIgnoreMoveInput(bOpen)" in data and "SetIgnoreLookInput(bOpen)" in data,
             "settings overlay does not suppress accidental movement/look")
+    require("ActiveInputDevice == EJJActiveInputDevice::Touch" in data and "TouchSprintReleased();" in data,
+            "controller does not safely release held sprint on touch-mode transitions")
     require("LoadLocalSettings" in data and "SaveLocalSettings" in data,
             "player controller is missing local settings persistence")
     require("UGameplayStatics::SaveGameToSlot" in data,
@@ -149,7 +151,7 @@ if widget_cpp.exists():
                     "SetActiveInputLabel", "ActiveInputLabel", "FocusDefaultControl",
                     "SetTouchControlsVisible", "SetTouchMenuButtonVisible", "HandleJumpPressed",
                     "HandleJumpReleased", "TouchJumpButton->OnPressed.AddDynamic",
-                    "TouchJumpButton->OnReleased.AddDynamic", "HandleSprintPressed",
+                    "TouchJumpButton->OnReleased.AddDynamic", "TouchJumpButton->SetVisibility", "HandleSprintPressed",
                     "HandleSprintReleased", "HandleInteractClicked",
                     "TouchSprintButton->OnPressed.AddDynamic",
                     "TouchSprintButton->OnReleased.AddDynamic",
