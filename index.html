@@ -361,19 +361,14 @@ for(let x of [-14,-7,0,7,14]){lobbyCyl(x,12.3,500,.9,.35,brass);lobbySphere(x,11
 // art panels, wall sconces and floor details
 for(let x of [-8,8]){lobbyBox(x,7,513.45,3.6,4.8,.12,walnut);lobbyBox(x,7,513.34,3.1,4.3,.08,velvet);lobbyBox(x,7,513.25,2.8,.08,.08,brass)}
 lobby.visible=false;
-// Interior activation for the TIDELINE CAFE storefront
-const cafeInterior=new THREE.Group();scene.add(cafeInterior);
-const cafeInteriorFloor=new THREE.Mesh(new THREE.PlaneGeometry(19,15),mat(0xc7b99e,.88));cafeInteriorFloor.rotation.x=-Math.PI/2;cafeInteriorFloor.position.set(-100,.04,-2);cafeInterior.add(cafeInteriorFloor);
-cafeInterior.visible=false;
 const panel=document.createElement('div');panel.id='worldPanel';panel.style.cssText='display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,390px);padding:22px;background:#091b22f5;border:1px solid #d9b76b;border-radius:16px;box-shadow:0 18px 70px #000c;color:#fff;z-index:10;text-align:center;font:14px Arial';
 panel.innerHTML='<div style="color:#f3d58b;font-weight:bold;letter-spacing:2px;margin-bottom:9px">GRAND JUICE HOTEL</div><div id="panelCopy" style="line-height:1.55;color:#d9e5e4"></div><button id="panelClose" style="margin-top:16px;padding:10px 18px;border-radius:9px;border:1px solid #d9b76b;background:#152b32;color:#ffe6a8;font-weight:bold">CLOSE</button>';document.body.appendChild(panel);
 document.querySelector('#panelClose').onclick=()=>panel.style.display='none';
-let insideHotel=false,insideCafe=false;
+let insideHotel=false;
 function showPanel(title,copy){panel.querySelector('div').textContent=title;document.querySelector('#panelCopy').textContent=copy;panel.style.display='block'}
 function useWorld(){const p=player.position;if(panel.style.display==='block'){panel.style.display='none';return}
  if(insideHotel){insideHotel=false;lobby.visible=false;player.position.set(-5,0,-61);return}
- if(insideCafe){insideCafe=false;cafeInterior.visible=false;player.position.set(-100,0,9);return}
- if(Math.hypot(p.x+100,p.z-6)<13){insideCafe=true;cafeInterior.visible=true;player.position.set(-100,0,0);yaw=0;return}
+ if(Math.hypot(p.x+100,p.z-6)<13){showPanel('TIDELINE CAFE','Welcome inside. The café is a walk-in space with a counter, menu wall, seating and warm pendant lights.');return}
  if(Math.hypot(p.x+5,p.z-(-61))<15){insideHotel=true;lobby.visible=true;player.position.set(0,0,509);yaw=0;return}
  if(Math.hypot(p.x+170,p.z-18)<32){showPanel('BOARDWALK FERRIS WHEEL','Take in the whole coastline from the top. The midway, arcade and waterfront food spots are coming in future builds.');return}
  if(Math.hypot(p.x+200,p.z-45)<35){showPanel('JUICE JOINT MARINA','Boat slips, fishing trips, speedboat rentals and coastal cruising are planned for this marina.');return}
