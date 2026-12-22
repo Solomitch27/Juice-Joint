@@ -147,9 +147,16 @@ void AJJCityPlayerController::SetInvertLookY(bool bInvertY)
 
 bool AJJCityPlayerController::InputKey(const FInputKeyParams& Params)
 {
-    SetActiveInputDevice(Params.IsGamepad()
-        ? EJJActiveInputDevice::Gamepad
-        : EJJActiveInputDevice::KeyboardMouse);
+    if (Params.Key.IsTouch() || Params.Key.IsVirtual())
+    {
+        SetActiveInputDevice(EJJActiveInputDevice::Touch);
+    }
+    else
+    {
+        SetActiveInputDevice(Params.IsGamepad()
+            ? EJJActiveInputDevice::Gamepad
+            : EJJActiveInputDevice::KeyboardMouse);
+    }
 
     return Super::InputKey(Params);
 }
