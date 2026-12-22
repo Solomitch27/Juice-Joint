@@ -77,7 +77,7 @@ void UJJSettingsWidget::BuildInterface()
     TouchSprintButton->OnPressed.AddDynamic(this, &UJJSettingsWidget::HandleSprintPressed);
     TouchSprintButton->OnReleased.AddDynamic(this, &UJJSettingsWidget::HandleSprintReleased);
     UCanvasPanelSlot* SprintSlot = RootCanvas->AddChildToCanvas(TouchSprintButton);
-    SprintSlot->SetAnchors(FAnchors(1.0f, 0.58f, 1.0f, 0.58f));
+    SprintSlot->SetAnchors(FAnchors(1.0f, 0.36f, 1.0f, 0.36f));
     SprintSlot->SetAlignment(FVector2D(1.0f, 0.0f));
     SprintSlot->SetPosition(FVector2D(-22.0f, 70.0f));
     SprintSlot->SetSize(FVector2D(108.0f, 62.0f));
