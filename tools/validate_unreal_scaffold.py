@@ -69,17 +69,17 @@ local_names = {p.name for p in header_files + source_files}
 
 for path in header_files + source_files:
     data = read(path)
-    for include in re.findall(r'^#include\\s+"([^"]+)"', data, re.M):
+    for include in re.findall(r'^#include\s+"([^"]+)"', data, re.M):
         if include.endswith(".generated.h"):
             continue
-        # Unreal Engine headers are also commonly included with quotes. Only
-        # resolve names owned by this module; engine headers are supplied by UE.
+        # Unreal Engine headers are external to this repository. Resolve only
+        # module-owned headers and reject unresolved names using our prefix.
         if Path(include).name in local_names:
             candidates = [path.parent / include, SOURCE / "Public" / include, SOURCE / "Private" / include]
             require(any(candidate.exists() for candidate in candidates),
-                    f"{path.relative_to(ROOT)}: unresolved project include \\"{include}\\"")
+                    f'{path.relative_to(ROOT)}: unresolved project include "{include}"')
         elif include.startswith(("JJ", "JuiceJoint")):
-            errors.append(f"{path.relative_to(ROOT)}: unresolved project include \\"{include}\\"")
+            errors.append(f'{path.relative_to(ROOT)}: unresolved project include "{include}"')
 
 engine_ini = CONFIG / "DefaultEngine.ini"
 input_ini = CONFIG / "DefaultInput.ini"
