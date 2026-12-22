@@ -41,7 +41,7 @@ require(build_cs.exists(), "missing module Build.cs")
 if build_cs.exists():
     build_text = read(build_cs)
     require('public class JuiceJointCity : ModuleRules' in build_text, "Build.cs module class does not match module name")
-    for dep in ("Core", "CoreUObject", "Engine", "InputCore"):
+    for dep in ("Core", "CoreUObject", "Engine", "InputCore", "UMG"):
         require(f'"{dep}"' in build_text, f"Build.cs missing dependency {dep}")
 
 for target_name, expected_type in (("JuiceJointCity.Target.cs", "Game"), ("JuiceJointCityEditor.Target.cs", "Editor")):
@@ -66,14 +66,11 @@ for path in header_files:
                 f"{path.relative_to(ROOT)}: generated header must be the final include")
 
 local_names = {p.name for p in header_files + source_files}
-
 for path in header_files + source_files:
     data = read(path)
     for include in re.findall(r'^#include\s+"([^"]+)"', data, re.M):
         if include.endswith(".generated.h"):
             continue
-        # Unreal Engine headers are external to this repository. Resolve only
-        # module-owned headers and reject unresolved names using our prefix.
         if Path(include).name in local_names:
             candidates = [path.parent / include, SOURCE / "Public" / include, SOURCE / "Private" / include]
             require(any(candidate.exists() for candidate in candidates),
@@ -93,6 +90,12 @@ if input_ini.exists():
     input_text = read(input_ini)
     for axis in ("MoveForward", "MoveRight", "Turn", "LookUp"):
         require(f'AxisName="{axis}"' in input_text, f"missing legacy axis mapping: {axis}")
+    for mapping in (
+        'ActionName="Pause",Key=Escape',
+        'ActionName="Pause",Key=Gamepad_Special_Right',
+        'ActionName="Sprint",Key=Gamepad_LeftThumbstick',
+    ):
+        require(mapping in input_text, f"missing expected action mapping: {mapping}")
     require("bAlwaysShowTouchInterface=True" in input_text,
             "touch interface is not configured to always show")
     require("DefaultVirtualJoysticks" in input_text,
@@ -107,13 +110,35 @@ if character_cpp.exists():
                     'BindAction(TEXT("Interact")'):
         require(binding in data, f"character input binding missing: {binding}")
 
+game_mode_cpp = SOURCE / "Private" / "JJCityGameMode.cpp"
+if game_mode_cpp.exists():
+    data = read(game_mode_cpp)
+    require('#include "JJCityPlayerController.h"' in data,
+            "GameMode does not include JJCityPlayerController")
+    require("PlayerControllerClass = AJJCityPlayerController::StaticClass()" in data,
+            "GameMode does not assign the custom player controller")
+
+controller_cpp = SOURCE / "Private" / "JJCityPlayerController.cpp"
+widget_cpp = SOURCE / "Private" / "JJSettingsWidget.cpp"
+for path in (controller_cpp, widget_cpp):
+    require(path.exists(), f"missing settings UI source: {path.relative_to(ROOT)}")
+if controller_cpp.exists():
+    data = read(controller_cpp)
+    require('BindAction(TEXT("Pause")' in data, "player controller does not bind Pause")
+    require("CreateWidget<UJJSettingsWidget>" in data, "player controller does not create the settings widget")
+    require("SetInputMode(GameOnly)" in data, "player controller does not restore game-only input mode")
+if widget_cpp.exists():
+    data = read(widget_cpp)
+    for feature in ("BuildInterface", "HandleMenuButtonClicked", "HandleResumeClicked", "SetMenuOpen"):
+        require(feature in data, f"settings widget is missing {feature}")
+
 activity_cpp = SOURCE / "Private" / "JJActivityComponent.cpp"
 if activity_cpp.exists() and "ServerFinishActivity_Implementation(int32 Score)" in read(activity_cpp):
     warnings.append("Activity score is client-submitted; server currently checks range and minimum duration, not gameplay proof.")
 
 maps_dir = ROOT / "Unreal" / "Content" / "Maps"
 if not maps_dir.exists() or not any(maps_dir.rglob("*.umap")):
-    warnings.append("No authored .umap level found; the project has no playable city map yet.")
+    warnings.append("No authored .umap level found; the project has no committed playable city map yet.")
 
 if errors:
     print("STATIC CHECKS: FAIL")
@@ -121,9 +146,9 @@ if errors:
         print(f" - {item}")
 else:
     print("STATIC CHECKS: PASS")
-    print(f" - Project JSON and module configuration valid")
+    print(" - Project JSON, module dependencies and target files valid")
     print(f" - Checked {len(header_files)} headers and {len(source_files)} C++ source files")
-    print(" - Project include paths, target files, game mode and input mappings checked")
+    print(" - Project includes, game mode, settings widget and input mappings checked")
 
 for item in warnings:
     print(f"WARNING: {item}")
