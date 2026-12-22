@@ -5,6 +5,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Components/InputComponent.h"
 #include "Engine/World.h"
+#include "GameFramework/PlayerInput.h"
 
 void AJJCityPlayerController::BeginPlay()
 {
@@ -24,6 +25,7 @@ void AJJCityPlayerController::BeginPlay()
         SettingsWidget->AddToViewport(50);
         SettingsWidget->SetSettingsValues(GetLookSensitivity(), GetInvertLookY());
         SettingsWidget->SetMenuOpen(false);
+        SetActiveInputDevice(EJJActiveInputDevice::KeyboardMouse);
     }
 
     bShowMouseCursor = false;
@@ -139,5 +141,48 @@ void AJJCityPlayerController::SetInvertLookY(bool bInvertY)
         LocalSettings->bInvertLookY = bInvertY;
         ApplyLocalSettings();
         SaveLocalSettings();
+    }
+}
+
+
+bool AJJCityPlayerController::InputKey(const FInputKeyParams& Params)
+{
+    SetActiveInputDevice(Params.IsGamepad()
+        ? EJJActiveInputDevice::Gamepad
+        : EJJActiveInputDevice::KeyboardMouse);
+
+    return Super::InputKey(Params);
+}
+
+bool AJJCityPlayerController::InputTouch(
+    uint32 Handle,
+    ETouchType::Type Type,
+    const FVector2D& TouchLocation,
+    float Force,
+    FDateTime DeviceTimestamp,
+    uint32 TouchpadIndex)
+{
+    SetActiveInputDevice(EJJActiveInputDevice::Touch);
+    return Super::InputTouch(Handle, Type, TouchLocation, Force, DeviceTimestamp, TouchpadIndex);
+}
+
+void AJJCityPlayerController::SetActiveInputDevice(EJJActiveInputDevice Device)
+{
+    if (!SettingsWidget)
+    {
+        return;
+    }
+
+    switch (Device)
+    {
+        case EJJActiveInputDevice::Gamepad:
+            SettingsWidget->SetActiveInputLabel(FText::FromString(TEXT("ACTIVE INPUT: GAMEPAD")));
+            break;
+        case EJJActiveInputDevice::Touch:
+            SettingsWidget->SetActiveInputLabel(FText::FromString(TEXT("ACTIVE INPUT: TOUCH")));
+            break;
+        default:
+            SettingsWidget->SetActiveInputLabel(FText::FromString(TEXT("ACTIVE INPUT: KEYBOARD + MOUSE")));
+            break;
     }
 }
