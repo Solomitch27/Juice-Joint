@@ -170,6 +170,28 @@ if settings_save.exists():
     require(re.search(r"UPROPERTY\([^)]*SaveGame[^)]*\)\s+bool bInvertLookY", save_text) is not None,
             "SaveGame class does not serialize bInvertLookY")
 
+
+communication_types = SOURCE / "Public" / "JJCommunicationTypes.h"
+require(communication_types.exists(), "missing communication channel data types")
+if communication_types.exists():
+    comm_text = read(communication_types)
+    for symbol in ("EJJCommunicationChannel", "EJJVoiceTransmitMode",
+                   "EJJCommunicationConnectionState", "FJJCommunicationParticipant"):
+        require(symbol in comm_text, f"communication data model is missing {symbol}")
+    for channel in ("Proximity", "Party", "Team", "Direct", "LocalText", "PartyText", "TeamText"):
+        require(re.search(r"\\b" + channel + r"\\b", comm_text) is not None,
+                f"communication channel scope is missing {channel}")
+
+if settings_save.exists():
+    for field in ("bVoiceChatEnabled", "bMicrophoneMuted", "bDeafenAllVoice",
+                  "VoiceTransmitMode", "VoiceInputVolume", "VoiceOutputVolume",
+                  "VoiceProximityRange", "bTextChatEnabled"):
+        require(re.search(r"UPROPERTY\\([^)]*SaveGame[^)]*\\)\\s+(?:bool|float|EJJVoiceTransmitMode)\\s+" + field,
+                          save_text) is not None,
+                f"SaveGame class does not serialize communication preference {field}")
+    require("bVoiceChatEnabled = false" in save_text and "bMicrophoneMuted = true" in save_text,
+            "voice preferences must default to opt-in and microphone-muted")
+
 activity_cpp = SOURCE / "Private" / "JJActivityComponent.cpp"
 if activity_cpp.exists() and "ServerFinishActivity_Implementation(int32 Score)" in read(activity_cpp):
     warnings.append("Activity score is client-submitted; server currently checks range and minimum duration, not gameplay proof.")
