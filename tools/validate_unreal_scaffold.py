@@ -135,6 +135,8 @@ if controller_cpp.exists():
             "player controller does not detect gamepad input")
     require("InputTouch(" in data and "EJJActiveInputDevice::Touch" in data,
             "player controller does not detect touch input")
+    require("InputAxis(FKey Key" in data and "Key.IsVirtual()" in data,
+            "player controller does not detect active input from axes")
 if widget_cpp.exists():
     data = read(widget_cpp)
     for feature in ("BuildInterface", "HandleMenuButtonClicked", "HandleResumeClicked",
