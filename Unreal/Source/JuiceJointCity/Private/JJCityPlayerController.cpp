@@ -63,6 +63,7 @@ void AJJCityPlayerController::SetSettingsMenuOpen(bool bOpen)
     if (bOpen)
     {
         TouchSprintReleased();
+        TouchJumpReleased();
     }
 
     if (bOpen)
@@ -216,6 +217,7 @@ void AJJCityPlayerController::SetActiveInputDevice(EJJActiveInputDevice Device)
     if (ActiveInputDevice == EJJActiveInputDevice::Touch && Device != EJJActiveInputDevice::Touch)
     {
         TouchSprintReleased();
+        TouchJumpReleased();
     }
     ActiveInputDevice = Device;
 
