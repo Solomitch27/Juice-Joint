@@ -131,10 +131,15 @@ if controller_cpp.exists():
             "player controller is missing local settings persistence")
     require("UGameplayStatics::SaveGameToSlot" in data,
             "player controller does not write local preferences")
+    require("InputKey(const FInputKeyParams& Params)" in data and "Params.IsGamepad()" in data,
+            "player controller does not detect gamepad input")
+    require("InputTouch(" in data and "EJJActiveInputDevice::Touch" in data,
+            "player controller does not detect touch input")
 if widget_cpp.exists():
     data = read(widget_cpp)
     for feature in ("BuildInterface", "HandleMenuButtonClicked", "HandleResumeClicked",
-                    "HandleSensitivityChanged", "HandleInvertLookChanged", "SetMenuOpen"):
+                    "HandleSensitivityChanged", "HandleInvertLookChanged", "SetMenuOpen",
+                    "SetActiveInputLabel", "ActiveInputLabel"):
         require(feature in data, f"settings widget is missing {feature}")
 
 settings_save = SOURCE / "Public" / "JJCitySettingsSaveGame.h"
