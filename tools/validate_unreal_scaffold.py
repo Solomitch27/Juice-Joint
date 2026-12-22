@@ -153,9 +153,9 @@ settings_save = SOURCE / "Public" / "JJCitySettingsSaveGame.h"
 require(settings_save.exists(), "missing local settings SaveGame class")
 if settings_save.exists():
     save_text = read(settings_save)
-    require(re.search(r"UPROPERTY\\([^)]*SaveGame[^)]*\\)\\s+float LookSensitivity", save_text) is not None,
+    require(re.search(r"UPROPERTY\([^)]*SaveGame[^)]*\)\s+float LookSensitivity", save_text) is not None,
             "SaveGame class does not serialize LookSensitivity")
-    require(re.search(r"UPROPERTY\\([^)]*SaveGame[^)]*\\)\\s+bool bInvertLookY", save_text) is not None,
+    require(re.search(r"UPROPERTY\([^)]*SaveGame[^)]*\)\s+bool bInvertLookY", save_text) is not None,
             "SaveGame class does not serialize bInvertLookY")
 
 activity_cpp = SOURCE / "Private" / "JJActivityComponent.cpp"
