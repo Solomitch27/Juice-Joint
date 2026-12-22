@@ -302,8 +302,9 @@ function lobbySphere(x,y,z,r,m){const o=new THREE.Mesh(new THREE.SphereGeometry(
 // solid perimeter shell with a 5m entrance gap in the front wall
 lobbyBox(-12,7,485,18,14,1,mat(0x243941));lobbyBox(12,7,485,18,14,1,mat(0x243941));
 lobbyBox(-21,7,500,1,14,30,mat(0x243941));lobbyBox(21,7,500,1,14,30,mat(0x243941));lobbyBox(0,7,515,42,14,1,mat(0x243941));
-lobbyBox(0,13,500,42,1,30,walnut);lobbyBox(0,13.65,500,40, .12,28,brass);
+addWorldCollider(-5,515,29,.55);\nlobbyBox(0,13,500,42,1,30,walnut);lobbyBox(0,13.65,500,40, .12,28,brass);
 lobbyBox(-12,7.5,485,1.2,15,.8,brass);lobbyBox(12,7.5,485,1.2,15,.8,brass);
+addWorldCollider(-12,485,9,.55);addWorldCollider(12,485,9,.55);addWorldCollider(-21,500,.55,15);addWorldCollider(21,500,.55,15);addWorldCollider(0,515,21,.55);
 // stone feature wall, brass inlay and hotel reception
 lobbyBox(0,6.5,513.9,22,11,.65,marble);lobbyBox(0,10.8,513.45,18,.25,.12,brass);
 lobbyBox(0,2.3,492,13,2.4,2.5,walnut);lobbyBox(0,3.65,492,13,.3,2.6,brass);lobbyBox(0,4.05,492,12.2,.35,2.1,marble);
@@ -327,7 +328,7 @@ for(let x of [-8,8]){lobbyBox(x,7,513.45,3.6,4.8,.12,walnut);lobbyBox(x,7,513.34
 lobby.visible=false;
 // Interior activation for the TIDELINE CAFE storefront
 const cafeInterior=new THREE.Group();scene.add(cafeInterior);
-const cafeInteriorFloor=new THREE.Mesh(new THREE.PlaneGeometry(19,15),cafeTile);cafeInteriorFloor.rotation.x=-Math.PI/2;cafeInteriorFloor.position.set(-100,.04,-2);cafeInterior.add(cafeInteriorFloor);
+const cafeInteriorFloor=new THREE.Mesh(new THREE.PlaneGeometry(19,15),mat(0xc7b99e,.88));cafeInteriorFloor.rotation.x=-Math.PI/2;cafeInteriorFloor.position.set(-100,.04,-2);cafeInterior.add(cafeInteriorFloor);
 cafeInterior.visible=false;
 const panel=document.createElement('div');panel.id='worldPanel';panel.style.cssText='display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,390px);padding:22px;background:#091b22f5;border:1px solid #d9b76b;border-radius:16px;box-shadow:0 18px 70px #000c;color:#fff;z-index:10;text-align:center;font:14px Arial';
 panel.innerHTML='<div style="color:#f3d58b;font-weight:bold;letter-spacing:2px;margin-bottom:9px">GRAND JUICE HOTEL</div><div id="panelCopy" style="line-height:1.55;color:#d9e5e4"></div><button id="panelClose" style="margin-top:16px;padding:10px 18px;border-radius:9px;border:1px solid #d9b76b;background:#152b32;color:#ffe6a8;font-weight:bold">CLOSE</button>';document.body.appendChild(panel);
