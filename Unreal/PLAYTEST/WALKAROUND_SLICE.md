@@ -1,0 +1,62 @@
+# First playable walkaround slice
+
+This is the first **testable Unreal Editor map setup**, not a packaged game or a finished city.
+
+## What it creates
+
+- A saved level at `/Game/JuiceJoint/Maps/L_JuiceJoint_Walkaround`
+- The existing coastal district blockout generator
+- A PlayerStart near the hotel/prom​​enade approach
+- Basic sun, sky light, sky atmosphere and fog
+- The project's C++ GameMode so the existing third-person character spawns
+
+The current district generator is intentionally a graybox. It gives us a walkable spatial test, not final art.
+
+## Requirements
+
+- Windows with Unreal Engine **5.6** matching the current `.uproject` EngineAssociation
+- Visual Studio 2022 with the Game development with C++ workload
+- The project C++ code must compile successfully before the generator class can be loaded
+- Enable the Python Editor Script Plugin if the editor asks for it
+
+> Important: the current Pixel Streaming infrastructure support matrix lists UE 5.6 as end-of-life. This first local walkaround test deliberately does not change the project's engine version or claim browser streaming is ready. We will validate the engine/streaming version separately before deployment.
+
+## Create the map
+
+1. Clone or download the `ue5-foundation` branch.
+2. Open `Unreal/JuiceJointCity.uproject` in Unreal Editor and allow it to build/compile the C++ module.
+3. In the editor, enable **Python Editor Script Plugin** if needed, then restart.
+4. Choose **Tools → Execute Python Script**.
+5. Select `Unreal/Tools/create_walkaround_map.py` from this repository.
+6. Wait for the Output Log message `JUICE JOINT CITY WALKAROUND MAP CREATED`.
+7. The new map is saved in the Content Browser under `JuiceJoint/Maps`. Open it and press **Play**.
+
+If the editor reports that the generator class cannot be found, the C++ module did not compile or load; resolve that before rerunning the script.
+
+## Controls
+
+| Action | Keyboard / mouse |
+|---|---|
+| Move | WASD |
+| Look | Mouse |
+| Jump | Space |
+| Sprint | Left Shift |
+| Interact | E (interaction targets are a later slice) |
+
+Gamepad movement is mapped in the project input settings. Touch controls are configured as a starter layer, but mobile usability has not yet been tested.
+
+## Acceptance checklist
+
+- [ ] Project opens and C++ module compiles in the selected Unreal version
+- [ ] Python script creates and saves the map
+- [ ] Play spawns the JJCityCharacter at the promenade start
+- [ ] Character can walk, turn, jump and sprint without falling through the ground
+- [ ] Hotel, boardwalk, plaza, market and residential blockout are visible
+- [ ] No fatal errors in Output Log
+
+## Known limitations
+
+- No authored `.umap` is checked into this branch yet; the script creates it inside the local Unreal project.
+- No final environment art, collision polish, building interiors, vehicles, NPCs, activity stations, multiplayer server, persistence or Pixel Streaming deployment yet.
+- The generator creates primitive placeholder geometry and may need collision/lighting adjustments after the first Editor run.
+- Do not merge this branch into `main`; the live Three.js site remains untouched.
