@@ -4,7 +4,6 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Materials/MaterialInstanceDynamic.h"
-#include "UObject/ConstructorHelpers.h"
 
 AJJCityBlockoutGenerator::AJJCityBlockoutGenerator()
 {
@@ -29,10 +28,12 @@ void AJJCityBlockoutGenerator::AddBlock(
     const FLinearColor& Color,
     const TCHAR* Label)
 {
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeFinder(
-        TEXT("/Engine/BasicShapes/Cube.Cube"));
+    // LoadObject is intentional here: ConstructorHelpers is constructor-only,
+    // while this generator creates its block components during BeginPlay.
+    UStaticMesh* CubeMesh = LoadObject<UStaticMesh>(
+        nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
 
-    if (!CubeFinder.Succeeded())
+    if (!CubeMesh)
     {
         UE_LOG(LogTemp, Warning, TEXT("JJ Blockout: engine cube mesh not found."));
         return;
@@ -45,7 +46,7 @@ void AJJCityBlockoutGenerator::AddBlock(
     }
 
     Block->SetMobility(EComponentMobility::Movable);
-    Block->SetStaticMesh(CubeFinder.Object);
+    Block->SetStaticMesh(CubeMesh);
     Block->SetCollisionProfileName(TEXT("BlockAll"));
     Block->SetGenerateOverlapEvents(false);
     Block->SetupAttachment(GetRootComponent());
@@ -71,6 +72,10 @@ void AJJCityBlockoutGenerator::BuildDistrict()
 {
     // Coordinate convention: X runs inland from the coast; Y runs along the shoreline.
     // All dimensions and positions are centimeters before LayoutScale.
+
+    // Flat land under the prototype district.
+    AddBlock(FVector(3500, 0, -85), FVector(9200, 7000, 90),
+        FLinearColor(0.20f, 0.25f, 0.18f), TEXT("DistrictGround"));
 
     // Coastal water and pale sand strip.
     AddBlock(FVector(-900, 0, -90), FVector(1800, 6200, 160),
