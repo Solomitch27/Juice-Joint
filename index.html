@@ -26,7 +26,7 @@ for(let z=-250;z<150;z+=18){box(scene,0,.015,z,1.1,.04,8,white,false);box(scene,
 for(let x=-145;x<110;x+=14)box(scene,x,.02,-55,7,.04,1.2,white,false);
 function facadeWindow(parent,x,y,z,w=3.2,h=2.5){box(parent,x,y,z,w+.35,h+.35,.18,frame,false);box(parent,x,y,z-.12,w,h,.12,glass,false);box(parent,x,y,z-.2,.1,h,.1,trim,false);box(parent,x,y,z-.2,w,.1,.1,trim,false)}
 function makeWalkInBuilding({x,z,w,d,h,style=0,door=4.4,kind='shop',floors=2}){
- const g=new THREE.Group();scene.add(g);const wall=stone[style%stone.length],t=.85,front=z+d/2,back=z-d/2;
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const wall=stone[style%stone.length],t=.85,front=z+d/2,back=z-d/2;
  box(g,0,.12,0,w-.8,d-.8,.24,mat(0x8e887d,.95),false);
  // Side and rear walls. The front is built as two independent wings around a full-height open doorway.
  box(g,-w/2+t/2,h/2,0,t,h,d,wall);box(g,w/2-t/2,h/2,0,t,h,d,wall);box(g,0,h/2,-d/2+t/2,w,h,t,wall);
@@ -44,7 +44,7 @@ function makeWalkInBuilding({x,z,w,d,h,style=0,door=4.4,kind='shop',floors=2}){
 }
 // GRAND JUICE HOTEL: one clean, purpose-built resort building, not an overlay on an old shell.
 const hotelX=-12,hotelZ=-65,hotelW=66,hotelD=48,hotelH=42,hotelFront=hotelZ+hotelD/2;
-const hotel=new THREE.Group();scene.add(hotel);
+const hotel=new THREE.Group();hotel.position.set(hotelX,0,hotelZ);scene.add(hotel);
 box(hotel,0,.18,0,hotelW-.8, .36,hotelD-.8,mat(0x9a9183,.9),false);
 const hotelWall=mat(0x344b50,.78),hotelGlass=glass;
 box(hotel,-hotelW/2+.55,hotelH/2,0,1.1,hotelH,hotelD,hotelWall);box(hotel,hotelW/2-.55,hotelH/2,0,1.1,hotelH,hotelD,hotelWall);box(hotel,0,hotelH/2,-hotelD/2+.55,hotelW,hotelH,1.1,hotelWall);
