@@ -25,18 +25,26 @@ const water=new THREE.Mesh(new THREE.PlaneGeometry(1200,900),new THREE.MeshStand
 ground(35,-70,34,360,road,-.045);ground(130,-80,24,320,road,-.045);for(let z=-230;z<100;z+=22)box(35,.02,z,1,.06,10,white,false);
 ground(-100,-100,180,22,road,-.045);
 // Grand Juice Hotel
-box(-5,2,-90,62,4,48,dark);box(-5,24,-90,58,42,44,mat(0x253c43));addWorldCollider(-5,-90,29,22);box(-5,46,-90,54,5,42,gold);box(-5,49,-90,50,2,38,white);
+box(-5,2,-90,62,4,48,dark);const hotelWall=mat(0x253c43,.82),hotelFloor=mat(0x887e70,.9);box(-5,.18,-90,57,.36,43,hotelFloor,false);
+const hotelFrontZ=-67.8,hotelBackZ=-112.2,hotelLeftX=-34,hotelRightX=24;
+box(-22,24,hotelFrontZ,24,42,1.2,hotelWall);box(12,24,hotelFrontZ,24,42,1.2,hotelWall);box(-5,24,hotelBackZ,58,42,1.2,hotelWall);box(hotelLeftX,24,-90,1.2,42,44,hotelWall);box(hotelRightX,24,-90,1.2,42,44,hotelWall);
+addWorldCollider(-22,hotelFrontZ,12,.7);addWorldCollider(12,hotelFrontZ,12,.7);addWorldCollider(-5,hotelBackZ,29,.7);addWorldCollider(hotelLeftX,-90,.7,22);addWorldCollider(hotelRightX,-90,.7,22);
+box(-5,45,-90,54,2,40,gold);box(-5,47,-90,50,2,36,white);box(-5,8,-67.2,10,16,.5,gold,false);box(-5,16,-67.2,10,.5,.5,gold,false);
 for(let y=10;y<41;y+=8)for(let x=-29;x<22;x+=9)box(x,y,-67,5,4,.35,glass,false);
 box(-5,8,-65,22,13,2,gold);box(-5,10,-63.8,17,10,.5,glass);box(-5,17,-63,24,1,1,gold);
 const sign=box(-5,36,-66,29,5,.7,gold); // hotel sign
 // hotel crown and pool
 box(-5,51,-90,19,1,14,green);for(let i=0;i<8;i++){cyl(-30+i*7,1,-52,1.2,1.2,2,white);sphere(-30+i*7,3,-52,3,green)}
 // City footprints: collision is registered once; detailed façades are built in the modular architecture pass below.
-for(let i=0;i<16;i++){let x=65+(i%4)*34,z=-220+Math.floor(i/4)*54;addWorldCollider(x,z,11.5,13.5)}
+// Downtown wall colliders are registered by each walk-in shell.
 // boardwalk shops
 for(let i=0;i<9;i++){
  let x=-235+i*27;
- if(i!==5){box(x,4,-2,20,8,16,[pink,green,gold,white][i%4]);addWorldCollider(x,-2,10,8)}
+ if(i!==5){const shopMat=[pink,green,gold,white][i%4];box(x,0,-2,19.5,.35,15.5,mat(0x8a8272,.92),false);
+box(x,4,-9.65,20,8,.7,shopMat);box(x-9.65,4,-2,.7,8,15,shopMat);box(x+9.65,4,-2,.7,8,15,shopMat);
+box(x-7,4,5.65,5.8,8,.7,shopMat);box(x+7,4,5.65,5.8,8,.7,shopMat);box(x-2.9,4,5.65,.7,8,.7,shopMat);box(x+2.9,4,5.65,.7,8,.7,shopMat);
+box(x-1.5,1.5,5.8,2.6,3,.12,glass,false);box(x+1.5,1.5,5.8,2.6,3,.12,glass,false);box(x,9,-2,20,1,16,dark,false);
+addWorldCollider(x,-9.65,10,.35);addWorldCollider(x-9.65,-2,.35,7.5);addWorldCollider(x+9.65,-2,.35,7.5);addWorldCollider(x-7,5.65,2.9,.35);addWorldCollider(x+7,5.65,2.9,.35);addWorldCollider(x-2.9,5.65,.35,4);addWorldCollider(x+2.9,5.65,.35,4);}
  else{
   // TIDELINE CAFE — first fully walk-in modular storefront
   const cafeWall=mat(0xd8c7a6,.82),cafeDark=mat(0x263d3d,.65),cafeWood=mat(0x76533a,.82),cafeTile=mat(0xc7b99e,.88),cafeGlow=new THREE.MeshStandardMaterial({color:0xffdfaa,emissive:0xffa94f,emissiveIntensity:.55,roughness:.4});
@@ -70,8 +78,7 @@ const wheel=new THREE.Group();wheel.position.set(-170,24,18);scene.add(wheel);co
 for(let i=0;i<5;i++){box(-240+i*22,0,55,5,.8,45,mat(0x785a3e));box(-240+i*22,2,38,9,2,17,white);box(-240+i*22,4,38,5,2,8,glass)}
 // mountains backdrop
 for(let i=0;i<13;i++){let x=-290+i*49,h=75+(i*31%90);const m=new THREE.Mesh(new THREE.ConeGeometry(35,h,5),mat(i%2?0x496d67:0x5d786d));m.position.set(x,h/2-1,-290-(i%3)*22);m.rotation.y=.4;m.castShadow=false;scene.add(m);const snow=new THREE.Mesh(new THREE.ConeGeometry(12,h*.22,5),white);snow.position.set(x,h*.83-1,-290-(i%3)*22);scene.add(snow)}
-// palms
-for(let i=0;i<22;i++){let x=-265+(i%11)*26,z=20+Math.floor(i/11)*24;cyl(x,5,z,.55,.8,10,mat(0x795c3c));for(let j=0;j<7;j++){let a=j*Math.PI*2/7;let leaf=box(x+Math.cos(a)*3,10,z+Math.sin(a)*3,7,.35,1,green,false);leaf.rotation.y=-a}}
+// Landscaping is temporarily disabled while architecture is validated.
  
 /* MATERIAL + ARCHITECTURE PASS — coastal resort, mobile-budget friendly */
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -122,10 +129,13 @@ function facadeMaps(index){
 facadeMats.forEach((m,i)=>{const maps=facadeMaps(i);m.map=maps.map;m.bumpMap=maps.bump;m.bumpScale=.065;m.color.set(0xffffff);m.roughness=.88;m.metalness=.025;m.needsUpdate=true});
 
 function detailedBlock(x,z,w,d,h,style){
- const wall=facadeMats[style%facadeMats.length];
- box(x,h/2,z,w,h,d,wall);
- box(x,h+.35,z,w+1.2,.7,d+1.2,trimMat,false);
- box(x,h*.18,z-d/2-.12,w,.35,.25,trimMat,false);
+ const wall=facadeMats[style%facadeMats.length],th=.7,front=z-d/2,back=z+d/2,door=3.6;
+ box(x,.12,z,w-.8,.24,d-.8,mat(0x827d72,.92),false);
+ box(x-w/2+th/2,h/2,z,th,h,d,wall);box(x+w/2-th/2,h/2,z,th,h,d,wall);box(x,h/2,back,w,h,th,wall);
+ box(x-(w+door)/4,h/2,front,(w-door)/2,h,th,wall);box(x+(w+door)/4,h/2,front,(w-door)/2,h,th,wall);
+ box(x-door/2-.12,2.2,front,.24,4.4,.35,trimMat,false);box(x+door/2+.12,2.2,front,.24,4.4,.35,trimMat,false);box(x,4.45,front,door+.45,.25,.4,trimMat,false);
+ addWorldCollider(x-w/2+th/2,z,th/2,d/2);addWorldCollider(x+w/2-th/2,z,th/2,d/2);addWorldCollider(x,back,w/2,th/2);addWorldCollider(x-(w+door)/4,front,(w-door)/4,th/2);addWorldCollider(x+(w+door)/4,front,(w-door)/4,th/2);
+ box(x,h+.35,z,w+1.2,.7,d+1.2,trimMat,false);box(x,h*.18,front-.12,w,.35,.25,trimMat,false);
  const floors=Math.max(2,Math.floor(h/4.2)),cols=Math.max(2,Math.floor(w/4.8));
  for(let fl=0;fl<floors;fl++){let yy=3+fl*4.1;if(yy>h-2)continue;
   for(let col=0;col<cols;col++){let xx=x-w/2+2.5+col*(w-5)/Math.max(1,cols-1);
@@ -159,11 +169,7 @@ box(-125,.18,17,300,.36,.8,trimMat,false);box(-125,.18,-17,300,.36,.8,trimMat,fa
 for(let z=-245;z<100;z+=18){box(35,.025,z, .22,.035,8,mat(0xe7dfc9),false);box(130,.025,z,.18,.03,7,mat(0xe7dfc9),false)}
 for(let x=17;x<=53;x+=3){box(x,.035,-12,.0+1.7,.06,1.2,white,false)}
 for(let i=0;i<8;i++){box(35,.03,-104+i*3,2.2,.04,1.4,white,false)}
-// landscaping: layered palm crowns, shrubs, planters and street trees
-function shrub(x,z,r=1.5){let a=sphere(x,.9,z,r,mat(0x315d48));a.scale.set(1,.65,1.15);sphere(x+.8,1.05,z+.2,r*.65,mat(0x47795a));sphere(x-.7,1.15,z-.3,r*.62,mat(0x527f5b))}
-for(let i=0;i<28;i++){let x=-255+(i%14)*18,z=24+Math.floor(i/14)*17;shrub(x,z,1.3);box(x,.25,z,3,.5,3,mat(0x897d68),false)}
-// more natural palm fronds with tapered leaf geometry
-for(let i=0;i<14;i++){let x=-250+i*19,z=30+(i%2)*13;cyl(x,5,z,.45,.7,10,mat(0x72573b),10);for(let j=0;j<8;j++){let a=j*Math.PI/4;const leaf=new THREE.Mesh(new THREE.ConeGeometry(.55,7,5),green);leaf.position.set(x+Math.cos(a)*3.1,10,z+Math.sin(a)*3.1);leaf.rotation.z=Math.PI/2;leaf.rotation.y=-a;scene.add(leaf)}}
+// No landscaping during the architecture-first pass.
 // beach foam bands and gentle water variation
 const foamMat=new THREE.MeshStandardMaterial({color:0xd8e9dc,transparent:true,opacity:.55,roughness:.4});
 for(let i=0;i<5;i++){let foam=new THREE.Mesh(new THREE.PlaneGeometry(270,1.1+i*.25),foamMat);foam.rotation.x=-Math.PI/2;foam.position.set(-120,-.005,53+i*4.2);scene.add(foam)}
@@ -220,12 +226,7 @@ for(let i=0;i<7;i++){let x=-23+i*6;box(x,56,-74,3,.25,2,white,false);box(x,56.6,
 // a proper civic plaza anchors the hotel/boardwalk transition
 ground(-48,-35,78,48,paving,.035);
 for(let x=-82;x<=-14;x+=8){for(let z=-55;z<=-15;z+=8)box(x,.055,z,.12,.035,40,trimMat,false)}
-for(let i=0;i<4;i++){
- let x=-75+i*18;
- box(x,.45,-33,8,.9,2,roofWarm,false);
- for(let dx of [-3,3])box(x+dx,.65,-33,.2,1.3,.2,gold,false);
- shrub(x,-25,1.5);
-}
+for(let i=0;i<4;i++){let x=-75+i*18;box(x,.45,-33,8,.9,2,roofWarm,false);for(let dx of [-3,3])box(x+dx,.65,-33,.2,1.3,.2,gold,false)}
 // waterfront seawall and promenade edge, layered above the waterline
 box(-125,.45,57,300,.9,2,mat(0x9a9b8e),false);
 box(-125,1.05,56,300,.22,2.4,white,false);
@@ -244,14 +245,7 @@ for(let i=0;i<5;i++){
  for(let z=18;z<=75;z+=8){cyl(x+2.6,.8,z,.22,.22,1.6,dark,10);cyl(x+2.6,1.65,z,.3,.3,.16,gold,10)}
  box(x, .55,77,6,1.1,2,roofWarm,false);
 }
-// street trees with proper rounded canopies along downtown avenues
-for(let i=0;i<18;i++){
- let x=20+(i%3)*16,z=-230+Math.floor(i/3)*48;
- cyl(x,3,z,.32,.5,6,roofWarm,10);
- sphere(x,7,z,3.1,foliage);
- sphere(x-1.7,6.4,z+.8,2.1,green);
- sphere(x+1.6,6.5,z-.8,2.0,foliage);
-}
+// Downtown trees removed until the building pass is complete.
 // soften distant skyline with layered coastal foothills
 for(let i=0;i<7;i++){
  const ridge=new THREE.Mesh(new THREE.ConeGeometry(70,28,7),mat(0x6b887d,.98));
