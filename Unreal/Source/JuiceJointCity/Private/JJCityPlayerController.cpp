@@ -228,6 +228,23 @@ void AJJCityPlayerController::SetActiveInputDevice(EJJActiveInputDevice Device)
 }
 
 
+
+void AJJCityPlayerController::TouchJumpPressed()
+{
+    if (AJJCityCharacter* CityCharacter = Cast<AJJCityCharacter>(GetPawn()))
+    {
+        CityCharacter->TouchJumpPressed();
+    }
+}
+
+void AJJCityPlayerController::TouchJumpReleased()
+{
+    if (AJJCityCharacter* CityCharacter = Cast<AJJCityCharacter>(GetPawn()))
+    {
+        CityCharacter->TouchJumpReleased();
+    }
+}
+
 void AJJCityPlayerController::TouchSprintPressed()
 {
     if (AJJCityCharacter* CityCharacter = Cast<AJJCityCharacter>(GetPawn()))
