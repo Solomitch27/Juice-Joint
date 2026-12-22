@@ -44,7 +44,7 @@ If the editor reports that the generator class cannot be found, the C++ module d
 | Interact | E | West face button |
 | Settings | Escape | Menu/Start |
 
-A persistent on-screen MENU button also opens the settings panel for touch users. The panel has a Resume action, lists first-pass controls, and exposes a live look-sensitivity slider plus invert-Y toggle. Those two camera preferences are saved locally. The default Unreal virtual joystick interface remains enabled. The panel and input bindings are new C++ code and still require a real Unreal Editor compile/play test.
+A persistent on-screen MENU button also opens the settings panel for touch users. The panel has a Resume action, lists first-pass controls, and exposes a live look-sensitivity slider plus invert-Y toggle. A small HUD indicator is intended to show the most recently used input device. Those two camera preferences are saved locally. The default Unreal virtual joystick interface remains enabled. The panel and input bindings are new C++ code and still require a real Unreal Editor compile/play test.
 
 ## Acceptance checklist
 
@@ -55,6 +55,7 @@ A persistent on-screen MENU button also opens the settings panel for touch users
 - [ ] Hotel, boardwalk, plaza, market and residential blockout are visible
 - [ ] Escape, gamepad Menu and on-screen MENU open settings; Resume closes it
 - [ ] Camera sensitivity and invert-Y controls change the camera and persist after restarting
+- [ ] Input indicator switches between keyboard/mouse, gamepad and touch when each is used
 - [ ] No fatal errors in Output Log
 
 ## Known limitations
