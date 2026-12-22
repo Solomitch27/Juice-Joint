@@ -10,7 +10,7 @@ class JUICEJOINTCITY_API UJJCitySettingsSaveGame : public USaveGame
     GENERATED_BODY()
 
 public:
-    UPROPERTY(VisibleAnywhere, Category="JUICE JOINT CITY|Settings")
+    UPROPERTY(VisibleAnywhere, SaveGame, Category="JUICE JOINT CITY|Settings")
     float LookSensitivity = 1.0f;
 
     UPROPERTY(VisibleAnywhere, Category="JUICE JOINT CITY|Settings")
