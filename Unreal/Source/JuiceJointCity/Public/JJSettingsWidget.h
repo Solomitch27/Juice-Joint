@@ -25,6 +25,7 @@ public:
     void SetSettingsValues(float Sensitivity, bool bInvertY);
     void SetActiveInputLabel(const FText& Label);
     void SetTouchControlsVisible(bool bVisible);
+    void SetTouchMenuButtonVisible(bool bVisible);
     bool IsMenuOpen() const { return bMenuOpen; }
 
 protected:
