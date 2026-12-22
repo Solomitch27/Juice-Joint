@@ -44,6 +44,7 @@ private:
     };
 
     void SetActiveInputDevice(EJJActiveInputDevice Device);
+    bool IsTouchInputActive() const;
     EJJActiveInputDevice ActiveInputDevice = EJJActiveInputDevice::KeyboardMouse;
 
     UPROPERTY()
