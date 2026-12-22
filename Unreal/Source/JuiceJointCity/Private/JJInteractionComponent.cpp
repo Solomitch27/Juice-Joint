@@ -36,5 +36,14 @@ void UJJInteractionComponent::ServerInteract_Implementation(AActor* Target)
     ACharacter* Character = Cast<ACharacter>(GetOwner());
     if (!Character || !IsValid(Target) || !Target->GetClass()->ImplementsInterface(UJJInteractable::StaticClass())) return;
     if (FVector::DistSquared(Character->GetActorLocation(), Target->GetActorLocation()) > FMath::Square(450.0f)) return;
+
+    FVector ViewLocation;
+    FRotator ViewRotation;
+    Character->GetActorEyesViewPoint(ViewLocation, ViewRotation);
+    FHitResult VisibilityHit;
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(ServerCityInteract), false, Character);
+    if (!GetWorld()->LineTraceSingleByChannel(VisibilityHit, ViewLocation, Target->GetActorLocation(), ECC_Visibility, Params)) return;
+    if (VisibilityHit.GetActor() != Target) return;
+
     IJJInteractable::Execute_Interact(Target, Cast<AJJCityCharacter>(Character));
 }

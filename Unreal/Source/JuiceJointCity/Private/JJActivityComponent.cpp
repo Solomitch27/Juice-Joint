@@ -4,6 +4,7 @@
 #include "JJCityCharacter.h"
 #include "JJCityPlayerState.h"
 #include "GameFramework/Character.h"
+#include "Engine/World.h"
 
 UJJActivityComponent::UJJActivityComponent()
 {
@@ -24,9 +25,17 @@ void UJJActivityComponent::SubmitActivityScore(int32 Score)
 void UJJActivityComponent::ServerStartActivity_Implementation(AJJActivityStation* Station)
 {
     AJJCityCharacter* Character = Cast<AJJCityCharacter>(GetOwner());
-    if (!Character || !IsValid(Station) || ActiveDefinition || !Station->GetActivityDefinition()) return;
+    if (!Character || !IsValid(Station) || ActiveDefinition || !Station->GetActivityDefinition() || !GetWorld()) return;
     if (FVector::DistSquared(Character->GetActorLocation(), Station->GetActorLocation()) > FMath::Square(450.0f)) return;
     if (!Station->CanStartActivity()) return;
+
+    FVector ViewLocation;
+    FRotator ViewRotation;
+    Character->GetActorEyesViewPoint(ViewLocation, ViewRotation);
+    FHitResult VisibilityHit;
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(ServerActivityStart), false, Character);
+    if (!GetWorld()->LineTraceSingleByChannel(VisibilityHit, ViewLocation, Station->GetActorLocation(), ECC_Visibility, Params)) return;
+    if (VisibilityHit.GetActor() != Station) return;
 
     Station->MarkActivityStarted();
     ActiveStation = Station;
