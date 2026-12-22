@@ -39,7 +39,7 @@ Maintain active-input state (KeyboardMouse, Gamepad, Touch). Update action glyph
 - A small on-screen MENU button remains available for touch users and mouse users.
 - The panel is responsive to viewport size and its content scrolls on short/narrow screens.
 - The panel lists current keyboard/mouse, gamepad and touch controls, and has a working Resume action.
-- A small live HUD indicator switches between Keyboard + Mouse, Gamepad and Touch when Unreal receives those input events.
+- A small live HUD indicator switches between Keyboard + Mouse, Gamepad and Touch when Unreal receives key, axis or touch events.
 - A look-sensitivity slider (0.5×–2.0×) and vertical-look inversion checkbox apply immediately and save to a local Unreal SaveGame slot.
 - Escape and the gamepad Menu/Start key toggle the panel.
 - Gamepad sprint is now mapped to left-stick click.
