@@ -302,7 +302,7 @@ function lobbySphere(x,y,z,r,m){const o=new THREE.Mesh(new THREE.SphereGeometry(
 // solid perimeter shell with a 5m entrance gap in the front wall
 lobbyBox(-12,7,485,18,14,1,mat(0x243941));lobbyBox(12,7,485,18,14,1,mat(0x243941));
 lobbyBox(-21,7,500,1,14,30,mat(0x243941));lobbyBox(21,7,500,1,14,30,mat(0x243941));lobbyBox(0,7,515,42,14,1,mat(0x243941));
-addWorldCollider(-5,515,29,.55);\nlobbyBox(0,13,500,42,1,30,walnut);lobbyBox(0,13.65,500,40, .12,28,brass);
+lobbyBox(0,13,500,42,1,30,walnut);lobbyBox(0,13.65,500,40, .12,28,brass);
 lobbyBox(-12,7.5,485,1.2,15,.8,brass);lobbyBox(12,7.5,485,1.2,15,.8,brass);
 addWorldCollider(-12,485,9,.55);addWorldCollider(12,485,9,.55);addWorldCollider(-21,500,.55,15);addWorldCollider(21,500,.55,15);addWorldCollider(0,515,21,.55);
 // stone feature wall, brass inlay and hotel reception
@@ -335,11 +335,10 @@ panel.innerHTML='<div style="color:#f3d58b;font-weight:bold;letter-spacing:2px;m
 document.querySelector('#panelClose').onclick=()=>panel.style.display='none';
 let insideHotel=false,insideCafe=false;
 function showPanel(title,copy){panel.querySelector('div').textContent=title;document.querySelector('#panelCopy').textContent=copy;panel.style.display='block'}
-function useWorld(){if(panel.style.display==='block'){panel.style.display='none';return}
+function useWorld(){const p=player.position;if(panel.style.display==='block'){panel.style.display='none';return}
  if(insideHotel){insideHotel=false;lobby.visible=false;player.position.set(-5,0,-61);return}
  if(insideCafe){insideCafe=false;cafeInterior.visible=false;player.position.set(-100,0,9);return}
  if(Math.hypot(p.x+100,p.z-6)<13){insideCafe=true;cafeInterior.visible=true;player.position.set(-100,0,0);yaw=0;return}
- const p=player.position;
  if(Math.hypot(p.x+5,p.z-(-61))<15){insideHotel=true;lobby.visible=true;player.position.set(0,0,509);yaw=0;return}
  if(Math.hypot(p.x+170,p.z-18)<32){showPanel('BOARDWALK FERRIS WHEEL','Take in the whole coastline from the top. The midway, arcade and waterfront food spots are coming in future builds.');return}
  if(Math.hypot(p.x+200,p.z-45)<35){showPanel('JUICE JOINT MARINA','Boat slips, fishing trips, speedboat rentals and coastal cruising are planned for this marina.');return}
