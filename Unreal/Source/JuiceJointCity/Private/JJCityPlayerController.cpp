@@ -209,7 +209,9 @@ void AJJCityPlayerController::SetActiveInputDevice(EJJActiveInputDevice Device)
         return;
     }
 
-    SettingsWidget->SetTouchControlsVisible(Device == EJJActiveInputDevice::Touch);
+    const bool bTouchActive = Device == EJJActiveInputDevice::Touch;
+    SettingsWidget->SetTouchControlsVisible(bTouchActive);
+    SettingsWidget->SetTouchMenuButtonVisible(bTouchActive);
 
     switch (Device)
     {
