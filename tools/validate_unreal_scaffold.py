@@ -130,6 +130,10 @@ if controller_cpp.exists():
     require("FocusDefaultControl" in data, "player controller does not focus a settings control")
     require("SetIgnoreMoveInput(bOpen)" in data and "SetIgnoreLookInput(bOpen)" in data,
             "settings overlay does not suppress accidental movement/look")
+    require("!bOpen && ActiveInputDevice == EJJActiveInputDevice::Touch" in data,
+            "touch action buttons are not hidden while settings are open")
+    require("TouchSprintReleased();" in data and "TouchJumpReleased();" in data,
+            "opening settings does not release held movement actions")
     require("ActiveInputDevice == EJJActiveInputDevice::Touch" in data and "TouchSprintReleased();" in data and "TouchJumpReleased();" in data,
             "controller does not safely release held sprint on touch-mode transitions")
     require("LoadLocalSettings" in data and "SaveLocalSettings" in data,
