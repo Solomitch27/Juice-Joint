@@ -22,6 +22,7 @@ class JUICEJOINTCITY_API UJJSettingsWidget : public UUserWidget
 public:
     void SetOwningCityController(AJJCityPlayerController* InController);
     void SetMenuOpen(bool bOpen);
+    void FocusDefaultControl();
     void SetSettingsValues(float Sensitivity, bool bInvertY);
     void SetActiveInputLabel(const FText& Label);
     void SetTouchControlsVisible(bool bVisible);
