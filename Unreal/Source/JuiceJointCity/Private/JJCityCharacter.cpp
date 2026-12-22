@@ -39,8 +39,8 @@ void AJJCityCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
     Super::SetupPlayerInputComponent(PlayerInputComponent);
     PlayerInputComponent->BindAxis(TEXT("MoveForward"), this, &AJJCityCharacter::MoveForward);
     PlayerInputComponent->BindAxis(TEXT("MoveRight"), this, &AJJCityCharacter::MoveRight);
-    PlayerInputComponent->BindAxis(TEXT("Turn"), this, &APawn::AddControllerYawInput);
-    PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &APawn::AddControllerPitchInput);
+    PlayerInputComponent->BindAxis(TEXT("Turn"), this, &AJJCityCharacter::LookYaw);
+    PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &AJJCityCharacter::LookPitch);
     PlayerInputComponent->BindAction(TEXT("Jump"), IE_Pressed, this, &ACharacter::Jump);
     PlayerInputComponent->BindAction(TEXT("Jump"), IE_Released, this, &ACharacter::StopJumping);
     PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Pressed, this, &AJJCityCharacter::StartSprint);
@@ -64,6 +64,26 @@ void AJJCityCharacter::MoveRight(float Value)
         const FRotator YawOnly(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
         AddMovementInput(FRotationMatrix(YawOnly).GetUnitAxis(EAxis::Y), Value);
     }
+}
+
+void AJJCityCharacter::LookYaw(float Value)
+{
+    if (!FMath::IsNearlyZero(Value)) AddControllerYawInput(Value * LookSensitivity);
+}
+
+void AJJCityCharacter::LookPitch(float Value)
+{
+    if (!FMath::IsNearlyZero(Value))
+    {
+        const float Direction = bInvertLookY ? -1.0f : 1.0f;
+        AddControllerPitchInput(Value * LookSensitivity * Direction);
+    }
+}
+
+void AJJCityCharacter::SetLookSettings(float Sensitivity, bool bInvertY)
+{
+    LookSensitivity = FMath::Clamp(Sensitivity, 0.5f, 2.0f);
+    bInvertLookY = bInvertY;
 }
 
 void AJJCityCharacter::StartSprint()
