@@ -83,6 +83,12 @@ void AJJCityPlayerController::OnPossess(APawn* InPawn)
     ApplyLocalSettings();
 }
 
+void AJJCityPlayerController::AcknowledgePossession(APawn* P)
+{
+    Super::AcknowledgePossession(P);
+    ApplyLocalSettings();
+}
+
 void AJJCityPlayerController::LoadLocalSettings()
 {
     const FString SlotName = TEXT("JJCityLocalSettings");
