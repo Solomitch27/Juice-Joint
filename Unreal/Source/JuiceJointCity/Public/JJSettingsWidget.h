@@ -23,6 +23,7 @@ public:
     void SetOwningCityController(AJJCityPlayerController* InController);
     void SetMenuOpen(bool bOpen);
     void SetSettingsValues(float Sensitivity, bool bInvertY);
+    void SetActiveInputLabel(const FText& Label);
     bool IsMenuOpen() const { return bMenuOpen; }
 
 protected:
@@ -67,6 +68,9 @@ private:
 
     UPROPERTY()
     TObjectPtr<UTextBlock> SensitivityLabel;
+
+    UPROPERTY()
+    TObjectPtr<UTextBlock> ActiveInputLabel;
 
     bool bMenuOpen = false;
 };
