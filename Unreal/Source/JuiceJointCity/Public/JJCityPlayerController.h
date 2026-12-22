@@ -27,6 +27,8 @@ public:
     void SetSettingsMenuOpen(bool bOpen);
     void SetLookSensitivity(float Sensitivity);
     void SetInvertLookY(bool bInvertY);
+    void TouchJumpPressed();
+    void TouchJumpReleased();
     void TouchSprintPressed();
     void TouchSprintReleased();
     void TouchInteract();
