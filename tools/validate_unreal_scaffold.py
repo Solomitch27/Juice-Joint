@@ -127,10 +127,22 @@ if controller_cpp.exists():
     require('BindAction(TEXT("Pause")' in data, "player controller does not bind Pause")
     require("CreateWidget<UJJSettingsWidget>" in data, "player controller does not create the settings widget")
     require("SetInputMode(GameOnly)" in data, "player controller does not restore game-only input mode")
+    require("LoadLocalSettings" in data and "SaveLocalSettings" in data,
+            "player controller is missing local settings persistence")
+    require("UGameplayStatics::SaveGameToSlot" in data,
+            "player controller does not write local preferences")
 if widget_cpp.exists():
     data = read(widget_cpp)
-    for feature in ("BuildInterface", "HandleMenuButtonClicked", "HandleResumeClicked", "SetMenuOpen"):
+    for feature in ("BuildInterface", "HandleMenuButtonClicked", "HandleResumeClicked",
+                    "HandleSensitivityChanged", "HandleInvertLookChanged", "SetMenuOpen"):
         require(feature in data, f"settings widget is missing {feature}")
+
+settings_save = SOURCE / "Public" / "JJCitySettingsSaveGame.h"
+require(settings_save.exists(), "missing local settings SaveGame class")
+if settings_save.exists():
+    save_text = read(settings_save)
+    require("SaveGame" in save_text and "LookSensitivity" in save_text and "bInvertLookY" in save_text,
+            "SaveGame class does not serialize both camera preferences")
 
 activity_cpp = SOURCE / "Private" / "JJActivityComponent.cpp"
 if activity_cpp.exists() and "ServerFinishActivity_Implementation(int32 Score)" in read(activity_cpp):
