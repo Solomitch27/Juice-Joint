@@ -58,6 +58,8 @@ void AJJCityPlayerController::SetSettingsMenuOpen(bool bOpen)
     }
 
     SettingsWidget->SetMenuOpen(bOpen);
+    SetIgnoreMoveInput(bOpen);
+    SetIgnoreLookInput(bOpen);
 
     if (bOpen)
     {
