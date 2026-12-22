@@ -43,3 +43,8 @@ The workflow runs on pushes and pull requests to `ue5-foundation`, plus manual d
 ## Result
 
 The scaffold is structurally consistent under static repository checks, but it is **not yet a compiled or playable Unreal game**. The first real engine gate remains opening the project with the selected Unreal version, generating project files, compiling the Editor target, and creating/loading a first map.
+
+
+## Validation workflow note
+
+The static include checker intentionally validates module-owned headers only. Unreal Engine headers (for example `CoreMinimal.h`, `Engine/World.h` and `Net/UnrealNetwork.h`) are provided by the engine toolchain and are not present in a plain GitHub runner checkout. The check does not mistake those external engine headers for missing project files.
