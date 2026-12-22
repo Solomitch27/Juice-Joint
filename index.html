@@ -12,7 +12,7 @@ const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,meta
 const cameraBlockers=[];
 const worldColliders=[];
 function addWorldCollider(x,z,hx,hz){worldColliders.push({minX:x-hx,maxX:x+hx,minZ:z-hz,maxZ:z+hz})}
-const sand=mat(0xd8c08a),grass=mat(0x47745b),road=mat(0x303b40),concrete=mat(0xaaa99c),gold=mat(0xc59b4e,.35,.7),glass= new THREE.MeshStandardMaterial({color:0x72b5c0,metalness:.55,roughness:.18}),white=mat(0xe8e1d0),dark=mat(0x14232b),green=mat(0x1e6c53),pink=mat(0xd66e79);
+const sand=mat(0xd8c08a),grass=mat(0x47745b),road=mat(0x303b40),concrete=mat(0xaaa99c),gold=mat(0xc59b4e,.35,.7),glass= new THREE.MeshStandardMaterial({color:0x72b5c0,metalness:.42,roughness:.16,transparent:true,opacity:.68,depthWrite:false,side:THREE.DoubleSide}),white=mat(0xe8e1d0),dark=mat(0x14232b),green=mat(0x1e6c53),pink=mat(0xd66e79);
 function box(x,y,z,sx,sy,sz,material,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;scene.add(o);if(cast)cameraBlockers.push(o);return o}
 function cyl(x,y,z,r1,r2,h,material,seg=16){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),material);o.position.set(x,y,z);o.castShadow=false;scene.add(o);return o}
 function sphere(x,y,z,r,material){const o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
@@ -295,6 +295,14 @@ for(const side of [-1,1]){
  part(leg,new THREE.BoxGeometry(.38,.07,.6),sole,[0,-.88,.1]);
 }
 player.position.set(0,0,35);
+// Soft contact shadow grounds the avatar without expensive full-scene shadow maps.
+const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=128;
+const shctx=shadowCanvas.getContext('2d'),grad=shctx.createRadialGradient(64,64,5,64,64,62);
+grad.addColorStop(0,'rgba(0,0,0,.42)');grad.addColorStop(.55,'rgba(0,0,0,.19)');grad.addColorStop(1,'rgba(0,0,0,0)');
+shctx.fillStyle=grad;shctx.fillRect(0,0,128,128);
+const shadowTex=new THREE.CanvasTexture(shadowCanvas);
+const contactShadow=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.7),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,opacity:.72}));
+contactShadow.rotation.x=-Math.PI/2;contactShadow.position.set(0,.035,0);scene.add(contactShadow);
 let yaw=0,cameraYaw=0,cameraPitch=.22,cameraMode='third',keys={},joy={x:0,y:0},velY=0,moveAmount=0,runHeld=false;
 const camBtn=document.querySelector('#cam'),lookTip=document.querySelector('#lookTip'),runBtn=document.querySelector('#run');
 runBtn.onclick=()=>{runHeld=!runHeld;runBtn.textContent=runHeld?'RUN ON':'RUN';runBtn.classList.toggle('primary',runHeld)};
@@ -406,7 +414,7 @@ function animate(){
   yaw+=delta*Math.min(1,dt*12);player.rotation.y=yaw;
  }
  velY-=19*dt;player.position.y=Math.max(0,player.position.y+velY*dt);if(player.position.y===0)velY=0;
- player.position.x=THREE.MathUtils.clamp(player.position.x,-270,260);player.position.z=THREE.MathUtils.clamp(player.position.z,-270,560);
+ player.position.x=THREE.MathUtils.clamp(player.position.x,-270,260);player.position.z=THREE.MathUtils.clamp(player.position.z,-270,560);contactShadow.position.set(player.position.x,.035,player.position.z);
  const stride=Math.sin(now*((keys.shift||runHeld)?13:9))*Math.min(1,moveAmount*1.25);
  legs[0].rotation.x=stride*.62;legs[1].rotation.x=-stride*.62;
  arms[0].rotation.x=-stride*.52;arms[1].rotation.x=stride*.52;
