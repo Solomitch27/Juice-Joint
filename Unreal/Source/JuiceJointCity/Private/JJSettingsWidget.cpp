@@ -8,6 +8,8 @@
 #include "Components/TextBlock.h"
 #include "Components/VerticalBox.h"
 #include "Components/ScrollBox.h"
+#include "Components/Slider.h"
+#include "Components/CheckBox.h"
 #include "Components/VerticalBoxSlot.h"
 
 void UJJSettingsWidget::SetOwningCityController(AJJCityPlayerController* InController)
@@ -78,6 +80,23 @@ void UJJSettingsWidget::BuildInterface()
     Touch->SetAutoWrapText(true);
     Content->AddChildToVerticalBox(Touch);
 
+    SensitivityLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("SensitivityLabel"));
+    SensitivityLabel->SetText(FText::FromString(TEXT("LOOK SENSITIVITY: 1.0x")));
+    Content->AddChildToVerticalBox(SensitivityLabel);
+
+    SensitivitySlider = WidgetTree->ConstructWidget<USlider>(USlider::StaticClass(), TEXT("SensitivitySlider"));
+    SensitivitySlider->SetValue(1.0f / 3.0f);
+    SensitivitySlider->OnValueChanged.AddDynamic(this, &UJJSettingsWidget::HandleSensitivityChanged);
+    Content->AddChildToVerticalBox(SensitivitySlider);
+
+    UTextBlock* InvertLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("InvertLookLabel"));
+    InvertLabel->SetText(FText::FromString(TEXT("INVERT VERTICAL CAMERA LOOK")));
+    Content->AddChildToVerticalBox(InvertLabel);
+
+    InvertLookCheckBox = WidgetTree->ConstructWidget<UCheckBox>(UCheckBox::StaticClass(), TEXT("InvertLookCheckBox"));
+    InvertLookCheckBox->OnCheckStateChanged.AddDynamic(this, &UJJSettingsWidget::HandleInvertLookChanged);
+    Content->AddChildToVerticalBox(InvertLookCheckBox);
+
     UTextBlock* Notice = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("SettingsNotice"));
     Notice->SetText(FText::FromString(TEXT("FIRST PLAYTEST BUILD  •  Some settings and remapping are not implemented yet.")));
     Notice->SetAutoWrapText(true);
@@ -120,5 +139,45 @@ void UJJSettingsWidget::HandleResumeClicked()
     if (CityController)
     {
         CityController->SetSettingsMenuOpen(false);
+    }
+}
+
+void UJJSettingsWidget::SetSettingsValues(float Sensitivity, bool bInvertY)
+{
+    const float ClampedSensitivity = FMath::Clamp(Sensitivity, 0.5f, 2.0f);
+    if (SensitivitySlider)
+    {
+        SensitivitySlider->SetValue((ClampedSensitivity - 0.5f) / 1.5f);
+    }
+    if (SensitivityLabel)
+    {
+        SensitivityLabel->SetText(FText::FromString(
+            FString::Printf(TEXT("LOOK SENSITIVITY: %.1fx"), ClampedSensitivity)));
+    }
+    if (InvertLookCheckBox)
+    {
+        InvertLookCheckBox->SetIsChecked(bInvertY);
+    }
+}
+
+void UJJSettingsWidget::HandleSensitivityChanged(float Value)
+{
+    const float Sensitivity = 0.5f + (FMath::Clamp(Value, 0.0f, 1.0f) * 1.5f);
+    if (SensitivityLabel)
+    {
+        SensitivityLabel->SetText(FText::FromString(
+            FString::Printf(TEXT("LOOK SENSITIVITY: %.1fx"), Sensitivity)));
+    }
+    if (CityController)
+    {
+        CityController->SetLookSensitivity(Sensitivity);
+    }
+}
+
+void UJJSettingsWidget::HandleInvertLookChanged(bool bChecked)
+{
+    if (CityController)
+    {
+        CityController->SetInvertLookY(bChecked);
     }
 }
