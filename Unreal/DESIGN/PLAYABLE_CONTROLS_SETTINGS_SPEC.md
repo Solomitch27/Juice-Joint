@@ -38,7 +38,7 @@ Maintain active-input state (KeyboardMouse, Gamepad, Touch). Update action glyph
 - A native C++ `UJJSettingsWidget` is created for the local player.
 - A small on-screen MENU button remains available for touch users and mouse users.
 - The panel is responsive to viewport size and its content scrolls on short/narrow screens.
-- The panel lists current keyboard/mouse, gamepad and touch controls, and has a working Resume action.
+- The panel lists current keyboard/mouse, gamepad and touch controls, and has a working Resume action. Its first control receives focus when opened so a gamepad can navigate the vertical control stack.
 - A small live HUD indicator switches between Keyboard + Mouse, Gamepad and Touch when Unreal receives key, axis or touch events. The on-screen MENU chip and contextual touch actions appear only while Touch is the active input mode.
 - A look-sensitivity slider (0.5×–2.0×) and vertical-look inversion checkbox apply immediately and save to a local Unreal SaveGame slot.
 - Escape and the gamepad Menu/Start key toggle the panel.
