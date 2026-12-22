@@ -25,7 +25,7 @@ const water=new THREE.Mesh(new THREE.PlaneGeometry(1200,900),new THREE.MeshStand
 ground(35,-70,34,360,road,-.045);ground(130,-80,24,320,road,-.045);for(let z=-230;z<100;z+=22)box(35,.02,z,1,.06,10,white,false);
 ground(-100,-100,180,22,road,-.045);
 // Grand Juice Hotel
-box(-5,2,-90,62,4,48,dark);const hotelWall=mat(0x253c43,.82),hotelFloor=mat(0x887e70,.9);box(-5,.18,-90,57,.36,43,hotelFloor,false);
+const hotelWall=mat(0x253c43,.82),hotelFloor=mat(0x887e70,.9);box(-5,.18,-90,57,.36,43,hotelFloor,false);
 const hotelFrontZ=-67.8,hotelBackZ=-112.2,hotelLeftX=-34,hotelRightX=24;
 box(-22,24,hotelFrontZ,24,42,1.2,hotelWall);box(12,24,hotelFrontZ,24,42,1.2,hotelWall);box(-5,24,hotelBackZ,58,42,1.2,hotelWall);box(hotelLeftX,24,-90,1.2,42,44,hotelWall);box(hotelRightX,24,-90,1.2,42,44,hotelWall);
 addWorldCollider(-22,hotelFrontZ,12,.7);addWorldCollider(12,hotelFrontZ,12,.7);addWorldCollider(-5,hotelBackZ,29,.7);addWorldCollider(hotelLeftX,-90,.7,22);addWorldCollider(hotelRightX,-90,.7,22);
@@ -70,7 +70,7 @@ addWorldCollider(x,-9.65,10,.35);addWorldCollider(x-9.65,-2,.35,7.5);addWorldCol
   addWorldCollider(x,-9.65,10,.35);addWorldCollider(x-9.65,-2,.35,7.5);addWorldCollider(x+9.65,-2,.35,7.5);
   addWorldCollider(x-7,5.65,2.9,.35);addWorldCollider(x+7,5.65,2.9,.35);
  }
- box(x,8,-2,22,1,18,dark);if(i!==5)box(x,3,6,12,4,.4,glass,false);
+ box(x,8,-2,22,1,18,dark);if(i!==5){box(x-5,3,6,2.5,4,.4,glass,false);box(x+5,3,6,2.5,4,.4,glass,false)}
 }
 // Ferris wheel
 const wheel=new THREE.Group();wheel.position.set(-170,24,18);scene.add(wheel);const ring=new THREE.Mesh(new THREE.TorusGeometry(19,.65,10,64),gold);wheel.add(ring);for(let i=0;i<12;i++){let a=i*Math.PI/6;const spoke=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,38,8),white);spoke.rotation.z=a;wheel.add(spoke);const gond=sphere(Math.cos(a)*19,Math.sin(a)*19,0,1.8,pink);wheel.add(gond)}cyl(-170,12,18,1,1,24,dark);cyl(-170,1,18,12,12,1,concrete);
@@ -350,7 +350,7 @@ for(let x of [-13,13]){
 }
 // feature rug, planters, palms and lamps
 lobbyBox(0,.18,502,15,.08,7,velvet);lobbyBox(0,.24,502,14.3,.04,6.3,brass);
-for(let x of [-18,18]){lobbyBox(x,1.2,488,2.3,2.2,2.3,walnut);lobbyCyl(x,3.5,488,.18,2.5,walnut);for(let j=0;j<5;j++){let a=j*Math.PI*2/5;lobbySphere(x+Math.cos(a)*.65,4.5+Math.sin(a*.5)*.35,488+Math.sin(a)*.65,.8,green)}}
+// Lobby corners kept clear for visibility and collision checks.
 for(let x of [-14,-7,0,7,14]){lobbyCyl(x,12.3,500,.9,.35,brass);lobbySphere(x,11.9,500,.32,warmEmit);const light=new THREE.PointLight(0xffd49a,18,18);light.position.set(x,10.8,500);lobby.add(light)}
 // art panels, wall sconces and floor details
 for(let x of [-8,8]){lobbyBox(x,7,513.45,3.6,4.8,.12,walnut);lobbyBox(x,7,513.34,3.1,4.3,.08,velvet);lobbyBox(x,7,513.25,2.8,.08,.08,brass)}
