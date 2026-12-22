@@ -41,7 +41,7 @@ require(build_cs.exists(), "missing module Build.cs")
 if build_cs.exists():
     build_text = read(build_cs)
     require('public class JuiceJointCity : ModuleRules' in build_text, "Build.cs module class does not match module name")
-    for dep in ("Core", "CoreUObject", "Engine", "InputCore", "UMG"):
+    for dep in ("Core", "CoreUObject", "Engine", "InputCore", "UMG", "Slate", "SlateCore"):
         require(f'"{dep}"' in build_text, f"Build.cs missing dependency {dep}")
 
 for target_name, expected_type in (("JuiceJointCity.Target.cs", "Game"), ("JuiceJointCityEditor.Target.cs", "Editor")):
