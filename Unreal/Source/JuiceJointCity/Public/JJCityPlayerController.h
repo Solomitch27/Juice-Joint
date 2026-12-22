@@ -44,6 +44,7 @@ private:
     };
 
     void SetActiveInputDevice(EJJActiveInputDevice Device);
+    EJJActiveInputDevice ActiveInputDevice = EJJActiveInputDevice::KeyboardMouse;
 
     UPROPERTY()
     TObjectPtr<UJJSettingsWidget> SettingsWidget;
