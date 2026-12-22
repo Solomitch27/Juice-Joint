@@ -76,6 +76,12 @@ void UJJSettingsWidget::BuildInterface()
     Subtitle->SetJustification(ETextJustify::Center);
     Content->AddChildToVerticalBox(Subtitle)->SetPadding(FMargin(0.0f, 0.0f, 0.0f, 16.0f));
 
+    ActiveInputLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("ActiveInputLabel"));
+    ActiveInputLabel->SetText(FText::FromString(TEXT("ACTIVE INPUT: KEYBOARD + MOUSE")));
+    ActiveInputLabel->SetFont(FSlateFontInfo(FName("Roboto"), 13));
+    ActiveInputLabel->SetColorAndOpacity(FSlateColor(FLinearColor(0.28f, 0.82f, 0.72f, 1.0f)));
+    Content->AddChildToVerticalBox(ActiveInputLabel)->SetPadding(FMargin(0.0f, 0.0f, 0.0f, 12.0f));
+
     UTextBlock* Keyboard = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("KeyboardControls"));
     Keyboard->SetText(FText::FromString(TEXT("KEYBOARD + MOUSE\nWASD  Move     •     Mouse  Look\nSPACE  Jump     •     LEFT SHIFT  Sprint\nE  Interact     •     ESC  Open / close menu")));
     Keyboard->SetAutoWrapText(true);
@@ -212,5 +218,14 @@ void UJJSettingsWidget::HandleInvertLookChanged(bool bChecked)
     if (CityController)
     {
         CityController->SetInvertLookY(bChecked);
+    }
+}
+
+
+void UJJSettingsWidget::SetActiveInputLabel(const FText& Label)
+{
+    if (ActiveInputLabel)
+    {
+        ActiveInputLabel->SetText(Label);
     }
 }
