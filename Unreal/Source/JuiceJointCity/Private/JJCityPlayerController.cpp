@@ -160,7 +160,7 @@ void AJJCityPlayerController::SetInvertLookY(bool bInvertY)
 
 bool AJJCityPlayerController::InputKey(const FInputKeyParams& Params)
 {
-    if (Params.Key.IsTouch() || Params.Key.IsVirtual())
+    if (Params.Key.IsTouch() || Params.Key.IsVirtual() || IsTouchInputActive())
     {
         SetActiveInputDevice(EJJActiveInputDevice::Touch);
     }
@@ -178,7 +178,7 @@ bool AJJCityPlayerController::InputAxis(FKey Key, float Delta, float DeltaTime, 
 {
     if (!FMath::IsNearlyZero(Delta))
     {
-        if (Key.IsTouch() || Key.IsVirtual())
+        if (Key.IsTouch() || Key.IsVirtual() || IsTouchInputActive())
         {
             SetActiveInputDevice(EJJActiveInputDevice::Touch);
         }
@@ -205,6 +205,33 @@ bool AJJCityPlayerController::InputTouch(
 {
     SetActiveInputDevice(EJJActiveInputDevice::Touch);
     return Super::InputTouch(Handle, Type, TouchLocation, Force, DeviceTimestamp, TouchpadIndex);
+}
+
+
+bool AJJCityPlayerController::IsTouchInputActive() const
+{
+    const ETouchIndex::Type TouchIndices[] =
+    {
+        ETouchIndex::Touch1,
+        ETouchIndex::Touch2,
+        ETouchIndex::Touch3,
+        ETouchIndex::Touch4,
+        ETouchIndex::Touch5
+    };
+
+    for (ETouchIndex::Type FingerIndex : TouchIndices)
+    {
+        float TouchX = 0.0f;
+        float TouchY = 0.0f;
+        bool bPressed = false;
+        GetInputTouchState(FingerIndex, TouchX, TouchY, bPressed);
+        if (bPressed)
+        {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 void AJJCityPlayerController::SetActiveInputDevice(EJJActiveInputDevice Device)
