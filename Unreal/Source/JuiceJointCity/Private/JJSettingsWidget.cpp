@@ -7,6 +7,7 @@
 #include "Components/CanvasPanelSlot.h"
 #include "Components/TextBlock.h"
 #include "Components/VerticalBox.h"
+#include "Components/ScrollBox.h"
 #include "Components/VerticalBoxSlot.h"
 
 void UJJSettingsWidget::SetOwningCityController(AJJCityPlayerController* InController)
@@ -49,8 +50,10 @@ void UJJSettingsWidget::BuildInterface()
     PanelSlot->SetAnchors(FAnchors(0.04f, 0.10f, 0.96f, 0.90f));
     PanelSlot->SetOffsets(FMargin(0.0f));
 
+    UScrollBox* Scroll = WidgetTree->ConstructWidget<UScrollBox>(UScrollBox::StaticClass(), TEXT("SettingsScroll"));
+    MenuPanel->SetContent(Scroll);
     UVerticalBox* Content = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass(), TEXT("SettingsContent"));
-    MenuPanel->SetContent(Content);
+    Scroll->AddChild(Content);
 
     UTextBlock* Title = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("SettingsTitle"));
     Title->SetText(FText::FromString(TEXT("JUICE JOINT CITY  /  SETTINGS")));
