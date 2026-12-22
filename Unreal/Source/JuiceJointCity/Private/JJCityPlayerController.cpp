@@ -201,6 +201,8 @@ void AJJCityPlayerController::SetActiveInputDevice(EJJActiveInputDevice Device)
         return;
     }
 
+    SettingsWidget->SetTouchControlsVisible(Device == EJJActiveInputDevice::Touch);
+
     switch (Device)
     {
         case EJJActiveInputDevice::Gamepad:
@@ -212,5 +214,30 @@ void AJJCityPlayerController::SetActiveInputDevice(EJJActiveInputDevice Device)
         default:
             SettingsWidget->SetActiveInputLabel(FText::FromString(TEXT("ACTIVE INPUT: KEYBOARD + MOUSE")));
             break;
+    }
+}
+
+
+void AJJCityPlayerController::TouchSprintPressed()
+{
+    if (AJJCityCharacter* CityCharacter = Cast<AJJCityCharacter>(GetPawn()))
+    {
+        CityCharacter->TouchSprintPressed();
+    }
+}
+
+void AJJCityPlayerController::TouchSprintReleased()
+{
+    if (AJJCityCharacter* CityCharacter = Cast<AJJCityCharacter>(GetPawn()))
+    {
+        CityCharacter->TouchSprintReleased();
+    }
+}
+
+void AJJCityPlayerController::TouchInteract()
+{
+    if (AJJCityCharacter* CityCharacter = Cast<AJJCityCharacter>(GetPawn()))
+    {
+        CityCharacter->TouchInteract();
     }
 }
