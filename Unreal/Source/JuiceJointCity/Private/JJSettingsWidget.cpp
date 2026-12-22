@@ -152,6 +152,7 @@ void UJJSettingsWidget::BuildInterface()
     Content->AddChildToVerticalBox(SensitivityLabel)->SetPadding(FMargin(0.0f, 8.0f, 0.0f, 4.0f));
 
     SensitivitySlider = WidgetTree->ConstructWidget<USlider>(USlider::StaticClass(), TEXT("SensitivitySlider"));
+    SensitivitySlider->SetIsFocusable(true);
     SensitivitySlider->SetValue(1.0f / 3.0f);
     SensitivitySlider->OnValueChanged.AddDynamic(this, &UJJSettingsWidget::HandleSensitivityChanged);
     Content->AddChildToVerticalBox(SensitivitySlider);
@@ -163,6 +164,7 @@ void UJJSettingsWidget::BuildInterface()
     Content->AddChildToVerticalBox(InvertLabel)->SetPadding(FMargin(0.0f, 10.0f, 0.0f, 4.0f));
 
     InvertLookCheckBox = WidgetTree->ConstructWidget<UCheckBox>(UCheckBox::StaticClass(), TEXT("InvertLookCheckBox"));
+    InvertLookCheckBox->SetIsFocusable(true);
     InvertLookCheckBox->OnCheckStateChanged.AddDynamic(this, &UJJSettingsWidget::HandleInvertLookChanged);
     Content->AddChildToVerticalBox(InvertLookCheckBox);
 
@@ -259,7 +261,11 @@ void UJJSettingsWidget::HandleInvertLookChanged(bool bChecked)
 
 void UJJSettingsWidget::FocusDefaultControl()
 {
-    if (ResumeButton)
+    if (SensitivitySlider)
+    {
+        SensitivitySlider->SetKeyboardFocus();
+    }
+    else if (ResumeButton)
     {
         ResumeButton->SetKeyboardFocus();
     }
