@@ -39,6 +39,7 @@ Maintain active-input state (KeyboardMouse, Gamepad, Touch). Update action glyph
 - A small on-screen MENU button remains available for touch users and mouse users.
 - The panel is responsive to viewport size and its content scrolls on short/narrow screens.
 - The panel lists current keyboard/mouse, gamepad and touch controls, and has a working Resume action.
+- A look-sensitivity slider (0.5×–2.0×) and vertical-look inversion checkbox apply immediately and save to a local Unreal SaveGame slot.
 - Escape and the gamepad Menu/Start key toggle the panel.
 - Gamepad sprint is now mapped to left-stick click.
 - The project continues to use Unreal's default virtual joystick touch interface as a starter layer.
@@ -46,7 +47,7 @@ Maintain active-input state (KeyboardMouse, Gamepad, Touch). Update action glyph
 ## Not implemented yet
 
 - Input-device tracking and automatic glyph swapping.
-- Real settings controls (sliders, toggles, remapping) and local preference persistence.
+- Full settings suite, remapping and preference categories. Camera sensitivity and vertical inversion are the only implemented persistent settings so far.
 - Editable/contextual touch HUD, custom thumb zones, safe-area editor and opacity/size controls.
 - Map, social wheel, emote wheel, chat and vehicle control actions.
 - Browser gamepad detection and Pixel Streaming frontend handoff.
@@ -109,9 +110,9 @@ Do not claim controller support until a real end-to-end test passes on the named
 
 ## Build order
 
-1. Compile and validate the current C++ menu/player controller in Unreal 5.6.
+1. Compile and validate the current C++ menu/player controller and local settings in Unreal 5.6.
 2. Add input-device tracking and action glyph layer.
-3. Implement real controls/camera/audio/accessibility preferences with local persistence.
+3. Expand saved controls/camera/audio/accessibility preferences and remapping.
 4. Build touch HUD presets, contextual states and safe-area editor.
 5. Add browser controller detection and Pixel Streaming handoff.
 6. Test Xbox and DualSense on Android and desktop; document results.
