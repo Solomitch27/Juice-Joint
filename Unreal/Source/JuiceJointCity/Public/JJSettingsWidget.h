@@ -10,6 +10,9 @@ class UCanvasPanel;
 class UVerticalBox;
 class UTextBlock;
 class UBorder;
+class USlider;
+class UCheckBox;
+class UHorizontalBox;
 
 UCLASS()
 class JUICEJOINTCITY_API UJJSettingsWidget : public UUserWidget
@@ -19,6 +22,7 @@ class JUICEJOINTCITY_API UJJSettingsWidget : public UUserWidget
 public:
     void SetOwningCityController(AJJCityPlayerController* InController);
     void SetMenuOpen(bool bOpen);
+    void SetSettingsValues(float Sensitivity, bool bInvertY);
     bool IsMenuOpen() const { return bMenuOpen; }
 
 protected:
@@ -30,6 +34,12 @@ private:
 
     UFUNCTION()
     void HandleResumeClicked();
+
+    UFUNCTION()
+    void HandleSensitivityChanged(float Value);
+
+    UFUNCTION()
+    void HandleInvertLookChanged(bool bChecked);
 
     void BuildInterface();
     UButton* MakeButton(const FText& Label, UVerticalBox* Parent);
@@ -48,6 +58,15 @@ private:
 
     UPROPERTY()
     TObjectPtr<UButton> ResumeButton;
+
+    UPROPERTY()
+    TObjectPtr<USlider> SensitivitySlider;
+
+    UPROPERTY()
+    TObjectPtr<UCheckBox> InvertLookCheckBox;
+
+    UPROPERTY()
+    TObjectPtr<UTextBlock> SensitivityLabel;
 
     bool bMenuOpen = false;
 };
