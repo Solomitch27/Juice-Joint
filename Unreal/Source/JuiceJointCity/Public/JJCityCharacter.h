@@ -17,6 +17,7 @@ class JUICEJOINTCITY_API AJJCityCharacter : public ACharacter
 public:
     AJJCityCharacter();
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
     UJJActivityComponent* GetActivityComponent() const { return ActivityComponent; }
     void StartVenueActivity(AJJActivityStation* Station);
 
@@ -27,6 +28,13 @@ protected:
     void StartSprint();
     void StopSprint();
     void Interact();
+    void ApplyMovementSpeed();
+
+    UFUNCTION(Server, Reliable)
+    void ServerSetSprinting(bool bNewSprinting);
+
+    UFUNCTION()
+    void OnRep_Sprinting();
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="City|Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
@@ -39,6 +47,9 @@ protected:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="City|Activities")
     TObjectPtr<UJJActivityComponent> ActivityComponent;
+
+    UPROPERTY(ReplicatedUsing=OnRep_Sprinting, BlueprintReadOnly, Category="City|Movement")
+    bool bIsSprinting = false;
 
     UPROPERTY(EditDefaultsOnly, Category="City|Movement")
     float WalkSpeed = 420.0f;

@@ -7,6 +7,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Components/InputComponent.h"
+#include "Net/UnrealNetwork.h"
 
 AJJCityCharacter::AJJCityCharacter()
 {
@@ -26,6 +27,7 @@ AJJCityCharacter::AJJCityCharacter()
 void AJJCityCharacter::BeginPlay()
 {
     Super::BeginPlay();
+    ApplyMovementSpeed();
     if (APlayerController* PC = Cast<APlayerController>(GetController()))
     {
         PC->bShowMouseCursor = false;
@@ -49,23 +51,49 @@ void AJJCityCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 void AJJCityCharacter::MoveForward(float Value)
 {
     if (Controller && !FMath::IsNearlyZero(Value))
-        AddMovementInput(FRotationMatrix(Controller->GetControlRotation()).GetUnitAxis(EAxis::X), Value);
+    {
+        const FRotator YawOnly(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
+        AddMovementInput(FRotationMatrix(YawOnly).GetUnitAxis(EAxis::X), Value);
+    }
 }
 
 void AJJCityCharacter::MoveRight(float Value)
 {
     if (Controller && !FMath::IsNearlyZero(Value))
-        AddMovementInput(FRotationMatrix(Controller->GetControlRotation()).GetUnitAxis(EAxis::Y), Value);
+    {
+        const FRotator YawOnly(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
+        AddMovementInput(FRotationMatrix(YawOnly).GetUnitAxis(EAxis::Y), Value);
+    }
 }
 
 void AJJCityCharacter::StartSprint()
 {
-    GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
+    bIsSprinting = true;
+    ApplyMovementSpeed();
+    if (!HasAuthority()) ServerSetSprinting(true);
 }
 
 void AJJCityCharacter::StopSprint()
 {
-    GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+    bIsSprinting = false;
+    ApplyMovementSpeed();
+    if (!HasAuthority()) ServerSetSprinting(false);
+}
+
+void AJJCityCharacter::ServerSetSprinting_Implementation(bool bNewSprinting)
+{
+    bIsSprinting = bNewSprinting;
+    ApplyMovementSpeed();
+}
+
+void AJJCityCharacter::OnRep_Sprinting()
+{
+    ApplyMovementSpeed();
+}
+
+void AJJCityCharacter::ApplyMovementSpeed()
+{
+    if (GetCharacterMovement()) GetCharacterMovement()->MaxWalkSpeed = bIsSprinting ? SprintSpeed : WalkSpeed;
 }
 
 void AJJCityCharacter::Interact()
@@ -76,4 +104,10 @@ void AJJCityCharacter::Interact()
 void AJJCityCharacter::StartVenueActivity(AJJActivityStation* Station)
 {
     if (ActivityComponent) ActivityComponent->StartActivity(Station);
+}
+
+void AJJCityCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+    DOREPLIFETIME(AJJCityCharacter, bIsSprinting);
 }
