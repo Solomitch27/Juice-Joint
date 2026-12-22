@@ -30,11 +30,11 @@ const hotelFrontZ=-67.8,hotelBackZ=-112.2,hotelLeftX=-34,hotelRightX=24;
 box(-22,24,hotelFrontZ,24,42,1.2,hotelWall);box(12,24,hotelFrontZ,24,42,1.2,hotelWall);box(-5,24,hotelBackZ,58,42,1.2,hotelWall);box(hotelLeftX,24,-90,1.2,42,44,hotelWall);box(hotelRightX,24,-90,1.2,42,44,hotelWall);
 addWorldCollider(-22,hotelFrontZ,12,.7);addWorldCollider(12,hotelFrontZ,12,.7);addWorldCollider(-5,hotelBackZ,29,.7);addWorldCollider(hotelLeftX,-90,.7,22);addWorldCollider(hotelRightX,-90,.7,22);
 box(-5,45,-90,54,2,40,gold);box(-5,47,-90,50,2,36,white);box(-5,8,-67.2,10,16,.5,gold,false);box(-5,16,-67.2,10,.5,.5,gold,false);
-for(let y=10;y<41;y+=8)for(let x=-29;x<22;x+=9)box(x,y,-67,5,4,.35,glass,false);
-box(-5,8,-65,22,13,2,gold);box(-5,10,-63.8,17,10,.5,glass);box(-5,17,-63,24,1,1,gold);
+for(let y=10;y<41;y+=8)for(let x of [-29,-22,-15,5,12,19])box(x,y,-67,5,4,.35,glass,false);
+box(-10,8,-67.2,.7,16,.7,gold,false);box(0,8,-67.2,.7,16,.7,gold,false);box(-5,16,-67.2,10,.7,.7,gold,false);
 const sign=box(-5,36,-66,29,5,.7,gold); // hotel sign
 // hotel crown and pool
-box(-5,51,-90,19,1,14,green);for(let i=0;i<8;i++){cyl(-30+i*7,1,-52,1.2,1.2,2,white);sphere(-30+i*7,3,-52,3,green)}
+box(-5,51,-90,19,1,14,mat(0x267f91,.25,.15));
 // City footprints: collision is registered once; detailed façades are built in the modular architecture pass below.
 // Downtown wall colliders are registered by each walk-in shell.
 // boardwalk shops
@@ -66,7 +66,7 @@ addWorldCollider(x,-9.65,10,.35);addWorldCollider(x-9.65,-2,.35,7.5);addWorldCol
   for(let xx of [-5,0,5]){cyl(x+xx,7.2,-1,.55,.55,.3,gold);sphere(x+xx,6.85,-1,.22,cafeGlow)}
   // textured sign and planters
   box(x,9.6,6,12,1.25,.55,cafeDark);box(x,9.62,6.3,10,.08,.08,gold,false);
-  for(let xx of [-8.7,8.7]){box(x+xx,.8,6.8,1.1,1.5,1.1,cafeWood);sphere(x+xx,2,6.8,.8,green)}
+  // Entry remains clear; no planters in this architecture pass.
   addWorldCollider(x,-9.65,10,.35);addWorldCollider(x-9.65,-2,.35,7.5);addWorldCollider(x+9.65,-2,.35,7.5);
   addWorldCollider(x-7,5.65,2.9,.35);addWorldCollider(x+7,5.65,2.9,.35);
  }
@@ -159,7 +159,7 @@ for(let x=-28;x<=18;x+=7){
 }
 box(-5,7,-59,34,1.1,9,mat(0x253d43),false);
 box(-5,7.8,-54.3,28,.28,.35,gold,false);
-for(let x=-19;x<=9;x+=7){cyl(x,1,-47,.35,.35,2,white,12);sphere(x,2.5,-47,1.8,green)}
+// Exterior planting removed for clean building sightlines.
 // Rooftop mechanical housings and sun screens add believable silhouette
 for(let i=0;i<5;i++){box(-25+i*10,52,-91,5,1.6,5,dark,false);box(-25+i*10,53,-91,4.4,.18,4.4,gold,false)}
 // promenade paving joints and curb edges; avoid coplanar flicker with tiny offsets
@@ -200,14 +200,14 @@ function rooftop(x,z,w,d,h,style){
   roofUnit(x,z-d*.12,w*.42,d*.32,2.2,white);
   for(let j=-1;j<=1;j++)box(x+j*w*.12,y+3,z+d*.24,.18,3,.18,gold,false);
   box(x,y+4.5,z+d*.24,w*.42,.2,.2,gold,false);
-  for(let j of [-1,1]){box(x+j*w*.37,y+.9,z+d*.32,2,1.1,2,planter,false);sphere(x+j*w*.37,y+2,z+d*.32,1.15,foliage)}
+  // Terrace kept clear while the building shell is being validated.
  }else if(style%4===2){
   roofUnit(x,z,w*.52,d*.48,1.1,roofWarm);
   for(let j=-1;j<=1;j++){box(x+j*w*.18,y+1.7,z-d*.31,1.3,1.2,1.3,roofMetal,false)}
   box(x,y+2.45,z-d*.31,w*.58,.18,.18,gold,false);
  }else{
   // rooftop garden
-  for(let j=-1;j<=1;j++){box(x+j*w*.25,y+.25,z,3,.5,d*.65,planter,false);for(let k=-1;k<=1;k++)sphere(x+j*w*.25,y+1,z+k*d*.2,1.1,foliage)}
+  // Roof garden deferred; keep roof geometry uncluttered.
   roofUnit(x,z-d*.3,w*.3,d*.18,1.6,roofDark);
  }
 }
@@ -221,7 +221,7 @@ box(-5,54.35,-90,30,.18,20,glass,false);
 for(let x of [-24,14]){box(x,55,-90,2,1,28,trimMat,false)}
 for(let z of [-102,-78]){box(-5,55,z,40,1,2,trimMat,false)}
 box(-5,55,-88,18,.28,8,mat(0x267f91,.2,.18),false);
-for(let x of [-18,8]){box(x,55.8,-88,2,.7,2,white,false);sphere(x,56.4,-88,.7,green)}
+// Pool deck kept free of vegetation.
 for(let i=0;i<7;i++){let x=-23+i*6;box(x,56,-74,3,.25,2,white,false);box(x,56.6,-74,3,.2,2,gold,false)}
 // a proper civic plaza anchors the hotel/boardwalk transition
 ground(-48,-35,78,48,paving,.035);
@@ -333,7 +333,7 @@ lobbyBox(-12,7,485,18,14,1,mat(0x243941));lobbyBox(12,7,485,18,14,1,mat(0x243941
 lobbyBox(-21,7,500,1,14,30,mat(0x243941));lobbyBox(21,7,500,1,14,30,mat(0x243941));lobbyBox(0,7,515,42,14,1,mat(0x243941));
 lobbyBox(0,13,500,42,1,30,walnut);lobbyBox(0,13.65,500,40, .12,28,brass);
 lobbyBox(-12,7.5,485,1.2,15,.8,brass);lobbyBox(12,7.5,485,1.2,15,.8,brass);
-addWorldCollider(-12,485,9,.55);addWorldCollider(12,485,9,.55);addWorldCollider(-21,500,.55,15);addWorldCollider(21,500,.55,15);addWorldCollider(0,515,21,.55);
+addWorldCollider(-17,-75,9,.55);addWorldCollider(7,-75,9,.55);addWorldCollider(-26,-90,.55,15);addWorldCollider(16,-90,.55,15);addWorldCollider(-5,-105,21,.55);
 // stone feature wall, brass inlay and hotel reception
 lobbyBox(0,6.5,513.9,22,11,.65,marble);lobbyBox(0,10.8,513.45,18,.25,.12,brass);
 lobbyBox(0,2.3,492,13,2.4,2.5,walnut);lobbyBox(0,3.65,492,13,.3,2.6,brass);lobbyBox(0,4.05,492,12.2,.35,2.1,marble);
@@ -354,16 +354,15 @@ for(let x of [-18,18]){lobbyBox(x,1.2,488,2.3,2.2,2.3,walnut);lobbyCyl(x,3.5,488
 for(let x of [-14,-7,0,7,14]){lobbyCyl(x,12.3,500,.9,.35,brass);lobbySphere(x,11.9,500,.32,warmEmit);const light=new THREE.PointLight(0xffd49a,18,18);light.position.set(x,10.8,500);lobby.add(light)}
 // art panels, wall sconces and floor details
 for(let x of [-8,8]){lobbyBox(x,7,513.45,3.6,4.8,.12,walnut);lobbyBox(x,7,513.34,3.1,4.3,.08,velvet);lobbyBox(x,7,513.25,2.8,.08,.08,brass)}
-lobby.visible=false;
+lobby.position.set(-5,0,410);lobby.scale.z=-1;lobby.visible=true;
 const panel=document.createElement('div');panel.id='worldPanel';panel.style.cssText='display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,390px);padding:22px;background:#091b22f5;border:1px solid #d9b76b;border-radius:16px;box-shadow:0 18px 70px #000c;color:#fff;z-index:10;text-align:center;font:14px Arial';
 panel.innerHTML='<div style="color:#f3d58b;font-weight:bold;letter-spacing:2px;margin-bottom:9px">GRAND JUICE HOTEL</div><div id="panelCopy" style="line-height:1.55;color:#d9e5e4"></div><button id="panelClose" style="margin-top:16px;padding:10px 18px;border-radius:9px;border:1px solid #d9b76b;background:#152b32;color:#ffe6a8;font-weight:bold">CLOSE</button>';document.body.appendChild(panel);
 document.querySelector('#panelClose').onclick=()=>panel.style.display='none';
 let insideHotel=false;
+function pInsideHotel(p){return p.x>-25&&p.x<15&&p.z>-109&&p.z<-72}
 function showPanel(title,copy){panel.querySelector('div').textContent=title;document.querySelector('#panelCopy').textContent=copy;panel.style.display='block'}
 function useWorld(){const p=player.position;if(panel.style.display==='block'){panel.style.display='none';return}
- if(insideHotel){insideHotel=false;lobby.visible=false;player.position.set(-5,0,-61);return}
  if(Math.hypot(p.x+100,p.z-6)<13){showPanel('TIDELINE CAFE','Welcome inside. The café is a walk-in space with a counter, menu wall, seating and warm pendant lights.');return}
- if(Math.hypot(p.x+5,p.z-(-61))<15){insideHotel=true;lobby.visible=true;player.position.set(0,0,509);yaw=0;return}
  if(Math.hypot(p.x+170,p.z-18)<32){showPanel('BOARDWALK FERRIS WHEEL','Take in the whole coastline from the top. The midway, arcade and waterfront food spots are coming in future builds.');return}
  if(Math.hypot(p.x+200,p.z-45)<35){showPanel('JUICE JOINT MARINA','Boat slips, fishing trips, speedboat rentals and coastal cruising are planned for this marina.');return}
  if(p.z< -125){showPanel('DOWNTOWN','The city center is taking shape. Shops, cafés, garages and player hangouts will fill these streets.');return}
@@ -433,7 +432,7 @@ function animate(){
   camera.position.lerp(cameraSafe,follow);
   camera.up.set(0,1,0);camera.lookAt(cameraTarget);
  }
- const z=player.position.z;
+ const z=player.position.z;insideHotel=pInsideHotel(player.position);
  document.querySelector('#loc').textContent=insideHotel?'GRAND JUICE HOTEL • LOBBY':z>10?'BOARDWALK & MARINA':z>-120?'GRAND JUICE HOTEL DISTRICT':'DOWNTOWN';
  renderer.render(scene,camera);
 }
