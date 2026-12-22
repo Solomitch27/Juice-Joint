@@ -21,6 +21,8 @@ void AJJCityPlayerController::BeginPlay()
     }
 
     bShowMouseCursor = false;
+    bEnableTouchEvents = true;
+    bEnableClickEvents = true;
     FInputModeGameOnly GameOnly;
     SetInputMode(GameOnly);
 }
