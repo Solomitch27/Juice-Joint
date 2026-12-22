@@ -140,6 +140,8 @@ if controller_cpp.exists():
             "player controller does not detect gamepad input")
     require("InputTouch(" in data and "EJJActiveInputDevice::Touch" in data,
             "player controller does not detect touch input")
+    require("IsTouchInputActive" in data and "GetInputTouchState" in data,
+            "player controller does not disambiguate virtual touch joysticks from gamepads")
     require("InputAxis(FKey Key" in data and "Key.IsVirtual()" in data,
             "player controller does not detect active input from axes")
     for touch_action in ("TouchJumpPressed", "TouchJumpReleased", "TouchSprintPressed", "TouchSprintReleased", "TouchInteract"):
