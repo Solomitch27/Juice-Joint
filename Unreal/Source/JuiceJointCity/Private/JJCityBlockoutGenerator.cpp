@@ -3,6 +3,7 @@
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Materials/Material.h"
 #include "Materials/MaterialInstanceDynamic.h"
 
 AJJCityBlockoutGenerator::AJJCityBlockoutGenerator()
@@ -50,6 +51,7 @@ void AJJCityBlockoutGenerator::AddBlock(
     Block->SetCollisionProfileName(TEXT("BlockAll"));
     Block->SetGenerateOverlapEvents(false);
     Block->SetupAttachment(GetRootComponent());
+    AddInstanceComponent(Block);
     Block->RegisterComponent();
 
     const FVector ScaledDimensions = Dimensions * LayoutScale;
