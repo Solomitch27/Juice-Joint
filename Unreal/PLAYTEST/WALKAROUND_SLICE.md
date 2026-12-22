@@ -44,7 +44,7 @@ If the editor reports that the generator class cannot be found, the C++ module d
 | Interact | E | West face button |
 | Settings | Escape | Menu/Start |
 
-A persistent on-screen MENU button also opens the settings panel for touch users. The panel has a Resume action, lists first-pass controls, and exposes a live look-sensitivity slider plus invert-Y toggle. A small HUD indicator is intended to show the most recently used input device. Those two camera preferences are saved locally. The default Unreal virtual joystick interface remains enabled. The panel and input bindings are new C++ code and still require a real Unreal Editor compile/play test.
+A persistent on-screen MENU button also opens the settings panel for touch users. The panel has a Resume action, lists first-pass controls, and exposes a live look-sensitivity slider plus invert-Y toggle. A small HUD indicator is intended to show the most recently used input device. Those two camera preferences are saved locally. The default Unreal virtual joystick interface remains enabled. After a touch event, contextual INTERACT and hold-to-SPRINT buttons appear; they hide when keyboard/mouse or gamepad input takes over. The panel and input bindings are new C++ code and still require a real Unreal Editor compile/play test.
 
 ## Acceptance checklist
 
@@ -56,6 +56,7 @@ A persistent on-screen MENU button also opens the settings panel for touch users
 - [ ] Escape, gamepad Menu and on-screen MENU open settings; Resume closes it
 - [ ] Camera sensitivity and invert-Y controls change the camera and persist after restarting
 - [ ] Input indicator switches between keyboard/mouse, gamepad and touch when each is used
+- [ ] Touch reveals Interact and hold-to-Sprint buttons; switching to keyboard/gamepad hides them
 - [ ] No fatal errors in Output Log
 
 ## Known limitations
@@ -63,5 +64,5 @@ A persistent on-screen MENU button also opens the settings panel for touch users
 - No authored `.umap` is checked into this branch yet; the script creates it inside the local Unreal project.
 - No final environment art, collision polish, building interiors, vehicles, NPCs, activity stations, multiplayer server, persistence or Pixel Streaming deployment yet.
 - The generator creates primitive placeholder geometry and may need collision/lighting adjustments after the first Editor run.
-- Settings currently include only persistent camera sensitivity and invert-Y; full remapping, other preference categories and editable touch HUD are not implemented.
+- Settings currently include only persistent camera sensitivity and invert-Y; full remapping, other preference categories and editable/repositionable touch HUD are not implemented.
 - Do not merge this branch into `main`; the live Three.js site remains untouched.
