@@ -67,7 +67,7 @@ void AJJCityPlayerController::SetSettingsMenuOpen(bool bOpen)
         FInputModeGameAndUI GameAndUI;
         GameAndUI.SetHideCursorDuringCapture(false);
         SetInputMode(GameAndUI);
-        SettingsWidget->SetKeyboardFocus();
+        SettingsWidget->FocusDefaultControl();
     }
     else
     {
