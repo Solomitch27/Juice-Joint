@@ -21,6 +21,8 @@ public:
     UJJActivityComponent* GetActivityComponent() const { return ActivityComponent; }
     void StartVenueActivity(AJJActivityStation* Station);
     void SetLookSettings(float Sensitivity, bool bInvertY);
+    void TouchJumpPressed() { Jump(); }
+    void TouchJumpReleased() { StopJumping(); }
     void TouchSprintPressed() { StartSprint(); }
     void TouchSprintReleased() { StopSprint(); }
     void TouchInteract() { Interact(); }
