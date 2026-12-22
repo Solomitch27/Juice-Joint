@@ -61,7 +61,7 @@ void UJJSettingsWidget::BuildInterface()
     TouchInteractButton->AddChild(InteractLabel);
     TouchInteractButton->OnClicked.AddDynamic(this, &UJJSettingsWidget::HandleInteractClicked);
     UCanvasPanelSlot* InteractSlot = RootCanvas->AddChildToCanvas(TouchInteractButton);
-    InteractSlot->SetAnchors(FAnchors(1.0f, 0.58f, 1.0f, 0.58f));
+    InteractSlot->SetAnchors(FAnchors(1.0f, 0.36f, 1.0f, 0.36f));
     InteractSlot->SetAlignment(FVector2D(1.0f, 0.0f));
     InteractSlot->SetPosition(FVector2D(-22.0f, 0.0f));
     InteractSlot->SetSize(FVector2D(108.0f, 62.0f));
@@ -81,6 +81,22 @@ void UJJSettingsWidget::BuildInterface()
     SprintSlot->SetAlignment(FVector2D(1.0f, 0.0f));
     SprintSlot->SetPosition(FVector2D(-22.0f, 70.0f));
     SprintSlot->SetSize(FVector2D(108.0f, 62.0f));
+
+    TouchJumpButton = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), TEXT("TouchJump"));
+    TouchJumpButton->SetToolTipText(FText::FromString(TEXT("Hold to jump")));
+    UTextBlock* JumpLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("TouchJumpLabel"));
+    JumpLabel->SetText(FText::FromString(TEXT("JUMP")));
+    JumpLabel->SetFont(FSlateFontInfo(FName("Roboto"), 13));
+    JumpLabel->SetColorAndOpacity(FSlateColor(FLinearColor(0.94f, 0.90f, 0.80f, 1.0f)));
+    JumpLabel->SetJustification(ETextJustify::Center);
+    TouchJumpButton->AddChild(JumpLabel);
+    TouchJumpButton->OnPressed.AddDynamic(this, &UJJSettingsWidget::HandleJumpPressed);
+    TouchJumpButton->OnReleased.AddDynamic(this, &UJJSettingsWidget::HandleJumpReleased);
+    UCanvasPanelSlot* JumpSlot = RootCanvas->AddChildToCanvas(TouchJumpButton);
+    JumpSlot->SetAnchors(FAnchors(1.0f, 0.36f, 1.0f, 0.36f));
+    JumpSlot->SetAlignment(FVector2D(1.0f, 0.0f));
+    JumpSlot->SetPosition(FVector2D(-22.0f, 140.0f));
+    JumpSlot->SetSize(FVector2D(108.0f, 62.0f));
 
     MenuPanel = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("SettingsPanel"));
     MenuPanel->SetPadding(FMargin(26.0f));
@@ -291,6 +307,10 @@ void UJJSettingsWidget::SetTouchControlsVisible(bool bVisible)
     {
         TouchInteractButton->SetVisibility(Visibility);
     }
+    if (TouchJumpButton)
+    {
+        TouchJumpButton->SetVisibility(Visibility);
+    }
 }
 
 void UJJSettingsWidget::SetTouchMenuButtonVisible(bool bVisible)
@@ -298,6 +318,23 @@ void UJJSettingsWidget::SetTouchMenuButtonVisible(bool bVisible)
     if (MenuButton)
     {
         MenuButton->SetVisibility(bVisible ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
+    }
+}
+
+
+void UJJSettingsWidget::HandleJumpPressed()
+{
+    if (CityController)
+    {
+        CityController->TouchJumpPressed();
+    }
+}
+
+void UJJSettingsWidget::HandleJumpReleased()
+{
+    if (CityController)
+    {
+        CityController->TouchJumpReleased();
     }
 }
 
