@@ -179,14 +179,14 @@ if communication_types.exists():
                    "EJJCommunicationConnectionState", "FJJCommunicationParticipant"):
         require(symbol in comm_text, f"communication data model is missing {symbol}")
     for channel in ("Proximity", "Party", "Team", "Direct", "LocalText", "PartyText", "TeamText"):
-        require(re.search(r"\\b" + channel + r"\\b", comm_text) is not None,
+        require(re.search(r"\b + channel + r"\b, comm_text) is not None,
                 f"communication channel scope is missing {channel}")
 
 if settings_save.exists():
     for field in ("bVoiceChatEnabled", "bMicrophoneMuted", "bDeafenAllVoice",
                   "VoiceTransmitMode", "VoiceInputVolume", "VoiceOutputVolume",
                   "VoiceProximityRange", "bTextChatEnabled"):
-        require(re.search(r"UPROPERTY\\([^)]*SaveGame[^)]*\\)\\s+(?:bool|float|EJJVoiceTransmitMode)\\s+" + field,
+        require(re.search(r"UPROPERTY\([^)]*SaveGame[^)]*\)\s+(?:bool|float|EJJVoiceTransmitMode)\\s+" + field,
                           save_text) is not None,
                 f"SaveGame class does not serialize communication preference {field}")
     require("bVoiceChatEnabled = false" in save_text and "bMicrophoneMuted = true" in save_text,
