@@ -10,6 +10,8 @@
 #include "Components/ScrollBox.h"
 #include "Components/Slider.h"
 #include "Components/CheckBox.h"
+#include "Fonts/SlateFontInfo.h"
+#include "Styling/SlateColor.h"
 #include "Components/VerticalBoxSlot.h"
 
 void UJJSettingsWidget::SetOwningCityController(AJJCityPlayerController* InController)
@@ -37,6 +39,9 @@ void UJJSettingsWidget::BuildInterface()
     MenuButton->SetToolTipText(FText::FromString(TEXT("Open settings")));
     UTextBlock* MenuLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("MenuLabel"));
     MenuLabel->SetText(FText::FromString(TEXT("MENU  ☰")));
+    MenuLabel->SetFont(FSlateFontInfo(FName("Roboto"), 14));
+    MenuLabel->SetColorAndOpacity(FSlateColor(FLinearColor(0.92f, 0.86f, 0.70f, 1.0f)));
+    MenuLabel->SetJustification(ETextJustify::Center);
     MenuButton->AddChild(MenuLabel);
     MenuButton->OnClicked.AddDynamic(this, &UJJSettingsWidget::HandleMenuButtonClicked);
     UCanvasPanelSlot* MenuSlot = RootCanvas->AddChildToCanvas(MenuButton);
@@ -59,30 +64,44 @@ void UJJSettingsWidget::BuildInterface()
 
     UTextBlock* Title = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("SettingsTitle"));
     Title->SetText(FText::FromString(TEXT("JUICE JOINT CITY  /  SETTINGS")));
-    Content->AddChildToVerticalBox(Title);
+    Title->SetFont(FSlateFontInfo(FName("Roboto"), 24));
+    Title->SetColorAndOpacity(FSlateColor(FLinearColor(0.94f, 0.82f, 0.57f, 1.0f)));
+    Title->SetJustification(ETextJustify::Center);
+    Content->AddChildToVerticalBox(Title)->SetPadding(FMargin(0.0f, 0.0f, 0.0f, 8.0f));
 
     UTextBlock* Subtitle = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("SettingsSubtitle"));
     Subtitle->SetText(FText::FromString(TEXT("CONTROLS  •  INPUT  •  ACCESSIBILITY")));
-    Content->AddChildToVerticalBox(Subtitle);
+    Subtitle->SetFont(FSlateFontInfo(FName("Roboto"), 12));
+    Subtitle->SetColorAndOpacity(FSlateColor(FLinearColor(0.28f, 0.82f, 0.72f, 1.0f)));
+    Subtitle->SetJustification(ETextJustify::Center);
+    Content->AddChildToVerticalBox(Subtitle)->SetPadding(FMargin(0.0f, 0.0f, 0.0f, 16.0f));
 
     UTextBlock* Keyboard = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("KeyboardControls"));
     Keyboard->SetText(FText::FromString(TEXT("KEYBOARD + MOUSE\nWASD  Move     •     Mouse  Look\nSPACE  Jump     •     LEFT SHIFT  Sprint\nE  Interact     •     ESC  Open / close menu")));
     Keyboard->SetAutoWrapText(true);
-    Content->AddChildToVerticalBox(Keyboard);
+    Keyboard->SetFont(FSlateFontInfo(FName("Roboto"), 16));
+    Keyboard->SetColorAndOpacity(FSlateColor(FLinearColor(0.88f, 0.91f, 0.92f, 1.0f)));
+    Content->AddChildToVerticalBox(Keyboard)->SetPadding(FMargin(0.0f, 0.6f, 0.0f, 12.0f));
 
     UTextBlock* Gamepad = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("GamepadControls"));
     Gamepad->SetText(FText::FromString(TEXT("GAMEPAD\nLeft Stick  Move     •     Right Stick  Look\nA / Cross  Jump     •     X / Square  Interact\nLeft Stick Click  Sprint     •     Menu  Settings")));
     Gamepad->SetAutoWrapText(true);
-    Content->AddChildToVerticalBox(Gamepad);
+    Gamepad->SetFont(FSlateFontInfo(FName("Roboto"), 16));
+    Gamepad->SetColorAndOpacity(FSlateColor(FLinearColor(0.88f, 0.91f, 0.92f, 1.0f)));
+    Content->AddChildToVerticalBox(Gamepad)->SetPadding(FMargin(0.0f, 0.6f, 0.0f, 12.0f));
 
     UTextBlock* Touch = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("TouchControls"));
     Touch->SetText(FText::FromString(TEXT("TOUCH\nVirtual joystick input is enabled. Use the on-screen MENU button to open this panel. A custom movable, contextual touch HUD is the next implementation step.")));
     Touch->SetAutoWrapText(true);
-    Content->AddChildToVerticalBox(Touch);
+    Touch->SetFont(FSlateFontInfo(FName("Roboto"), 16));
+    Touch->SetColorAndOpacity(FSlateColor(FLinearColor(0.70f, 0.82f, 0.84f, 1.0f)));
+    Content->AddChildToVerticalBox(Touch)->SetPadding(FMargin(0.0f, 0.6f, 0.0f, 12.0f));
 
     SensitivityLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("SensitivityLabel"));
     SensitivityLabel->SetText(FText::FromString(TEXT("LOOK SENSITIVITY: 1.0x")));
-    Content->AddChildToVerticalBox(SensitivityLabel);
+    SensitivityLabel->SetFont(FSlateFontInfo(FName("Roboto"), 16));
+    SensitivityLabel->SetColorAndOpacity(FSlateColor(FLinearColor(0.94f, 0.82f, 0.57f, 1.0f)));
+    Content->AddChildToVerticalBox(SensitivityLabel)->SetPadding(FMargin(0.0f, 8.0f, 0.0f, 4.0f));
 
     SensitivitySlider = WidgetTree->ConstructWidget<USlider>(USlider::StaticClass(), TEXT("SensitivitySlider"));
     SensitivitySlider->SetValue(1.0f / 3.0f);
@@ -91,7 +110,9 @@ void UJJSettingsWidget::BuildInterface()
 
     UTextBlock* InvertLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("InvertLookLabel"));
     InvertLabel->SetText(FText::FromString(TEXT("INVERT VERTICAL CAMERA LOOK")));
-    Content->AddChildToVerticalBox(InvertLabel);
+    InvertLabel->SetFont(FSlateFontInfo(FName("Roboto"), 14));
+    InvertLabel->SetColorAndOpacity(FSlateColor(FLinearColor(0.88f, 0.91f, 0.92f, 1.0f)));
+    Content->AddChildToVerticalBox(InvertLabel)->SetPadding(FMargin(0.0f, 10.0f, 0.0f, 4.0f));
 
     InvertLookCheckBox = WidgetTree->ConstructWidget<UCheckBox>(UCheckBox::StaticClass(), TEXT("InvertLookCheckBox"));
     InvertLookCheckBox->OnCheckStateChanged.AddDynamic(this, &UJJSettingsWidget::HandleInvertLookChanged);
@@ -100,7 +121,9 @@ void UJJSettingsWidget::BuildInterface()
     UTextBlock* Notice = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("SettingsNotice"));
     Notice->SetText(FText::FromString(TEXT("FIRST PLAYTEST BUILD  •  Some settings and remapping are not implemented yet.")));
     Notice->SetAutoWrapText(true);
-    Content->AddChildToVerticalBox(Notice);
+    Notice->SetFont(FSlateFontInfo(FName("Roboto"), 12));
+    Notice->SetColorAndOpacity(FSlateColor(FLinearColor(0.58f, 0.68f, 0.70f, 1.0f)));
+    Content->AddChildToVerticalBox(Notice)->SetPadding(FMargin(0.0f, 16.0f, 0.0f, 12.0f));
 
     ResumeButton = MakeButton(FText::FromString(TEXT("RESUME CITY")), Content);
     ResumeButton->OnClicked.AddDynamic(this, &UJJSettingsWidget::HandleResumeClicked);
@@ -112,6 +135,9 @@ UButton* UJJSettingsWidget::MakeButton(const FText& Label, UVerticalBox* Parent)
     Button->SetIsFocusable(true);
     UTextBlock* Text = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass());
     Text->SetText(Label);
+    Text->SetFont(FSlateFontInfo(FName("Roboto"), 15));
+    Text->SetColorAndOpacity(FSlateColor(FLinearColor(0.94f, 0.90f, 0.80f, 1.0f)));
+    Text->SetJustification(ETextJustify::Center);
     Button->AddChild(Text);
     Parent->AddChildToVerticalBox(Button);
     return Button;
