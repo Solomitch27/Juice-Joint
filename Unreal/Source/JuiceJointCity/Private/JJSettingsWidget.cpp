@@ -70,7 +70,7 @@ void UJJSettingsWidget::BuildInterface()
     Content->AddChildToVerticalBox(Title)->SetPadding(FMargin(0.0f, 0.0f, 0.0f, 8.0f));
 
     UTextBlock* Subtitle = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("SettingsSubtitle"));
-    Subtitle->SetText(FText::FromString(TEXT("CONTROLS  •  INPUT  •  ACCESSIBILITY")));
+    Subtitle->SetText(FText::FromString(TEXT("CONTROLS  •  CAMERA  •  DEVICE SETUP")));
     Subtitle->SetFont(FSlateFontInfo(FName("Roboto"), 12));
     Subtitle->SetColorAndOpacity(FSlateColor(FLinearColor(0.28f, 0.82f, 0.72f, 1.0f)));
     Subtitle->SetJustification(ETextJustify::Center);
@@ -96,6 +96,13 @@ void UJJSettingsWidget::BuildInterface()
     Touch->SetFont(FSlateFontInfo(FName("Roboto"), 16));
     Touch->SetColorAndOpacity(FSlateColor(FLinearColor(0.70f, 0.82f, 0.84f, 1.0f)));
     Content->AddChildToVerticalBox(Touch)->SetPadding(FMargin(0.0f, 0.6f, 0.0f, 12.0f));
+
+    UTextBlock* Pairing = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("ControllerPairing"));
+    Pairing->SetText(FText::FromString(TEXT("CONNECT A BLUETOOTH CONTROLLER\\nAndroid: put the controller in pairing mode, open Settings > Connected devices > Pair new device, select it, then return here. Browser/Pixel Streaming forwarding still needs an end-to-end device test.")));
+    Pairing->SetAutoWrapText(true);
+    Pairing->SetFont(FSlateFontInfo(FName("Roboto"), 13));
+    Pairing->SetColorAndOpacity(FSlateColor(FLinearColor(0.65f, 0.78f, 0.82f, 1.0f)));
+    Content->AddChildToVerticalBox(Pairing)->SetPadding(FMargin(0.0f, 10.0f, 0.0f, 12.0f));
 
     SensitivityLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("SensitivityLabel"));
     SensitivityLabel->SetText(FText::FromString(TEXT("LOOK SENSITIVITY: 1.0x")));
