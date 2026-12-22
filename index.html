@@ -31,8 +31,8 @@ box(-5,8,-65,22,13,2,gold);box(-5,10,-63.8,17,10,.5,glass);box(-5,17,-63,24,1,1,
 const sign=box(-5,36,-66,29,5,.7,gold); // hotel sign
 // hotel crown and pool
 box(-5,51,-90,19,1,14,green);for(let i=0;i<8;i++){cyl(-30+i*7,1,-52,1.2,1.2,2,white);sphere(-30+i*7,3,-52,3,green)}
-// city blocks
-for(let i=0;i<16;i++){let x=65+(i%4)*34,z=-220+Math.floor(i/4)*54,h=15+(i*17%33);box(x,h/2,z,23,h,27,[mat(0x607b7b),mat(0x9b8067),mat(0x405b69),mat(0xb5a184)][i%4]);addWorldCollider(x,z,11.5,13.5);for(let yy=5;yy<h-3;yy+=7)for(let xx=-8;xx<=8;xx+=8)box(x+xx,yy,z+13.7,4,3,.25,glass,false)}
+// City footprints: collision is registered once; detailed façades are built in the modular architecture pass below.
+for(let i=0;i<16;i++){let x=65+(i%4)*34,z=-220+Math.floor(i/4)*54;addWorldCollider(x,z,11.5,13.5)}
 // boardwalk shops
 for(let i=0;i<9;i++){
  let x=-235+i*27;
@@ -94,6 +94,33 @@ concrete.map=surfaceTexture('#aaa99c','concrete',12,4);concrete.color.set(0xffff
 /* layered façades: recessed glazing, mullions, balcony slabs, parapets and rooftop plant */
 const facadeMats=[mat(0xb8ad98,.88),mat(0x8c9b98,.82),mat(0xc9b99f,.9),mat(0x657b80,.7)];
 const trimMat=mat(0xe0d4bd,.55),frameMat=mat(0x35464a,.38,.25),balconyMat=mat(0x596c69,.5,.35);
+/* ARCHITECTURAL SURFACE PASS — subtle masonry relief, stucco grain and real window glazing */
+function facadeMaps(index){
+ const colorCanvas=document.createElement('canvas'),heightCanvas=document.createElement('canvas');
+ colorCanvas.width=colorCanvas.height=heightCanvas.width=heightCanvas.height=512;
+ const c=colorCanvas.getContext('2d'),b=heightCanvas.getContext('2d');
+ const palettes=[['#9c9282','#c2b7a4'],['#778783','#aab3aa'],['#b3a28b','#d3c2a7'],['#566d72','#87979a']];
+ const [base,light]=palettes[index%palettes.length];c.fillStyle=base;c.fillRect(0,0,512,512);b.fillStyle='#9a9a9a';b.fillRect(0,0,512,512);
+ let seed=143+index*997;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ if(index===0||index===3){
+  const brickH=32,brickW=86;
+  for(let row=0;row<16;row++){let off=row%2?0:43;for(let x=-brickW;x<512+brickW;x+=brickW){let xx=x+off,yy=row*brickH;
+   c.fillStyle=rnd()>.5?base:light;c.globalAlpha=.22+rnd()*.18;c.fillRect(xx+1,yy+1,brickW-2,brickH-2);c.globalAlpha=1;
+   c.strokeStyle='rgba(30,35,35,.34)';c.lineWidth=2;c.strokeRect(xx+1,yy+1,brickW-2,brickH-2);
+   b.fillStyle='#bcbcbc';b.fillRect(xx+2,yy+2,brickW-4,brickH-4);b.strokeStyle='#666';b.lineWidth=2;b.strokeRect(xx+1,yy+1,brickW-2,brickH-2);
+  }}
+ }else{
+  for(let i=0;i<14000;i++){let x=rnd()*512,y=rnd()*512,v=125+Math.floor(rnd()*110);c.fillStyle='rgba('+v+','+v+','+v+','+(0.025+rnd()*.07)+')';c.fillRect(x,y,1+rnd()*2,1+rnd()*2);let q=125+Math.floor(rnd()*100);b.fillStyle='rgba('+q+','+q+','+q+',.22)';b.fillRect(x,y,2,2)}
+  for(let y=0;y<512;y+=128){c.fillStyle='rgba(40,45,42,.09)';c.fillRect(0,y,512,2);b.fillStyle='#777';b.fillRect(0,y,512,2)}
+ }
+ c.globalAlpha=1;
+ const map=new THREE.CanvasTexture(colorCanvas),bump=new THREE.CanvasTexture(heightCanvas);
+ map.colorSpace=THREE.SRGBColorSpace;map.wrapS=map.wrapT=bump.wrapS=bump.wrapT=THREE.RepeatWrapping;map.repeat.set(2,2);bump.repeat.set(2,2);
+ map.anisotropy=bump.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+ return {map,bump};
+}
+facadeMats.forEach((m,i)=>{const maps=facadeMaps(i);m.map=maps.map;m.bumpMap=maps.bump;m.bumpScale=.065;m.color.set(0xffffff);m.roughness=.88;m.metalness=.025;m.needsUpdate=true});
+
 function detailedBlock(x,z,w,d,h,style){
  const wall=facadeMats[style%facadeMats.length];
  box(x,h/2,z,w,h,d,wall);
