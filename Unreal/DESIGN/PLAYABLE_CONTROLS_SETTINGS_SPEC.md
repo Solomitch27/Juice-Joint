@@ -39,6 +39,7 @@ Maintain active-input state (KeyboardMouse, Gamepad, Touch). Update action glyph
 - A small on-screen MENU button remains available for touch users and mouse users.
 - The panel is responsive to viewport size and its content scrolls on short/narrow screens.
 - The panel lists current keyboard/mouse, gamepad and touch controls, and has a working Resume action.
+- A small live HUD indicator switches between Keyboard + Mouse, Gamepad and Touch when Unreal receives those input events.
 - A look-sensitivity slider (0.5×–2.0×) and vertical-look inversion checkbox apply immediately and save to a local Unreal SaveGame slot.
 - Escape and the gamepad Menu/Start key toggle the panel.
 - Gamepad sprint is now mapped to left-stick click.
@@ -46,7 +47,7 @@ Maintain active-input state (KeyboardMouse, Gamepad, Touch). Update action glyph
 
 ## Not implemented yet
 
-- Input-device tracking and automatic glyph swapping.
+- Automatic action-glyph swapping and per-action prompt replacement. The first live device label is implemented, but has not been device-tested.
 - Full settings suite, remapping and preference categories. Camera sensitivity and vertical inversion are the only implemented persistent settings so far.
 - Editable/contextual touch HUD, custom thumb zones, safe-area editor and opacity/size controls.
 - Map, social wheel, emote wheel, chat and vehicle control actions.
@@ -99,6 +100,7 @@ Do not claim controller support until a real end-to-end test passes on the named
 
 - Keyboard and gamepad can both move/look/jump/sprint/interact.
 - Player can open and close pause/settings with keyboard, gamepad and touch.
+- Active input indicator changes for keyboard/mouse, gamepad and touch events.
 - The panel fits and remains scrollable on portrait and landscape viewports.
 - Input prompts change when the active device changes.
 - Touch layout has safe margins and no overlapping action targets on supported phone aspect ratios.
