@@ -48,3 +48,5 @@ The scaffold is structurally consistent under static repository checks, but it i
 ## Validation workflow note
 
 The static include checker intentionally validates module-owned headers only. Unreal Engine headers (for example `CoreMinimal.h`, `Engine/World.h` and `Net/UnrealNetwork.h`) are provided by the engine toolchain and are not present in a plain GitHub runner checkout. The check does not mistake those external engine headers for missing project files.
+
+The Python checker syntax was corrected after the first Actions attempts; the latest branch commit should be treated as the current validation candidate.
