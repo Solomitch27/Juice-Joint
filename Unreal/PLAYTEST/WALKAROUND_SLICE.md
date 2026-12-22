@@ -44,7 +44,7 @@ If the editor reports that the generator class cannot be found, the C++ module d
 | Interact | E | West face button |
 | Settings | Escape | Menu/Start |
 
-A persistent on-screen MENU button also opens the settings panel for touch users. The panel has a Resume action and lists the first-pass controls. The default Unreal virtual joystick interface remains enabled. The panel and input bindings are new C++ code and still require a real Unreal Editor compile/play test.
+A persistent on-screen MENU button also opens the settings panel for touch users. The panel has a Resume action, lists first-pass controls, and exposes a live look-sensitivity slider plus invert-Y toggle. Those two camera preferences are saved locally. The default Unreal virtual joystick interface remains enabled. The panel and input bindings are new C++ code and still require a real Unreal Editor compile/play test.
 
 ## Acceptance checklist
 
@@ -54,6 +54,7 @@ A persistent on-screen MENU button also opens the settings panel for touch users
 - [ ] Character can walk, turn, jump and sprint without falling through the ground
 - [ ] Hotel, boardwalk, plaza, market and residential blockout are visible
 - [ ] Escape, gamepad Menu and on-screen MENU open settings; Resume closes it
+- [ ] Camera sensitivity and invert-Y controls change the camera and persist after restarting
 - [ ] No fatal errors in Output Log
 
 ## Known limitations
@@ -61,5 +62,5 @@ A persistent on-screen MENU button also opens the settings panel for touch users
 - No authored `.umap` is checked into this branch yet; the script creates it inside the local Unreal project.
 - No final environment art, collision polish, building interiors, vehicles, NPCs, activity stations, multiplayer server, persistence or Pixel Streaming deployment yet.
 - The generator creates primitive placeholder geometry and may need collision/lighting adjustments after the first Editor run.
-- Settings are currently an informational shell; remapping, editable touch HUD and saved preferences are not implemented.
+- Settings currently include only persistent camera sensitivity and invert-Y; full remapping, other preference categories and editable touch HUD are not implemented.
 - Do not merge this branch into `main`; the live Three.js site remains untouched.
