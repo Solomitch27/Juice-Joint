@@ -137,11 +137,15 @@ if controller_cpp.exists():
             "player controller does not detect touch input")
     require("InputAxis(FKey Key" in data and "Key.IsVirtual()" in data,
             "player controller does not detect active input from axes")
+    for touch_action in ("TouchSprintPressed", "TouchSprintReleased", "TouchInteract"):
+        require(touch_action in data, f"player controller is missing touch action route: {touch_action}")
 if widget_cpp.exists():
     data = read(widget_cpp)
     for feature in ("BuildInterface", "HandleMenuButtonClicked", "HandleResumeClicked",
                     "HandleSensitivityChanged", "HandleInvertLookChanged", "SetMenuOpen",
-                    "SetActiveInputLabel", "ActiveInputLabel"):
+                    "SetActiveInputLabel", "ActiveInputLabel",
+                    "SetTouchControlsVisible", "HandleSprintPressed",
+                    "HandleSprintReleased", "HandleInteractClicked"):
         require(feature in data, f"settings widget is missing {feature}")
 
 settings_save = SOURCE / "Public" / "JJCitySettingsSaveGame.h"
