@@ -13,6 +13,6 @@ public:
     UPROPERTY(VisibleAnywhere, SaveGame, Category="JUICE JOINT CITY|Settings")
     float LookSensitivity = 1.0f;
 
-    UPROPERTY(VisibleAnywhere, Category="JUICE JOINT CITY|Settings")
+    UPROPERTY(VisibleAnywhere, SaveGame, Category="JUICE JOINT CITY|Settings")
     bool bInvertLookY = false;
 };
