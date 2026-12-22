@@ -80,7 +80,10 @@ void UJJSettingsWidget::BuildInterface()
     ActiveInputLabel->SetText(FText::FromString(TEXT("ACTIVE INPUT: KEYBOARD + MOUSE")));
     ActiveInputLabel->SetFont(FSlateFontInfo(FName("Roboto"), 13));
     ActiveInputLabel->SetColorAndOpacity(FSlateColor(FLinearColor(0.28f, 0.82f, 0.72f, 1.0f)));
-    Content->AddChildToVerticalBox(ActiveInputLabel)->SetPadding(FMargin(0.0f, 0.0f, 0.0f, 12.0f));
+    UCanvasPanelSlot* InputSlot = RootCanvas->AddChildToCanvas(ActiveInputLabel);
+    InputSlot->SetAnchors(FAnchors(0.0f, 0.0f, 0.0f, 0.0f));
+    InputSlot->SetPosition(FVector2D(22.0f, 22.0f));
+    InputSlot->SetSize(FVector2D(280.0f, 30.0f));
 
     UTextBlock* Keyboard = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("KeyboardControls"));
     Keyboard->SetText(FText::FromString(TEXT("KEYBOARD + MOUSE\nWASD  Move     •     Mouse  Look\nSPACE  Jump     •     LEFT SHIFT  Sprint\nE  Interact     •     ESC  Open / close menu")));
