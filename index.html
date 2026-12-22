@@ -153,10 +153,7 @@ function detailedBlock(x,z,w,d,h,style){
 }
 for(let i=0;i<16;i++){let x=65+(i%4)*34,z=-220+Math.floor(i/4)*54,h=15+(i*17%33);detailedBlock(x,z,23,27,h,i%4)}
 /* hotel receives a proper entrance portico, vertical fins, glazing bays and pool terrace */
-for(let x=-28;x<=18;x+=7){
- box(x,25,-66,.22,29,.35,gold,false);
- box(x,25,-66,4.9,24,.12,glass,false);
-}
+for(let x=-28;x<=18;x+=7){if(x<-11||x>1){box(x,25,-66,.22,29,.35,gold,false);box(x,25,-66,4.9,24,.12,glass,false)}}
 box(-5,7,-59,34,1.1,9,mat(0x253d43),false);
 box(-5,7.8,-54.3,28,.28,.35,gold,false);
 // Exterior planting removed for clean building sightlines.
