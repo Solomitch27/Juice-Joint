@@ -16,6 +16,7 @@ Official Epic references:
 
 - Unreal Engine project association: 5.6.
 - The `PixelStreaming` Unreal plugin is enabled in `JuiceJointCity.uproject`.
+- Default virtual joystick/touch interface is enabled in `Config/DefaultInput.ini`; this is a starter input layer, not a finished thumb-friendly HUD.
 - Existing C++ gameplay foundation remains on branch `ue5-foundation`.
 - There is not yet a finished city map, authored environment art, packaged Windows/Linux build, cloud GPU instance, signalling deployment, TURN service, or public stream URL.
 - The project has not been compiled or opened in Unreal Editor in this environment. Enabling the plugin is configuration only; it is not proof of a successful build.
@@ -25,9 +26,10 @@ Official Epic references:
 1. **Build the actual first playable Unreal slice.** Create and test the Grand Juice Hotel exterior/lobby, a walkable street, character movement, interaction, and mobile-friendly HUD. Save a real startup map and set it as the game default.
 2. **Compile and package.** Use the matching Unreal 5.6 editor/toolchain to compile and package a Windows or Linux build. Confirm the target GPU supports a hardware video encoder (NVENC, AMF, or VideoToolbox as appropriate).
 3. **Prepare Pixel Streaming Infrastructure.** Use Epic's current Pixel Streaming Infrastructure release matching the engine/plugin version. Configure signalling/web services and STUN/TURN; carrier networks may require TURN relay.
-4. **Deploy to a GPU host.** Upload the packaged build, configure the app launch command and stream endpoint, open required network paths, and verify WebRTC connectivity from a phone on cellular data as well as Wi-Fi.
-5. **Publish the browser entry page.** Host the player frontend over HTTPS and connect it to the deployed signalling endpoint. Do not publish a fake “Play” link before a real endpoint exists.
-6. **Run device and cost tests.** Verify Android Firefox/Chrome touch controls, orientation, reconnect, audio, bitrate adaptation, latency, and GPU utilization. Measure per-session GPU cost before inviting more players.
+4. **Version-match the infrastructure.** The project is currently pinned to Unreal 5.6, so use Epic's `UE5.6` Pixel Streaming Infrastructure branch and matching frontend packages—not `master` or the current UE5.8 branch. Epic's repository marks UE5.6 end-of-life in its current branch table, so before production we should evaluate upgrading the project and plugin to a supported engine version. Keep the engine and infrastructure versions aligned; Epic warns that cross-version changes can break compatibility.
+5. **Deploy to a GPU host.** Upload the packaged build, configure the app launch command and stream endpoint, open required network paths, and verify WebRTC connectivity from a phone on cellular data as well as Wi-Fi.
+6. **Publish the browser entry page.** Host the player frontend over HTTPS and connect it to the deployed signalling endpoint. Do not publish a fake “Play” link before a real endpoint exists.
+7. **Run device and cost tests.** Verify Android Firefox/Chrome touch controls, orientation, reconnect, audio, bitrate adaptation, latency, and GPU utilization. Measure per-session GPU cost before inviting more players.
 
 ## Cloud-host choice
 
