@@ -56,7 +56,7 @@ A persistent on-screen MENU button also opens the settings panel for touch users
 - [ ] Escape, gamepad Menu and on-screen MENU open settings; Resume closes it
 - [ ] Camera sensitivity and invert-Y controls change the camera and persist after restarting
 - [ ] Input indicator switches between keyboard/mouse, gamepad and touch when each is used
-- [ ] Touch reveals Interact and hold-to-Sprint buttons; switching to keyboard/gamepad hides them
+- [ ] Touch reveals Jump, Interact and hold-to-Sprint buttons; switching to keyboard/gamepad hides them
 - [ ] No fatal errors in Output Log
 
 ## Known limitations
