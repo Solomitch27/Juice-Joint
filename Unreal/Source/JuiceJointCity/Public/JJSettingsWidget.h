@@ -24,6 +24,7 @@ public:
     void SetMenuOpen(bool bOpen);
     void SetSettingsValues(float Sensitivity, bool bInvertY);
     void SetActiveInputLabel(const FText& Label);
+    void SetTouchControlsVisible(bool bVisible);
     bool IsMenuOpen() const { return bMenuOpen; }
 
 protected:
@@ -42,6 +43,15 @@ private:
     UFUNCTION()
     void HandleInvertLookChanged(bool bChecked);
 
+    UFUNCTION()
+    void HandleSprintPressed();
+
+    UFUNCTION()
+    void HandleSprintReleased();
+
+    UFUNCTION()
+    void HandleInteractClicked();
+
     void BuildInterface();
     UButton* MakeButton(const FText& Label, UVerticalBox* Parent);
 
@@ -59,6 +69,12 @@ private:
 
     UPROPERTY()
     TObjectPtr<UButton> ResumeButton;
+
+    UPROPERTY()
+    TObjectPtr<UButton> TouchSprintButton;
+
+    UPROPERTY()
+    TObjectPtr<UButton> TouchInteractButton;
 
     UPROPERTY()
     TObjectPtr<USlider> SensitivitySlider;
