@@ -22,6 +22,7 @@ void UJJSettingsWidget::SetOwningCityController(AJJCityPlayerController* InContr
 void UJJSettingsWidget::NativeConstruct()
 {
     Super::NativeConstruct();
+    SetIsFocusable(true);
     if (!WidgetTree->RootWidget)
     {
         BuildInterface();
@@ -255,6 +256,14 @@ void UJJSettingsWidget::HandleInvertLookChanged(bool bChecked)
     }
 }
 
+
+void UJJSettingsWidget::FocusDefaultControl()
+{
+    if (ResumeButton)
+    {
+        ResumeButton->SetKeyboardFocus();
+    }
+}
 
 void UJJSettingsWidget::SetActiveInputLabel(const FText& Label)
 {
