@@ -58,13 +58,17 @@ void AJJCityPlayerController::SetSettingsMenuOpen(bool bOpen)
     }
 
     SettingsWidget->SetMenuOpen(bOpen);
-    SetIgnoreMoveInput(bOpen);
-    SetIgnoreLookInput(bOpen);
+    // Never leave a held action active behind the settings overlay. This applies
+    // to touch, keyboard and controller so a held sprint/jump cannot stick.
     if (bOpen)
     {
         TouchSprintReleased();
         TouchJumpReleased();
     }
+    SettingsWidget->SetTouchControlsVisible(
+        !bOpen && ActiveInputDevice == EJJActiveInputDevice::Touch);
+    SetIgnoreMoveInput(bOpen);
+    SetIgnoreLookInput(bOpen);
 
     if (bOpen)
     {
@@ -249,7 +253,9 @@ void AJJCityPlayerController::SetActiveInputDevice(EJJActiveInputDevice Device)
     ActiveInputDevice = Device;
 
     const bool bTouchActive = Device == EJJActiveInputDevice::Touch;
-    SettingsWidget->SetTouchControlsVisible(bTouchActive);
+    // Action buttons disappear while settings are open; the menu chip remains
+    // available on touch devices so the overlay can always be closed.
+    SettingsWidget->SetTouchControlsVisible(bTouchActive && !SettingsWidget->IsMenuOpen());
     SettingsWidget->SetTouchMenuButtonVisible(bTouchActive);
 
     switch (Device)
