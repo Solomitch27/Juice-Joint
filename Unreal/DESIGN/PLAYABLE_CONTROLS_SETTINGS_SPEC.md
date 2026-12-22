@@ -1,10 +1,10 @@
 # JUICE JOINT CITY — First Playable Controls & Settings Specification
 
-**Status:** Design/implementation target for the first playable slice. This is not yet a shipped or tested UI.
+**Status:** First native C++ UMG shell committed to `ue5-foundation`. It has not yet been compiled or exercised in Unreal Editor or on a phone.
 
 ## Goal
 
-The same character should feel natural on keyboard/mouse, Xbox/PlayStation-style gamepad, Android touch, and a browser Pixel Streaming session. The game must explain controls contextually and keep settings reachable regardless of active input device.
+The same character should feel natural on keyboard/mouse, Xbox/PlayStation-style gamepad, Android touch, and a browser Pixel Streaming session. Settings must remain reachable regardless of active input device.
 
 ## Input abstraction
 
@@ -26,15 +26,33 @@ Maintain active-input state (KeyboardMouse, Gamepad, Touch). Update action glyph
 | Jump | Space | South face button |
 | Sprint | Left Shift | Left stick click |
 | Interact | E | West face button |
-| Open map | M | View/Back |
+| Open map | M (planned) | View/Back (planned) |
 | Pause/settings | Esc | Menu/Start |
-| Social wheel | Q | Left shoulder |
-| Emote wheel | G | North face button |
-| Chat | Enter | Contextual UI; optional hold-to-talk later |
+| Social wheel | Q (planned) | Left shoulder (planned) |
+| Emote wheel | G (planned) | North face button (planned) |
+| Chat | Enter (planned) | Contextual UI; optional hold-to-talk later |
 
-Use prompts from the semantic action map. Never hardcode a glyph into an interaction prompt.
+## Implemented first UI slice
 
-## Mobile touch layout
+- A custom `AJJCityPlayerController` is assigned by `JJCityGameMode`.
+- A native C++ `UJJSettingsWidget` is created for the local player.
+- A small on-screen MENU button remains available for touch users and mouse users.
+- The panel is responsive to viewport size and its content scrolls on short/narrow screens.
+- The panel lists current keyboard/mouse, gamepad and touch controls, and has a working Resume action.
+- Escape and the gamepad Menu/Start key toggle the panel.
+- Gamepad sprint is now mapped to left-stick click.
+- The project continues to use Unreal's default virtual joystick touch interface as a starter layer.
+
+## Not implemented yet
+
+- Input-device tracking and automatic glyph swapping.
+- Real settings controls (sliders, toggles, remapping) and local preference persistence.
+- Editable/contextual touch HUD, custom thumb zones, safe-area editor and opacity/size controls.
+- Map, social wheel, emote wheel, chat and vehicle control actions.
+- Browser gamepad detection and Pixel Streaming frontend handoff.
+- End-to-end controller pairing and device/browser testing.
+
+## Mobile touch layout target
 
 **Default on-foot layout**
 - Left virtual stick in bottom-left thumb zone.
@@ -51,7 +69,7 @@ Use prompts from the semantic action map. Never hardcode a glyph into an interac
 
 Touch layouts must respect notches, rounded corners, Android gesture areas and safe-area insets. Players can choose Clean / Standard / Expanded presets, edit positions and sizes, adjust opacity, and reset.
 
-## Settings information architecture
+## Settings information architecture target
 
 - Controls: device, presets, rebinding, sensitivity, inversion, dead zones, vibration, hold/toggle.
 - Touch HUD: preset, edit layout, size, opacity, safe area, reset.
@@ -69,7 +87,7 @@ Persist preferences locally first for the prototype; account/cloud sync is a lat
 Bluetooth pairing is an OS-level task. In the web client:
 1. Show “Connect a controller in your device's Bluetooth settings.”
 2. Explain controller-specific pairing steps via a help panel.
-3. Detect gamepadconnected / gamepaddisconnected in the browser frontend.
+3. Detect `gamepadconnected` / `gamepaddisconnected` in the browser frontend.
 4. Confirm the Pixel Streaming frontend's Gamepad Input is enabled.
 5. Forward input to Unreal and show the detected device name where available.
 6. If detection fails, keep touch and keyboard/mouse usable and provide a reconnect hint.
@@ -79,28 +97,21 @@ Do not claim controller support until a real end-to-end test passes on the named
 ## Acceptance criteria
 
 - Keyboard and gamepad can both move/look/jump/sprint/interact.
-- Player can open and navigate pause/settings with the active device.
+- Player can open and close pause/settings with keyboard, gamepad and touch.
+- The panel fits and remains scrollable on portrait and landscape viewports.
 - Input prompts change when the active device changes.
 - Touch layout has safe margins and no overlapping action targets on supported phone aspect ratios.
 - Touch HUD is contextual: no irrelevant controls on foot, in interiors, or in vehicles.
 - Settings persist after restart.
 - Bluetooth gamepad test passes from Android pairing through browser/Pixel Streaming into Unreal.
 - Disconnect/reconnect does not trap the player or strand focus.
-- A settings menu can still be operated with touch when the controller is connected.
 - No input path is marked complete without a recorded device/browser/editor test.
-
-## Implementation status snapshot
-
-Existing: legacy input axes/actions for keyboard/gamepad; default Unreal virtual joystick touch interface; third-person character movement and sprint.
-
-Missing: input-device tracking/glyph layer, action mapping/rebind UI, settings persistence, UMG pause/settings panels, editable/contextual mobile HUD, Pixel Streaming frontend integration test, real device compatibility matrix.
 
 ## Build order
 
-1. Validate current movement bindings in PIE.
-2. Add action prompt/input-device layer.
-3. Build pause/settings UMG shell.
-4. Implement persisted controls/camera/audio/accessibility preferences.
-5. Build touch HUD and safe-area editor.
-6. Add browser controller detection and Pixel Streaming handoff.
-7. Test Xbox and DualSense on Android and desktop; document results.
+1. Compile and validate the current C++ menu/player controller in Unreal 5.6.
+2. Add input-device tracking and action glyph layer.
+3. Implement real controls/camera/audio/accessibility preferences with local persistence.
+4. Build touch HUD presets, contextual states and safe-area editor.
+5. Add browser controller detection and Pixel Streaming handoff.
+6. Test Xbox and DualSense on Android and desktop; document results.
