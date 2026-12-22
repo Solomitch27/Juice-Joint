@@ -278,6 +278,14 @@ void UJJSettingsWidget::SetTouchControlsVisible(bool bVisible)
     }
 }
 
+void UJJSettingsWidget::SetTouchMenuButtonVisible(bool bVisible)
+{
+    if (MenuButton)
+    {
+        MenuButton->SetVisibility(bVisible ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
+    }
+}
+
 void UJJSettingsWidget::HandleSprintPressed()
 {
     if (CityController)
