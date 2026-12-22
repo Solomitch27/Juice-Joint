@@ -161,6 +161,27 @@ bool AJJCityPlayerController::InputKey(const FInputKeyParams& Params)
     return Super::InputKey(Params);
 }
 
+bool AJJCityPlayerController::InputAxis(FKey Key, float Delta, float DeltaTime, int32 NumSamples, bool bGamepad)
+{
+    if (!FMath::IsNearlyZero(Delta))
+    {
+        if (Key.IsTouch() || Key.IsVirtual())
+        {
+            SetActiveInputDevice(EJJActiveInputDevice::Touch);
+        }
+        else if (bGamepad || Key.IsGamepadKey())
+        {
+            SetActiveInputDevice(EJJActiveInputDevice::Gamepad);
+        }
+        else
+        {
+            SetActiveInputDevice(EJJActiveInputDevice::KeyboardMouse);
+        }
+    }
+
+    return Super::InputAxis(Key, Delta, DeltaTime, NumSamples, bGamepad);
+}
+
 bool AJJCityPlayerController::InputTouch(
     uint32 Handle,
     ETouchType::Type Type,
