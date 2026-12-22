@@ -131,7 +131,7 @@ void UJJSettingsWidget::BuildInterface()
     Content->AddChildToVerticalBox(Gamepad)->SetPadding(FMargin(0.0f, 0.6f, 0.0f, 12.0f));
 
     UTextBlock* Touch = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("TouchControls"));
-    Touch->SetText(FText::FromString(TEXT("TOUCH\nVirtual joystick input is enabled. Use the on-screen MENU button to open this panel. A custom movable, contextual touch HUD is the next implementation step.")));
+    Touch->SetText(FText::FromString(TEXT("TOUCH\nVirtual joystick input is enabled. Use the on-screen MENU button to open this panel. Contextual Interact and hold-to-Sprint buttons appear after touch input; editable positioning is still planned.")));
     Touch->SetAutoWrapText(true);
     Touch->SetFont(FSlateFontInfo(FName("Roboto"), 16));
     Touch->SetColorAndOpacity(FSlateColor(FLinearColor(0.70f, 0.82f, 0.84f, 1.0f)));
