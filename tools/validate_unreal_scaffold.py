@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Static sanity checks for the JUICE JOINT CITY Unreal source scaffold.
+
+This does not compile Unreal C++; it catches repository/configuration mistakes
+that can be checked without an installed Unreal Engine toolchain.
+"""
+from pathlib import Path
+import json
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+PROJECT = ROOT / "Unreal" / "JuiceJointCity.uproject"
+SOURCE = ROOT / "Unreal" / "Source" / "JuiceJointCity"
+CONFIG = ROOT / "Unreal" / "Config"
+
+errors = []
+warnings = []
+
+def require(condition, message):
+    if not condition:
+        errors.append(message)
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+try:
+    project = json.loads(read(PROJECT))
+except Exception as exc:
+    print(f"FAIL: invalid .uproject JSON: {exc}")
+    sys.exit(1)
+
+module_names = {m.get("Name") for m in project.get("Modules", [])}
+require("JuiceJointCity" in module_names, "uproject is missing the JuiceJointCity runtime module")
+plugins = {p.get("Name"): p.get("Enabled") for p in project.get("Plugins", [])}
+require(plugins.get("EnhancedInput") is True, "EnhancedInput plugin is not enabled")
+require(plugins.get("PixelStreaming") is True, "PixelStreaming plugin is not enabled")
+
+build_cs = SOURCE / "JuiceJointCity.Build.cs"
+require(build_cs.exists(), "missing module Build.cs")
+if build_cs.exists():
+    build_text = read(build_cs)
+    require('public class JuiceJointCity : ModuleRules' in build_text, "Build.cs module class does not match module name")
+    for dep in ("Core", "CoreUObject", "Engine", "InputCore"):
+        require(f'"{dep}"' in build_text, f"Build.cs missing dependency {dep}")
+
+for target_name, expected_type in (("JuiceJointCity.Target.cs", "Game"), ("JuiceJointCityEditor.Target.cs", "Editor")):
+    target = ROOT / "Unreal" / "Source" / target_name
+    require(target.exists(), f"missing target file {target_name}")
+    if target.exists():
+        data = read(target)
+        require(f"TargetType.{expected_type}" in data, f"{target_name} is not a {expected_type} target")
+        require('ExtraModuleNames.Add("JuiceJointCity")' in data, f"{target_name} does not include JuiceJointCity module")
+
+header_files = list((SOURCE / "Public").glob("*.h")) + list((SOURCE / "Private").glob("*.h"))
+source_files = list((SOURCE / "Private").glob("*.cpp"))
+require(bool(header_files), "no Unreal public/private headers found")
+require(bool(source_files), "no Unreal private .cpp files found")
+
+for path in header_files:
+    data = read(path)
+    generated = re.findall(r'^#include\s+"([^"]+\.generated\.h)"\s*$', data, re.M)
+    if generated:
+        last_include = [m.group(1) for m in re.finditer(r'^#include\s+"([^"]+)"\s*$', data, re.M)]
+        require(last_include and last_include[-1].endswith(".generated.h"),
+                f"{path.relative_to(ROOT)}: generated header must be the final include")
+
+for path in header_files + source_files:
+    data = read(path)
+    for include in re.findall(r'^#include\s+"([^"]+)"', data, re.M):
+        if include.endswith(".generated.h"):
+            continue
+        candidates = [path.parent / include, SOURCE / "Public" / include, SOURCE / "Private" / include]
+        require(any(candidate.exists() for candidate in candidates),
+                f"{path.relative_to(ROOT)}: unresolved project include \"{include}\"")
+
+engine_ini = CONFIG / "DefaultEngine.ini"
+input_ini = CONFIG / "DefaultInput.ini"
+require(engine_ini.exists(), "missing Config/DefaultEngine.ini")
+require(input_ini.exists(), "missing Config/DefaultInput.ini")
+if engine_ini.exists():
+    engine_text = read(engine_ini)
+    require("/Script/JuiceJointCity.JJCityGameMode" in engine_text,
+            "DefaultEngine.ini does not point to JJCityGameMode")
+if input_ini.exists():
+    input_text = read(input_ini)
+    for axis in ("MoveForward", "MoveRight", "Turn", "LookUp"):
+        require(f'AxisName="{axis}"' in input_text, f"missing legacy axis mapping: {axis}")
+    require("bAlwaysShowTouchInterface=True" in input_text,
+            "touch interface is not configured to always show")
+    require("DefaultVirtualJoysticks" in input_text,
+            "default virtual joystick interface is not configured")
+
+character_cpp = SOURCE / "Private" / "JJCityCharacter.cpp"
+if character_cpp.exists():
+    data = read(character_cpp)
+    for binding in ('BindAxis(TEXT("MoveForward")', 'BindAxis(TEXT("MoveRight")',
+                    'BindAxis(TEXT("Turn")', 'BindAxis(TEXT("LookUp")',
+                    'BindAction(TEXT("Jump")', 'BindAction(TEXT("Sprint")',
+                    'BindAction(TEXT("Interact")'):
+        require(binding in data, f"character input binding missing: {binding}")
+
+activity_cpp = SOURCE / "Private" / "JJActivityComponent.cpp"
+if activity_cpp.exists() and "ServerFinishActivity_Implementation(int32 Score)" in read(activity_cpp):
+    warnings.append("Activity score is client-submitted; server currently checks range and minimum duration, not gameplay proof.")
+
+maps_dir = ROOT / "Unreal" / "Content" / "Maps"
+if not maps_dir.exists() or not any(maps_dir.rglob("*.umap")):
+    warnings.append("No authored .umap level found; the project has no playable city map yet.")
+
+if errors:
+    print("STATIC CHECKS: FAIL")
+    for item in errors:
+        print(f" - {item}")
+else:
+    print("STATIC CHECKS: PASS")
+    print(f" - Project JSON and module configuration valid")
+    print(f" - Checked {len(header_files)} headers and {len(source_files)} C++ source files")
+    print(" - Project include paths, target files, game mode and input mappings checked")
+
+for item in warnings:
+    print(f"WARNING: {item}")
+
+sys.exit(1 if errors else 0)
