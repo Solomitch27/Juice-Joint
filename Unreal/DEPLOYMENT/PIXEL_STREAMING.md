@@ -53,3 +53,23 @@ A scalable production deployment may instead use GPU cloud infrastructure with E
 ## Security and production notes
 
 Never put cloud credentials, API keys, TURN secrets, or provider tokens in this repository or browser JavaScript. Use provider-side secrets/environment variables. Do not expose admin/signalling management ports publicly. Add session authorization and short-lived connection credentials before public access. The game backend, wallet, inventory, and progression must remain server-authoritative; Pixel Streaming itself is only the remote rendering/input transport.
+
+
+## Voice chat and browser microphone
+
+The Pixel Streaming frontend can request microphone permission and send the browser microphone stream into Unreal. This is not a complete multiplayer voice-chat integration. Epic's infrastructure documentation states that the raw WebRTC microphone stream is not automatically exposed to a voice provider; forwarding it requires a custom audio sink/plugin path.
+
+For JUICE JOINT CITY:
+- Downstream game audio (including voice-provider playback mixed by Unreal) is streamed to the browser.
+- Upstream browser microphone audio must be authenticated to the correct player/stream, captured from the Pixel Streaming peer, and forwarded to the chosen voice provider.
+- The basic Pixel Streaming microphone loopback is useful for proving mic capture, but it is not a voice channel, party system, moderation layer, or cross-player router.
+- Do not deploy public voice until the custom bridge proves identity binding, channel authorization, mute/deafen semantics, reconnection and no cross-instance leakage.
+- Browser mic permission requires HTTPS in production; Firefox also requires HTTPS for successful capture.
+
+Research/spec:
+- `Unreal/RESEARCH/VOICE_CHAT_COMPETITIVE_BENCHMARK.md`
+- `Unreal/DESIGN/SOCIAL_COMMUNICATIONS_SYSTEM_SPEC.md`
+
+Official references:
+- https://github.com/EpicGamesExt/PixelStreamingInfrastructure/blob/master/Frontend/Docs/Using%20the%20Microphone%20Feature.md
+- https://dev.epicgames.com/documentation/unreal-engine/pixel-streaming-sample-project-for-unreal-engine
