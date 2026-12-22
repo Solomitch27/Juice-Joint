@@ -20,11 +20,14 @@ public:
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
     UJJActivityComponent* GetActivityComponent() const { return ActivityComponent; }
     void StartVenueActivity(AJJActivityStation* Station);
+    void SetLookSettings(float Sensitivity, bool bInvertY);
 
 protected:
     virtual void BeginPlay() override;
     void MoveForward(float Value);
     void MoveRight(float Value);
+    void LookYaw(float Value);
+    void LookPitch(float Value);
     void StartSprint();
     void StopSprint();
     void Interact();
@@ -56,4 +59,7 @@ protected:
 
     UPROPERTY(EditDefaultsOnly, Category="City|Movement")
     float SprintSpeed = 650.0f;
+
+    float LookSensitivity = 1.0f;
+    bool bInvertLookY = false;
 };
