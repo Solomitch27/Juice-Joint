@@ -46,6 +46,12 @@ private:
     void HandleInvertLookChanged(bool bChecked);
 
     UFUNCTION()
+    void HandleJumpPressed();
+
+    UFUNCTION()
+    void HandleJumpReleased();
+
+    UFUNCTION()
     void HandleSprintPressed();
 
     UFUNCTION()
@@ -74,6 +80,9 @@ private:
 
     UPROPERTY()
     TObjectPtr<UButton> TouchSprintButton;
+
+    UPROPERTY()
+    TObjectPtr<UButton> TouchJumpButton;
 
     UPROPERTY()
     TObjectPtr<UButton> TouchInteractButton;
