@@ -26,6 +26,9 @@ public:
     void SetSettingsMenuOpen(bool bOpen);
     void SetLookSensitivity(float Sensitivity);
     void SetInvertLookY(bool bInvertY);
+    void TouchSprintPressed();
+    void TouchSprintReleased();
+    void TouchInteract();
     float GetLookSensitivity() const;
     bool GetInvertLookY() const;
 
