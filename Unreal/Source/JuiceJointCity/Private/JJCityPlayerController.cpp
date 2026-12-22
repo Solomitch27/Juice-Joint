@@ -60,6 +60,10 @@ void AJJCityPlayerController::SetSettingsMenuOpen(bool bOpen)
     SettingsWidget->SetMenuOpen(bOpen);
     SetIgnoreMoveInput(bOpen);
     SetIgnoreLookInput(bOpen);
+    if (bOpen)
+    {
+        TouchSprintReleased();
+    }
 
     if (bOpen)
     {
@@ -208,6 +212,12 @@ void AJJCityPlayerController::SetActiveInputDevice(EJJActiveInputDevice Device)
     {
         return;
     }
+
+    if (ActiveInputDevice == EJJActiveInputDevice::Touch && Device != EJJActiveInputDevice::Touch)
+    {
+        TouchSprintReleased();
+    }
+    ActiveInputDevice = Device;
 
     const bool bTouchActive = Device == EJJActiveInputDevice::Touch;
     SettingsWidget->SetTouchControlsVisible(bTouchActive);
