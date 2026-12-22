@@ -31,6 +31,7 @@ void UJJSettingsWidget::BuildInterface()
 
     MenuButton = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), TEXT("OpenSettings"));
     MenuButton->SetIsFocusable(true);
+    MenuButton->SetToolTipText(FText::FromString(TEXT("Open settings")));
     UTextBlock* MenuLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("MenuLabel"));
     MenuLabel->SetText(FText::FromString(TEXT("MENU  ☰")));
     MenuButton->AddChild(MenuLabel);
@@ -45,10 +46,8 @@ void UJJSettingsWidget::BuildInterface()
     MenuPanel->SetPadding(FMargin(26.0f));
     MenuPanel->SetBrushColor(FLinearColor(0.025f, 0.045f, 0.055f, 0.97f));
     UCanvasPanelSlot* PanelSlot = RootCanvas->AddChildToCanvas(MenuPanel);
-    PanelSlot->SetAnchors(FAnchors(0.5f, 0.5f));
-    PanelSlot->SetAlignment(FVector2D(0.5f, 0.5f));
-    PanelSlot->SetPosition(FVector2D::ZeroVector);
-    PanelSlot->SetSize(FVector2D(540.0f, 520.0f));
+    PanelSlot->SetAnchors(FAnchors(0.04f, 0.10f, 0.96f, 0.90f));
+    PanelSlot->SetOffsets(FMargin(0.0f));
 
     UVerticalBox* Content = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass(), TEXT("SettingsContent"));
     MenuPanel->SetContent(Content);
