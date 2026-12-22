@@ -6,9 +6,9 @@ This is the first **testable Unreal Editor map setup**, not a packaged game or a
 
 - A saved level at `/Game/JuiceJoint/Maps/L_JuiceJoint_Walkaround`
 - The existing coastal district blockout generator
-- A PlayerStart near the hotel/prom​​enade approach
+- A PlayerStart near the hotel/promenade approach
 - Basic sun, sky light, sky atmosphere and fog
-- The project's C++ GameMode so the existing third-person character spawns
+- The project's C++ GameMode so the third-person character and custom player controller spawn
 
 The current district generator is intentionally a graybox. It gives us a walkable spatial test, not final art.
 
@@ -35,23 +35,25 @@ If the editor reports that the generator class cannot be found, the C++ module d
 
 ## Controls
 
-| Action | Keyboard / mouse |
-|---|---|
-| Move | WASD |
-| Look | Mouse |
-| Jump | Space |
-| Sprint | Left Shift |
-| Interact | E (interaction targets are a later slice) |
+| Action | Keyboard / mouse | Gamepad |
+|---|---|---|
+| Move | WASD | Left stick |
+| Look | Mouse | Right stick |
+| Jump | Space | South face button |
+| Sprint | Left Shift | Left stick click |
+| Interact | E | West face button |
+| Settings | Escape | Menu/Start |
 
-Gamepad movement is mapped in the project input settings. Touch controls are configured as a starter layer, but mobile usability has not yet been tested.
+A persistent on-screen MENU button also opens the settings panel for touch users. The panel has a Resume action and lists the first-pass controls. The default Unreal virtual joystick interface remains enabled. The panel and input bindings are new C++ code and still require a real Unreal Editor compile/play test.
 
 ## Acceptance checklist
 
 - [ ] Project opens and C++ module compiles in the selected Unreal version
 - [ ] Python script creates and saves the map
-- [ ] Play spawns the JJCityCharacter at the promenade start
+- [ ] Play spawns the JJCityCharacter and custom player controller at the promenade start
 - [ ] Character can walk, turn, jump and sprint without falling through the ground
 - [ ] Hotel, boardwalk, plaza, market and residential blockout are visible
+- [ ] Escape, gamepad Menu and on-screen MENU open settings; Resume closes it
 - [ ] No fatal errors in Output Log
 
 ## Known limitations
@@ -59,4 +61,5 @@ Gamepad movement is mapped in the project input settings. Touch controls are con
 - No authored `.umap` is checked into this branch yet; the script creates it inside the local Unreal project.
 - No final environment art, collision polish, building interiors, vehicles, NPCs, activity stations, multiplayer server, persistence or Pixel Streaming deployment yet.
 - The generator creates primitive placeholder geometry and may need collision/lighting adjustments after the first Editor run.
+- Settings are currently an informational shell; remapping, editable touch HUD and saved preferences are not implemented.
 - Do not merge this branch into `main`; the live Three.js site remains untouched.
