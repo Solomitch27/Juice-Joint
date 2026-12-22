@@ -151,6 +151,27 @@ Do not spawn every ambient pedestrian as a fully replicated Actor. Use lightweig
 ### Travel
 A region transition validates destination, reserves capacity, flushes relevant session state, transfers party context, connects to target server, restores player state, and recovers safely on failure. Friends/party routing should influence instance selection. Global events should use backend event state or replicated snapshots, not independent inconsistent timers.
 
+
+## 8A. Social communication and voice
+
+Communication is a cross-session service, not just replicated character audio. Keep channel membership, identity, privacy and moderation in authenticated backend/provider services. The Unreal client owns presentation and spatial attachment, not authority over who may join a channel.
+
+Required scopes:
+- Nearby/proximity: positional voice for players in the same server-authorized spatial region.
+- Party: persistent non-positional voice and text across district/activity travel.
+- Team: activity/match-scoped voice and text with server-assigned membership.
+- Direct: permission-controlled private messages/calls.
+- Local/event text where needed.
+
+Candidate integration: Unreal Voice Chat Interface with EOS or Vivox provider adapter. EOS offers cross-platform voice rooms and RTC text; Vivox offers positional and group channels plus text and moderation. Select only after proving the actual UE version, Android and browser-streaming path.
+
+Critical streaming requirement: browser mic audio must be securely associated with the authenticated Pixel Streaming peer and bridged into the voice provider. Pixel Streaming microphone capture alone is not multiplayer voice chat; Epic documents that custom audio-sink/plugin work is required to forward raw mic audio to a provider. Provider playback is then mixed into Unreal audio and returned to each browser stream.
+
+Implementation and privacy requirements are documented in:
+- `Unreal/DESIGN/SOCIAL_COMMUNICATIONS_SYSTEM_SPEC.md`
+- `Unreal/RESEARCH/VOICE_CHAT_COMPETITIVE_BENCHMARK.md`
+- `Unreal/DEPLOYMENT/PIXEL_STREAMING.md`
+
 ## 9. World content pipeline
 
 Evaluate World Partition for the main city if scale/streaming needs justify it. It offers grid-cell distance-based streaming and integrates with HLODs, Data Layers, Level Instancing, and One File Per Actor. It is not automatically beneficial for every compact interior/activity map.
