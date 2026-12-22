@@ -44,13 +44,13 @@ Maintain active-input state (KeyboardMouse, Gamepad, Touch). Update action glyph
 - Escape and the gamepad Menu/Start key toggle the panel.
 - Gamepad sprint is now mapped to left-stick click.
 - The project continues to use Unreal's default virtual joystick touch interface as a starter layer.
-- Contextual Interact and hold-to-Sprint buttons appear after touch input is detected and hide again when keyboard/mouse or gamepad input takes over.
+- Contextual Jump, Interact and hold-to-Sprint buttons appear after touch input is detected and hide again when keyboard/mouse or gamepad input takes over.
 
 ## Not implemented yet
 
 - Automatic action-glyph swapping and per-action prompt replacement. The first live device label is implemented, but has not been device-tested.
 - Full settings suite, remapping and preference categories. Camera sensitivity and vertical inversion are the only implemented persistent settings so far.
-- Editable touch-button positioning, custom thumb zones, safe-area editor and opacity/size controls. The first two contextual action buttons are implemented, but their placement and device behavior are not yet device-tested.
+- Editable touch-button positioning, custom thumb zones, safe-area editor and opacity/size controls. The first three contextual action buttons are implemented, but their placement and device behavior are not yet device-tested.
 - Map, social wheel, emote wheel, chat and vehicle control actions.
 - Browser gamepad detection and Pixel Streaming frontend handoff.
 - End-to-end controller pairing and device/browser testing.
