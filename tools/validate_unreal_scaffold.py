@@ -144,7 +144,7 @@ if widget_cpp.exists():
     for feature in ("BuildInterface", "HandleMenuButtonClicked", "HandleResumeClicked",
                     "HandleSensitivityChanged", "HandleInvertLookChanged", "SetMenuOpen",
                     "SetActiveInputLabel", "ActiveInputLabel",
-                    "SetTouchControlsVisible", "HandleSprintPressed",
+                    "SetTouchControlsVisible", "SetTouchMenuButtonVisible", "HandleSprintPressed",
                     "HandleSprintReleased", "HandleInteractClicked"):
         require(feature in data, f"settings widget is missing {feature}")
 
