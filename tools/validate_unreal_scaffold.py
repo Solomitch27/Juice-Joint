@@ -128,6 +128,8 @@ if controller_cpp.exists():
     require("CreateWidget<UJJSettingsWidget>" in data, "player controller does not create the settings widget")
     require("SetInputMode(GameOnly)" in data, "player controller does not restore game-only input mode")
     require("FocusDefaultControl" in data, "player controller does not focus a settings control")
+    require("SetIgnoreMoveInput(bOpen)" in data and "SetIgnoreLookInput(bOpen)" in data,
+            "settings overlay does not suppress accidental movement/look")
     require("LoadLocalSettings" in data and "SaveLocalSettings" in data,
             "player controller is missing local settings persistence")
     require("UGameplayStatics::SaveGameToSlot" in data,
@@ -146,7 +148,11 @@ if widget_cpp.exists():
                     "HandleSensitivityChanged", "HandleInvertLookChanged", "SetMenuOpen",
                     "SetActiveInputLabel", "ActiveInputLabel", "FocusDefaultControl",
                     "SetTouchControlsVisible", "SetTouchMenuButtonVisible", "HandleSprintPressed",
-                    "HandleSprintReleased", "HandleInteractClicked"):
+                    "HandleSprintReleased", "HandleInteractClicked",
+                    "TouchSprintButton->OnPressed.AddDynamic",
+                    "TouchSprintButton->OnReleased.AddDynamic",
+                    "TouchInteractButton->OnClicked.AddDynamic",
+                    "SensitivitySlider->SetIsFocusable", "InvertLookCheckBox->SetIsFocusable"):
         require(feature in data, f"settings widget is missing {feature}")
 
 settings_save = SOURCE / "Public" / "JJCitySettingsSaveGame.h"
