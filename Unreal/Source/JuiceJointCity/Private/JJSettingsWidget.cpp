@@ -50,6 +50,37 @@ void UJJSettingsWidget::BuildInterface()
     MenuSlot->SetPosition(FVector2D(-22.0f, 22.0f));
     MenuSlot->SetSize(FVector2D(116.0f, 46.0f));
 
+    TouchInteractButton = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), TEXT("TouchInteract"));
+    TouchInteractButton->SetToolTipText(FText::FromString(TEXT("Interact")));
+    UTextBlock* InteractLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("TouchInteractLabel"));
+    InteractLabel->SetText(FText::FromString(TEXT("INTERACT")));
+    InteractLabel->SetFont(FSlateFontInfo(FName("Roboto"), 13));
+    InteractLabel->SetColorAndOpacity(FSlateColor(FLinearColor(0.94f, 0.90f, 0.80f, 1.0f)));
+    InteractLabel->SetJustification(ETextJustify::Center);
+    TouchInteractButton->AddChild(InteractLabel);
+    TouchInteractButton->OnClicked.AddDynamic(this, &UJJSettingsWidget::HandleInteractClicked);
+    UCanvasPanelSlot* InteractSlot = RootCanvas->AddChildToCanvas(TouchInteractButton);
+    InteractSlot->SetAnchors(FAnchors(1.0f, 0.58f, 1.0f, 0.58f));
+    InteractSlot->SetAlignment(FVector2D(1.0f, 0.0f));
+    InteractSlot->SetPosition(FVector2D(-22.0f, 0.0f));
+    InteractSlot->SetSize(FVector2D(108.0f, 62.0f));
+
+    TouchSprintButton = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), TEXT("TouchSprint"));
+    TouchSprintButton->SetToolTipText(FText::FromString(TEXT("Hold to sprint")));
+    UTextBlock* SprintLabel = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("TouchSprintLabel"));
+    SprintLabel->SetText(FText::FromString(TEXT("SPRINT")));
+    SprintLabel->SetFont(FSlateFontInfo(FName("Roboto"), 13));
+    SprintLabel->SetColorAndOpacity(FSlateColor(FLinearColor(0.94f, 0.90f, 0.80f, 1.0f)));
+    SprintLabel->SetJustification(ETextJustify::Center);
+    TouchSprintButton->AddChild(SprintLabel);
+    TouchSprintButton->OnPressed.AddDynamic(this, &UJJSettingsWidget::HandleSprintPressed);
+    TouchSprintButton->OnReleased.AddDynamic(this, &UJJSettingsWidget::HandleSprintReleased);
+    UCanvasPanelSlot* SprintSlot = RootCanvas->AddChildToCanvas(TouchSprintButton);
+    SprintSlot->SetAnchors(FAnchors(1.0f, 0.58f, 1.0f, 0.58f));
+    SprintSlot->SetAlignment(FVector2D(1.0f, 0.0f));
+    SprintSlot->SetPosition(FVector2D(-22.0f, 70.0f));
+    SprintSlot->SetSize(FVector2D(108.0f, 62.0f));
+
     MenuPanel = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("SettingsPanel"));
     MenuPanel->SetPadding(FMargin(26.0f));
     MenuPanel->SetBrushColor(FLinearColor(0.025f, 0.045f, 0.055f, 0.97f));
@@ -230,5 +261,43 @@ void UJJSettingsWidget::SetActiveInputLabel(const FText& Label)
     if (ActiveInputLabel)
     {
         ActiveInputLabel->SetText(Label);
+    }
+}
+
+
+void UJJSettingsWidget::SetTouchControlsVisible(bool bVisible)
+{
+    const ESlateVisibility Visibility = bVisible ? ESlateVisibility::Visible : ESlateVisibility::Collapsed;
+    if (TouchSprintButton)
+    {
+        TouchSprintButton->SetVisibility(Visibility);
+    }
+    if (TouchInteractButton)
+    {
+        TouchInteractButton->SetVisibility(Visibility);
+    }
+}
+
+void UJJSettingsWidget::HandleSprintPressed()
+{
+    if (CityController)
+    {
+        CityController->TouchSprintPressed();
+    }
+}
+
+void UJJSettingsWidget::HandleSprintReleased()
+{
+    if (CityController)
+    {
+        CityController->TouchSprintReleased();
+    }
+}
+
+void UJJSettingsWidget::HandleInteractClicked()
+{
+    if (CityController)
+    {
+        CityController->TouchInteract();
     }
 }
