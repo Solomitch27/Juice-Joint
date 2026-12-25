@@ -1,3 +1,6 @@
+> **Historical note — project ownership unconfirmed.**
+> Recovered from the old nested `Solos-and-Luthies-World/README.md` snapshot. The source text asserted that this was a former title for Vista Rush, but that relationship has not been confirmed by the owner. Do not treat it as an approved rename, project title, or source-of-truth location.
+
 # Historical project label — now Vista Rush
 
 This folder is retained as a historical record of an earlier working title. **It is not a third game and is not the active project location.**
