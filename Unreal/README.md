@@ -2,7 +2,7 @@
 
 This is a separate Unreal Engine C++ project foundation preserved on the `ue5-foundation` branch. Its source files retain the legacy technical identifier `JuiceJointCity`; do not infer the current approved product title from the `.uproject` filename or historical documentation.
 
-It does not replace the browser prototype in the repository root. This foundation is not the Vista Rush project and is not the casino runtime.
+It does not replace the browser prototype in the repository root and is not the casino runtime. Its relationship to Vista Rush has not been established; do not treat the projects as the same or transfer files between them without an explicit owner decision.
 
 ## Open
 1. Install Unreal Engine 5.6 and the matching C++ toolchain (Visual Studio 2022 with the game development workload on Windows).
