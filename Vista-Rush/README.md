@@ -31,6 +31,25 @@ An original fictional coastal metropolis with a beach-and-mountain setting, conn
 - Restaurants, lounges, shops, gas stations, and social gathering spaces, subject to final content rating and platform rules.
 - A separate gaming hall that launches the **Drop Zone** arena. Drop Zone is not physically embedded as a combat arena inside the city map.
 
+
+## Locked world geography and biome requirement
+
+<badge>Owner-approved / locked</badge>
+
+Vista Rush is **not a fully tropical island**. Its world must be one large, connected coastal-to-alpine region with substantial environmental variety. The coast and snowy mountain wilderness are both major pillars of the world.
+
+### Major connected zones
+
+1. **Coastal metropolis and beach towns:** oceanfront city districts, beaches, turquoise bays and lagoons, boardwalks, piers, marinas, waterfront neighborhoods, resort architecture, entertainment and a recognizable skyline.
+2. **Alpine mountain and evergreen wilderness:** a substantial snow-covered mountain range, dense evergreen/pine forests, a major ski resort, ski lifts, snowboarding, snowmobile routes, frozen lakes, mountain cabins and villages, winter roads, hiking routes, waterfalls, wildlife and scenic overlooks. This is a major region with its own identity—not a tiny attraction or distant decorative backdrop.
+3. **Natural transition belt:** believable green hills, forested foothills, rivers, lakes, mountain villages, winding scenic highways and changing vegetation/weather as elevation and distance increase. Avoid an abrupt visual jump from tropical beach directly into deep snow.
+
+### World connectivity and travel fantasy
+
+The intended experience is traveling through one coherent region: leave the waterfront, pass through green countryside and evergreen foothills, visit mountain towns, and reach the snowy alpine resort. Roads, trails and points of interest should make the journey itself enjoyable. Distinct local climates and seasonal conditions should feel geographically plausible.
+
+This requirement is approved and locked as a core world-design constraint. Do not reduce the alpine area to a small side activity, omit the evergreen forest belt, or turn the whole setting into a tropical island. Map scale and exact biome boundaries remain subject to technical feasibility and vertical-slice validation, but the coast-to-alpine composition is not optional without explicit owner approval.
+
 ## Player experience and systems
 
 - A connected world built for exploration, discovery, travel, social presence, and activities.
