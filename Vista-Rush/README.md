@@ -34,7 +34,7 @@ An original fictional coastal metropolis with a beach-and-mountain setting, conn
 
 ## Locked world geography and biome requirement
 
-<badge>Owner-approved / locked</badge>
+**Status: OWNER-APPROVED AND LOCKED**
 
 Vista Rush is **not a fully tropical island**. Its world must be one large, connected coastal-to-alpine region with substantial environmental variety. The coast and snowy mountain wilderness are both major pillars of the world.
 
