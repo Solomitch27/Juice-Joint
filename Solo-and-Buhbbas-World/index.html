@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#07151b"><title>SOLO & BUHBBAS WORLD — Family Coastal Adventure</title>
+<style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07151b;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;overscroll-behavior:none}canvas{display:block;touch-action:none}#hud{position:fixed;inset:0;pointer-events:none;z-index:3}.brand{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));padding:9px 12px;border:1px solid #d9b76b66;border-radius:12px;background:rgba(7,21,27,.88);backdrop-filter:blur(10px)}.brand b{display:block;letter-spacing:1.8px;color:#f3d58b;font-size:13px}.brand small{color:#c8d7d8;font-size:9px;letter-spacing:1.2px}.right{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;gap:7px;pointer-events:auto}.btn{min-height:42px;min-width:44px;border:1px solid #e4c47788;background:rgba(12,29,37,.94);color:#ffe6a8;border-radius:12px;padding:10px 13px;font-weight:750;font-size:12px;letter-spacing:.35px;touch-action:manipulation;box-shadow:0 4px 14px #0005}.btn:active{background:#31464a;transform:scale(.97)}.hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#07151be8;border:1px solid #ffffff28;padding:9px 13px;border-radius:10px;font-size:11px;color:#e7eeee;white-space:nowrap}.loc{position:absolute;top:75px;left:12px;color:#e0ecea;font-size:10px;letter-spacing:.8px;text-shadow:0 2px 5px #000}.stick{pointer-events:auto;position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:20px;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,#ffffff14 0 38%,#ffffff09 39% 100%);border:1px solid #ffffff55;touch-action:none;display:none;box-shadow:inset 0 0 0 9px #ffffff08,0 6px 24px #0005}.stick:after{content:'MOVE';position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:2px;color:#ffffff99}.nub{position:absolute;left:39px;top:39px;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#f2d38c,#a77d3e);border:2px solid #fff2;box-shadow:0 3px 12px #0008}.mobileBtns{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom));right:16px;display:none;gap:9px;align-items:flex-end;pointer-events:auto}.mobileBtns .btn{min-width:68px;min-height:56px;padding:10px 12px;border-radius:16px}.mobileBtns .primary{background:linear-gradient(145deg,#d6b36c,#866337);color:#101b20;border-color:#f8dda0}.lookTip{display:none;position:absolute;right:15px;top:80px;color:#ffffffaa;font-size:9px;letter-spacing:1px;pointer-events:none;text-shadow:0 2px 5px #000}@media(pointer:coarse){.stick,.mobileBtns{display:flex}.hint{display:none}.right #reset{display:none}.right #cam{font-size:10px;padding:9px 10px}.lookTip{display:block}}@media(max-width:380px){.brand b{font-size:11px}.brand small{font-size:8px}.stick{width:116px;height:116px}.nub{left:34px;top:34px;width:46px;height:46px}.mobileBtns{right:10px;gap:6px}.mobileBtns .btn{min-width:60px;min-height:52px;font-size:10px}}@media(min-width:700px) and (pointer:coarse){.stick{left:34px;width:150px;height:150px}.nub{left:47px;top:47px}.mobileBtns{right:32px}.mobileBtns .btn{min-width:78px;min-height:62px}}</style></head><body><div id="hud"><div class="brand"><b>SOLO & BUHBBAS WORLD</b><small>FAMILY COASTAL ADVENTURE • EARLY ACCESS</small></div><div class="loc" id="loc">BOARDWALK DISTRICT</div><div class="right"><button class="btn" id="cam">THIRD PERSON</button><button class="btn" id="reset">RESTART</button></div><div class="hint" id="hint">WASD MOVE • DRAG TO LOOK • SHIFT RUN • E INTERACT</div><div class="lookTip" id="lookTip">DRAG RIGHT SIDE TO LOOK</div><div class="stick" id="stick"><div class="nub" id="nub"></div></div><div class="mobileBtns"><button class="btn" id="run">RUN</button><button class="btn" id="jump">JUMP</button><button class="btn primary" id="interactMobile">INTERACT</button></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bbfc8);scene.fog=new THREE.Fog(0x9bbfc8,260,900);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,1800);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.25:1.6));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdff3ff,0x6b665a,2.15));const sun=new THREE.DirectionalLight(0xffe6c4,2.5);sun.position.set(-90,150,70);scene.add(sun);
+const mat=(c,r=.78,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const worldColliders=[],cameraBlockers=[];
+function addWorldCollider(x,z,hx,hz){worldColliders.push({minX:x-hx,maxX:x+hx,minZ:z-hz,maxZ:z+hz})}
+function box(parent,x,y,z,w,h,d,m,block=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=block;o.receiveShadow=true;parent.add(o);if(block)cameraBlockers.push(o);return o}
+function plane(x,z,w,d,m,y=-.08){const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d),m);o.rotation.x=-Math.PI/2;o.position.set(x,y,z);scene.add(o);return o}
+const asphalt=mat(0x333b40,.95),sidewalk=mat(0xb9b4a8,.94),sand=mat(0xd9c49b,.98),ocean=mat(0x267d98,.25,.18),gold=mat(0xb99658,.38,.65),dark=mat(0x17272d,.72),glass=new THREE.MeshPhysicalMaterial({color:0x8fc6d0,roughness:.12,metalness:.25,transparent:true,opacity:.48,transmission:.12}),white=mat(0xe9e2d5,.7),concrete=mat(0xaaa69c,.92);
+const stone=[mat(0xb5a995,.9),mat(0x8d9995,.86),mat(0xc8b99f,.9),mat(0x596e73,.72)];
+const trim=mat(0xe1d5c1,.55),frame=mat(0x34474c,.42,.25),wood=mat(0x76563d,.78),interior=mat(0x3a4a4b,.86),warm= new THREE.MeshStandardMaterial({color:0xffd8a0,emissive:0xe9a64b,emissiveIntensity:.55});
+plane(0,0,560,520,mat(0x567b68,.98));
+plane(-40,180,620,190,sand,-.04);
+plane(-40,315,1400,700,ocean,-.2);
+plane(-40,75,620,28,sidewalk,.0);
+plane(-40,45,620,25,mat(0x816d55),.015);
+plane(0,-55,28,420,asphalt,-.045);plane(100,-60,24,360,asphalt,-.045);plane(-25,-125,260,22,asphalt,-.045);
+for(let z=-250;z<150;z+=18){box(scene,0,.015,z,1.1,.04,8,white,false);box(scene,100,.015,z,1,.04,7,white,false)}
+for(let x=-145;x<110;x+=14)box(scene,x,.02,-55,7,.04,1.2,white,false);
+function facadeWindow(parent,x,y,z,w=3.2,h=2.5){box(parent,x,y,z,w+.35,h+.35,.18,frame,false);box(parent,x,y,z-.12,w,h,.12,glass,false);box(parent,x,y,z-.2,.1,h,.1,trim,false);box(parent,x,y,z-.2,w,.1,.1,trim,false)}
+function makeWalkInBuilding({x,z,w,d,h,style=0,door=4.4,kind='shop',floors=2}){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const wall=stone[style%stone.length],t=.85,front=z+d/2,back=z-d/2;
+ box(g,0,.12,0,w-.8,d-.8,.24,mat(0x8e887d,.95),false);
+ // Side and rear walls. The front is built as two independent wings around a full-height open doorway.
+ box(g,-w/2+t/2,h/2,0,t,h,d,wall);box(g,w/2-t/2,h/2,0,t,h,d,wall);box(g,0,h/2,-d/2+t/2,w,h,t,wall);
+ box(g,-(w+door)/4,h/2,front,(w-door)/2,h,t,wall);box(g,(w+door)/4,h/2,front,(w-door)/2,h,t,wall);
+ box(g,-door/2-.15,2.3,front,.3,4.6,.5,gold,false);box(g,door/2+.15,2.3,front,.3,4.6,.5,gold,false);box(g,0,4.65,front,door+.6,.35,.55,gold,false);
+ box(g,0,h+.2,0,w+.7,.4,d+.7,trim,false);box(g,0,h+.48,0,w+.2,.16,d+.2,dark,false);
+ addWorldCollider(x-w/2+t/2,z,t/2,d/2);addWorldCollider(x+w/2-t/2,z,t/2,d/2);addWorldCollider(x,z-d/2,w/2,t/2);addWorldCollider(x-(w+door)/4,front,(w-door)/4,t/2);addWorldCollider(x+(w+door)/4,front,(w-door)/4,t/2);
+ for(let fl=0;fl<floors;fl++){let yy=3.2+fl*4.1;if(yy>h-1.6)continue;let cols=Math.max(2,Math.floor((w-5)/4.5));for(let j=0;j<cols;j++){let xx=-w/2+3+j*(w-6)/Math.max(1,cols-1);facadeWindow(g,xx,yy,front+.13,2.65,2.55)}}
+ // Ground-floor storefront glazing stays beside, never across, the entrance.
+ box(g,-door/2-2.5,2.1,front+.12,3.8,3.6,.14,glass,false);box(g,door/2+2.5,2.1,front+.12,3.8,3.6,.14,glass,false);
+ box(g,0,h+.95,front+.45,w*.68,.8,.55,dark,false);box(g,0,h+.98,front+.15,w*.54,.09,.12,gold,false);
+ // Sparse interior fixtures make the shell visibly usable from the street.
+ if(kind==='shop'){box(g,0,1.1,-d*.18,w*.42,.35,1.25,wood,false);box(g,0,2.1,-d*.18,w*.42,1.6,.18,interior,false)}
+ return g;
+}
+// GRAND JUICE HOTEL: one clean, purpose-built resort building, not an overlay on an old shell.
+const hotelX=-12,hotelZ=-65,hotelW=66,hotelD=48,hotelH=42,hotelFront=hotelZ+hotelD/2;
+const hotel=new THREE.Group();hotel.position.set(hotelX,0,hotelZ);scene.add(hotel);
+box(hotel,0,.18,0,hotelW-.8, .36,hotelD-.8,mat(0x9a9183,.9),false);
+const hotelWall=mat(0x344b50,.78),hotelGlass=glass;
+box(hotel,-hotelW/2+.55,hotelH/2,0,1.1,hotelH,hotelD,hotelWall);box(hotel,hotelW/2-.55,hotelH/2,0,1.1,hotelH,hotelD,hotelWall);box(hotel,0,hotelH/2,-hotelD/2+.55,hotelW,hotelH,1.1,hotelWall);
+const hotelDoor=9;
+box(hotel,-(hotelW+hotelDoor)/4,hotelH/2,hotelD/2,(hotelW-hotelDoor)/2,hotelH,1.1,hotelWall);box(hotel,(hotelW+hotelDoor)/4,hotelH/2,hotelD/2,(hotelW-hotelDoor)/2,hotelH,1.1,hotelWall);
+box(hotel,0,hotelH+.5,0,hotelW+2,1,hotelD+2,gold,false);box(hotel,0,hotelH+1.15,0,hotelW-4,.32,hotelD-4,white,false);
+addWorldCollider(hotelX-hotelW/2+.55,hotelZ,.55,hotelD/2);addWorldCollider(hotelX+hotelW/2-.55,hotelZ,.55,hotelD/2);addWorldCollider(hotelX,hotelZ-hotelD/2,hotelW/2,.55);addWorldCollider(hotelX-(hotelW+hotelDoor)/4,hotelFront,(hotelW-hotelDoor)/4,.55);addWorldCollider(hotelX+(hotelW+hotelDoor)/4,hotelFront,(hotelW-hotelDoor)/4,.55);
+for(let floor=0;floor<7;floor++){const y=5+floor*5.2;for(let col=0;col<9;col++){const x=-28+col*7; if(Math.abs(x)<6)continue;facadeWindow(hotel,x,y,hotelD/2+.12,4.5,3.2)}}
+for(let x of [-26,-18,-10,-2,6,14,22]){box(hotel,x,22,hotelD/2+.35,.32,34,.5,gold,false)}
+box(hotel,0,4.7,hotelD/2+.55,17,1.5,.55,dark,false);box(hotel,0,4.72,hotelD/2+.22,14,.12,.12,gold,false);
+box(hotel,0,1.2,hotelD/2+4,16,.3,wood,false);box(hotel,0,2.1,hotelD/2+4,16,1.5,.3,interior,false);
+// Walkable hotel lobby is physically inside the shell and visible through the front opening.
+const lobbyMat=mat(0xb8aa96,.38,.12),lobbyDark=mat(0x493a31,.72),lobbyGreen=mat(0x31544c,.8);
+box(hotel,0,.28,0,hotelW-2,.3,hotelD-2,lobbyMat,false);
+box(hotel,0,5,-hotelD/2+.9,hotelW-3,10,.8,interior,false);
+box(hotel,0,2.2,-hotelD/2+7,18,2.2,2.4,lobbyDark,false);box(hotel,0,3.5,-hotelD/2+7,18,.3,2.5,gold,false);
+for(let x of [-23,23]){box(hotel,x,1.5,-3,7,1.2,2.5,lobbyGreen,false);box(hotel,x,2.4,-4,7,.8,.35,lobbyGreen,false);box(hotel,x,1.9,2,3,.4,2,lobbyDark,false)}
+box(hotel,0,.22,0,22,.08,12,lobbyGreen,false);box(hotel,0,.28,0,21,.06,11,gold,false);
+for(let x of [-18,-9,0,9,18]){const lamp=new THREE.PointLight(0xffd29b,10,22);lamp.position.set(x,8,0);hotel.add(lamp);box(hotel,x,12,0,.55,.25,.55,gold,false)}
+// Distinct casino: low, wide glass-and-stone frontage with a broad central entrance.
+const casino=makeWalkInBuilding({x:92,z:-54,w:52,d:38,h:17,style:3,door:8,kind:'casino',floors:2});
+box(casino,-15,8,20,1.2,16,.8,gold,false);box(casino,15,8,20,1.2,16,.8,gold,false);box(casino,0,16,20,32,1.2,1.2,gold,false);
+box(casino,0,2.2,20.15,30,4.2,.16,glass,false);
+for(let x=-12;x<=12;x+=6)box(casino,x,5.5,20.3,.18,7,.22,gold,false);
+// Downtown: fresh block plan with varied silhouettes, no inherited buildings.
+const blocks=[
+{x:-112,z:-150,w:30,d:30,h:23,s:0},{x:-65,z:-160,w:34,d:32,h:35,s:1},{x:-10,z:-160,w:30,d:30,h:19,s:2},
+{x:48,z:-160,w:32,d:32,h:29,s:3},{x:150,z:-150,w:36,d:34,h:25,s:0},{x:-112,z:-215,w:38,d:34,h:31,s:2},
+{x:-55,z:-220,w:30,d:30,h:20,s:3},{x:5,z:-220,w:38,d:34,h:37,s:1},{x:70,z:-220,w:32,d:30,h:22,s:2},{x:145,z:-220,w:36,d:34,h:42,s:0}
+];
+for(let i=0;i<blocks.length;i++){const b=blocks[i];makeWalkInBuilding({x:b.x,z:b.z,w:b.w,d:b.d,h:b.h,style:b.s,door:4.4,kind:'office',floors:Math.max(2,Math.floor(b.h/5))})}
+// Waterfront retail row: simple, individually walk-in buildings with consistent frontage.
+for(let i=0;i<7;i++){const x=-190+i*48;makeWalkInBuilding({x,z:27,w:34,d:22,h:10,style:i%4,door:4.8,kind:'shop',floors:1})}
+// A clean casino forecourt and hotel arrival street.
+plane(28,-28,95,48,mat(0x9c988d,.95),.005);plane(0,4,100,20,sidewalk,.01);
+for(let x=-56;x<=48;x+=8)box(scene,x,.025,4,.12,.04,18,trim,false);
+// Distant mountain skyline only; no trees, palms, shrubs or planters in this pass.
+for(let i=0;i<9;i++){const h=75+(i%4)*17;const m=new THREE.Mesh(new THREE.ConeGeometry(48,h,6),mat(i%2?0x647e7c:0x718b83,.98));m.position.set(-260+i*65,h/2-3,-330-(i%3)*16);scene.add(m)}
+// Player avatar and controls preserved from the existing prototype.
+const player=new THREE.Group();scene.add(player);
+const skin=mat(0x9b6c51,.78),skinLight=mat(0xb98262,.72),jacket=mat(0x283f68,.62),jacketTrim=mat(0xe0b45e,.42,.35),shirt=mat(0xe8dfcf,.82),pants=mat(0x202b36,.85),shoe=mat(0x151b20,.55),sole=mat(0xc7bba2,.8),hair=mat(0x201b1b,.9),eye=mat(0x16191b,.45),accent=mat(0x42a58b,.4,.15);
+function part(parent,geo,material,pos,scale){const m=new THREE.Mesh(geo,material);m.position.set(...pos);if(scale)m.scale.set(...scale);m.castShadow=true;parent.add(m);return m}
+part(player,new THREE.BoxGeometry(.72,.42,.42),pants,[0,.98,0]);const torso=part(player,new THREE.CapsuleGeometry(.48,.72,5,12),jacket,[0,1.72,0],[1.12,1.05,.78]);part(player,new THREE.BoxGeometry(.52,.28,.12),shirt,[0,1.95,.36]);part(player,new THREE.BoxGeometry(.9,.12,.54),jacketTrim,[0,1.22,0]);part(player,new THREE.BoxGeometry(.28,.22,.08),accent,[0,1.48,.39]);part(player,new THREE.CylinderGeometry(.17,.2,.24,12),skin,[0,2.28,0]);part(player,new THREE.SphereGeometry(.39,24,18),skinLight,[0,2.66,.03],[.88,1.08,.86]);part(player,new THREE.SphereGeometry(.4,18,12),hair,[0,2.91,-.015],[.94,.48,.91]);part(player,new THREE.BoxGeometry(.56,.13,.34),hair,[0,2.78,-.29]);
+for(const x of [-.145,.145])part(player,new THREE.SphereGeometry(.045,10,8),eye,[x,2.68,.365]);
+part(player,new THREE.CylinderGeometry(.32,.36,.12,20),jacketTrim,[0,3.02,.02]);part(player,new THREE.BoxGeometry(.58,.055,.32),jacketTrim,[0,2.98,.22]);part(player,new THREE.BoxGeometry(.58,.76,.3),accent,[0,1.66,-.39]);
+const arms=[],legs=[];for(const side of [-1,1]){const arm=new THREE.Group();arm.position.set(side*.53,2.08,0);player.add(arm);arms.push(arm);part(arm,new THREE.CapsuleGeometry(.17,.52,4,10),jacket,[0,-.36,0],[1,1,.95]);part(arm,new THREE.SphereGeometry(.16,14,10),skinLight,[0,-.84,.02]);const leg=new THREE.Group();leg.position.set(side*.23,.91,0);player.add(leg);legs.push(leg);part(leg,new THREE.CapsuleGeometry(.19,.58,4,10),pants,[0,-.38,0],[1,1,.92]);part(leg,new THREE.BoxGeometry(.36,.18,.58),shoe,[0,-.79,.1]);part(leg,new THREE.BoxGeometry(.38,.07,.6),sole,[0,-.88,.1])}
+player.position.set(-12,0,55);
+let yaw=0,cameraYaw=0,cameraPitch=.22,cameraMode='third',keys={},joy={x:0,y:0},velY=0,moveAmount=0,runHeld=false;
+const camBtn=document.querySelector('#cam'),lookTip=document.querySelector('#lookTip'),runBtn=document.querySelector('#run');
+runBtn.onclick=()=>{runHeld=!runHeld;runBtn.textContent=runHeld?'RUN ON':'RUN';runBtn.classList.toggle('primary',runHeld)};
+function setCameraMode(mode){cameraMode=mode;camBtn.textContent=mode==='third'?'THIRD PERSON':mode==='first'?'FIRST PERSON':'OVERHEAD';lookTip.textContent=mode==='overhead'?'OVERHEAD VIEW':'DRAG RIGHT SIDE TO LOOK';player.visible=mode!=='first'}
+function cycleCamera(){setCameraMode(cameraMode==='third'?'first':cameraMode==='first'?'overhead':'third')}setCameraMode('third');camBtn.onclick=cycleCamera;
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase()))e.preventDefault()},{passive:false});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+let lookPointer=null;renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0&&e.button!==2)return;if(e.clientX>innerWidth*.34){lookPointer={id:e.pointerId,x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId)}});
+renderer.domElement.addEventListener('pointermove',e=>{if(!lookPointer||lookPointer.id!==e.pointerId)return;const dx=e.clientX-lookPointer.x,dy=e.clientY-lookPointer.y;lookPointer.x=e.clientX;lookPointer.y=e.clientY;cameraYaw-=dx*.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*.004,-.12,.92)});
+function stopLook(e){if(lookPointer&&(!e||e.pointerId===lookPointer.id))lookPointer=null}renderer.domElement.addEventListener('pointerup',stopLook);renderer.domElement.addEventListener('pointercancel',stopLook);addEventListener('contextmenu',e=>e.preventDefault());
+const stick=document.querySelector('#stick'),nub=document.querySelector('#nub');let activeStick=false;
+stick.addEventListener('pointerdown',e=>{activeStick=true;stick.setPointerCapture(e.pointerId);moveStick(e)});stick.addEventListener('pointermove',e=>{if(activeStick)moveStick(e)});
+function moveStick(e){let r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),l=Math.hypot(dx,dy),k=Math.min(1,42/(l||1));joy.x=dx*k/42;joy.y=dy*k/42;nub.style.transform='translate('+joy.x*38+'px,'+joy.y*38+'px)'}
+function stopStick(){activeStick=false;joy={x:0,y:0};nub.style.transform=''}stick.addEventListener('pointerup',stopStick);stick.addEventListener('pointercancel',stopStick);
+function jump(){if(player.position.y<.05)velY=7}document.querySelector('#jump').onclick=jump;
+document.querySelector('#reset').onclick=()=>{player.position.set(-12,0,55);yaw=0;cameraYaw=0;cameraPitch=.22;setCameraMode('third')};
+const panel=document.createElement('div');panel.id='worldPanel';panel.style.cssText='display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,390px);padding:22px;background:#091b22f5;border:1px solid #d9b76b;border-radius:16px;box-shadow:0 18px 70px #000c;color:#fff;z-index:10;text-align:center;font:14px Arial';panel.innerHTML='<b style="color:#f3d58b;letter-spacing:2px">JUICE JOINT CITY</b><div id="panelCopy" style="margin-top:10px;line-height:1.55;color:#d9e5e4"></div><button id="panelClose" style="margin-top:16px;padding:10px 18px;border-radius:9px;border:1px solid #d9b76b;background:#152b32;color:#ffe6a8;font-weight:bold">CLOSE</button>';document.body.appendChild(panel);document.querySelector('#panelClose').onclick=()=>panel.style.display='none';
+function showPanel(title,copy){panel.querySelector('b').textContent=title;document.querySelector('#panelCopy').textContent=copy;panel.style.display='block'}
+function useWorld(){if(panel.style.display==='block'){panel.style.display='none';return}const p=player.position;if(Math.hypot(p.x-hotelX,p.z-(hotelZ+hotelD/2+4))<15){showPanel('GRAND JUICE HOTEL','You are inside the hotel lobby. Reception, elevators and guest rooms are planned as the next interior build.');return}if(Math.hypot(p.x-92,p.z-(-54+19+4))<18){showPanel('JUICE JOINT CASINO','The casino entrance is here. Its interior and social games will be built as a separate playable space.');return}if(p.z>12&&p.z<55){showPanel('WATERFRONT SHOPS','These storefronts are built as walk-in shells. Individual shop activities will be added after the architecture pass.');return}showPanel('JUICE JOINT CITY','Explore the new hotel, casino and downtown blocks. Enter buildings through their central street doors.')}
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='e')useWorld()});document.querySelector('#interactMobile').onclick=useWorld;
+const cameraRaycaster=new THREE.Raycaster(),cameraTarget=new THREE.Vector3(),cameraDesired=new THREE.Vector3(),cameraDirection=new THREE.Vector3(),cameraSafe=new THREE.Vector3();let cameraReady=false;
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.033),now=clock.elapsedTime;
+let f=(keys.w||keys.arrowup?1:0)+(keys.s||keys.arrowdown?-1:0)-joy.y,s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;let len=Math.hypot(f,s);moveAmount=Math.min(1,len);if(len>1){f/=len;s/=len}
+if(len>.06){const dx=Math.sin(cameraYaw)*f+Math.cos(cameraYaw)*s,dz=Math.cos(cameraYaw)*f-Math.sin(cameraYaw)*s,running=!!(keys.shift||keys.shiftleft||keys.shiftright||runHeld),speed=running?14.2:8.4;player.position.x+=dx*speed*dt;
+for(const c of worldColliders){const px=player.position.x,pz=player.position.z;if(px>c.minX-.48&&px<c.maxX+.48&&pz>c.minZ-.48&&pz<c.maxZ+.48){const left=Math.abs(px-(c.minX-.48)),right=Math.abs(c.maxX+.48-px);player.position.x=left<right?c.minX-.49:c.maxX+.49}}
+player.position.z+=dz*speed*dt;for(const c of worldColliders){const px=player.position.x,pz=player.position.z;if(px>c.minX-.48&&px<c.maxX+.48&&pz>c.minZ-.48&&pz<c.maxZ+.48){const near=Math.abs(pz-(c.minZ-.48)),far=Math.abs(c.maxZ+.48-pz);player.position.z=near<far?c.minZ-.49:c.maxZ+.49}}
+const desiredYaw=Math.atan2(dx,dz);let delta=Math.atan2(Math.sin(desiredYaw-yaw),Math.cos(desiredYaw-yaw));yaw+=delta*Math.min(1,dt*12);player.rotation.y=yaw}
+velY-=19*dt;player.position.y=Math.max(0,player.position.y+velY*dt);if(player.position.y===0)velY=0;player.position.x=THREE.MathUtils.clamp(player.position.x,-290,290);player.position.z=THREE.MathUtils.clamp(player.position.z,-280,540);
+const stride=Math.sin(now*10)*Math.min(1,moveAmount*1.25);legs[0].rotation.x=stride*.62;legs[1].rotation.x=-stride*.62;arms[0].rotation.x=-stride*.52;arms[1].rotation.x=stride*.52;
+const follow=1-Math.exp(-dt*7);cameraTarget.set(player.position.x,player.position.y+1.8,player.position.z);
+if(cameraMode==='overhead'){cameraDesired.set(player.position.x,115,player.position.z);camera.position.lerp(cameraDesired,follow);camera.up.set(0,0,1);camera.lookAt(player.position)}
+else if(cameraMode==='first'){cameraTarget.y=player.position.y+2.62;cameraDesired.set(cameraTarget.x+Math.sin(cameraYaw)*8,cameraTarget.y+Math.sin(cameraPitch)*8,cameraTarget.z+Math.cos(cameraYaw)*8);camera.position.copy(cameraTarget);camera.lookAt(cameraDesired);camera.up.set(0,1,0)}
+else{const dist=7.4,cp=Math.cos(cameraPitch),sp=Math.sin(cameraPitch);cameraDesired.set(cameraTarget.x-Math.sin(cameraYaw)*cp*dist,cameraTarget.y+2+sp*dist,cameraTarget.z-Math.cos(cameraYaw)*cp*dist);cameraDirection.copy(cameraDesired).sub(cameraTarget).normalize();cameraRaycaster.set(cameraTarget,cameraDirection);cameraRaycaster.far=dist;const hits=cameraRaycaster.intersectObjects(cameraBlockers,false);let safe=hits.length?Math.max(1.65,hits[0].distance-.42):dist;cameraSafe.copy(cameraTarget).addScaledVector(cameraDirection,safe);if(!cameraReady){camera.position.copy(cameraSafe);cameraReady=true}camera.position.lerp(cameraSafe,follow);camera.up.set(0,1,0);camera.lookAt(cameraTarget)}
+const z=player.position.z;document.querySelector('#loc').textContent=(player.position.x>65&&player.position.x<120&&z>-85&&z<-20)?'JUICE JOINT CASINO DISTRICT':z>12?'WATERFRONT & BOARDWALK':z>-120?'GRAND JUICE HOTEL DISTRICT':'DOWNTOWN';renderer.render(scene,camera)}
+animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.25:1.6))});
+</script></body></html>
