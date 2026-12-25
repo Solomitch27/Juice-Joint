@@ -24,3 +24,9 @@ This is a separate Unreal Engine C++ project foundation. It does not replace the
 - Mobile touch controls and accessibility UI are a required next implementation task.
 
 The C++ scaffold has been committed but cannot be called compiled or editor-tested until an Unreal 5.6 toolchain is available.
+
+
+## Unreal MCP tooling
+
+- Read [GenOrca Unreal MCP setup](./Tools/UNREAL-MCP.md) before configuring the optional local MCP server.
+- The pinned submodule lives at `Unreal/Tools/unreal-mcp` and is not part of the browser prototype runtime.
