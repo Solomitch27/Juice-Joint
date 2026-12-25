@@ -1,12 +1,16 @@
-# World Game Projects
+# Related World Projects
 
-This repository contains two distinct game foundations:
+This repository's source of truth is the **JUICE JOINT CITY browser prototype** at the repository root (`index.html`). It is a separate, early browser-playable experiment and should not be confused with the other game projects below.
 
-- [Solo & Buhbba's World](./Solo-and-Buhbbas-World/) — the original browser-playable 3D coastal prototype, copied into its own folder and being developed into a family-friendly, parent-and-child multiplayer adventure.
-- [Vista Rush](./Vista-Rush/) — the larger Unreal Engine coastal metropolis / open-world project.
+## Dedicated project repositories
 
-The root-level browser prototype remains preserved as the recoverable original. The two project folders are independent. Do not merge code, assets, roadmaps, rulebooks, player data, or assumptions between them without explicit owner approval.
+- **Vista Rush** — the larger Unreal Engine coastal metropolis / open-world project. Its active source repository is [Solomitch27/Vista-Rush](https://github.com/Solomitch27/Vista-Rush). The old working title was Juice Joint City.
+- **Solo & Buhbba's World** — the original browser-playable family coastal game. Its active source repository is [Solomitch27/Buhbbas-Solo](https://github.com/Solomitch27/Buhbbas-Solo).
 
-## Naming correction
+These projects have separate source repositories, roadmaps, rulebooks, assets, and release boundaries. Do not copy their source trees into this repository or merge their code, assets, player data, or assumptions without explicit owner approval.
 
-The larger Unreal project is **Vista Rush**. Novara and Everglow describe the premium, cinematic, inviting mood the owner liked; they are not project names. The old name Juice Joint City is retired as the working title for Vista Rush.
+## Historical copies
+
+Earlier snapshots of the Vista Rush and Solo & Buhbba's World project documents/prototype were kept in nested folders here. Those redundant copies have been retired after verifying the dedicated repositories. Their prior versions remain recoverable through this repository's Git history; the authoritative files now live in the dedicated repositories above.
+
+The root-level JUICE JOINT CITY browser prototype remains in place and is not part of either project's source tree.
