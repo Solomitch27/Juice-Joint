@@ -1,6 +1,8 @@
-# JUICE JOINT CITY — Unreal foundation
+# Unreal foundation — project title pending owner direction
 
-This is a separate Unreal Engine C++ project foundation. It does not replace the GitHub Pages Three.js experiment, and it does not yet contain authored city art, a playable map, Blueprint widgets, a packaged build, or a running multiplayer service.
+This is a separate Unreal Engine C++ project foundation preserved on the `ue5-foundation` branch. Its source files retain the legacy technical identifier `JuiceJointCity`; do not infer the current approved product title from the `.uproject` filename or historical documentation.
+
+It does not replace the browser prototype in the repository root. This foundation is not the Vista Rush project and is not the casino runtime.
 
 ## Open
 1. Install Unreal Engine 5.6 and the matching C++ toolchain (Visual Studio 2022 with the game development workload on Windows).
@@ -25,8 +27,6 @@ This is a separate Unreal Engine C++ project foundation. It does not replace the
 
 The C++ scaffold has been committed but cannot be called compiled or editor-tested until an Unreal 5.6 toolchain is available.
 
-
 ## Unreal MCP tooling
-
 - Read [GenOrca Unreal MCP setup](./Tools/UNREAL-MCP.md) before configuring the optional local MCP server.
 - The pinned submodule lives at `Unreal/Tools/unreal-mcp` and is not part of the browser prototype runtime.
