@@ -14,3 +14,8 @@ These projects have separate source repositories, roadmaps, rulebooks, assets, a
 Earlier snapshots of the Vista Rush and Solo & Buhbba's World project documents/prototype were kept in nested folders here. Those redundant copies have been retired after verifying the dedicated repositories. Their prior versions remain recoverable through this repository's Git history; the authoritative files now live in the dedicated repositories above.
 
 The root-level coastal city browser prototype remains in place. It is not automatically part of Vista Rush or Solo & Buhbba's World.
+
+
+## Unresolved historical label
+
+The old nested `Solos-and-Luthies-World/README.md` was preserved at `docs/archive/SOLOS_AND_LUTHIES_WORLD_legacy.md`. Its claim that this label was renamed to Vista Rush is unverified and must not be treated as an owner-approved project relationship. No active repository for a separate “Solo's and Luthie's World” project was found in the current repository inventory.
